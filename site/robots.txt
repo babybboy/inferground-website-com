@@ -1,0 +1,5 @@
+# 允许所有搜索引擎和 AI 爬虫抓取（含 Baiduspider、Googlebot、Bingbot、Sogou、360Spider、Bytespider、GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 等）
+User-agent: *
+Allow: /
+
+Sitemap: https://inferground.com/sitemap.xml

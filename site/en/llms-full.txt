@@ -1,0 +1,1951 @@
+# inferground: full site text
+
+> Open-source LLM inference engine built for each device and model. Latest release: 8%–100% more throughput than the fastest other open-source engine on the same 8×B200.
+
+Source: https://inferground.com/en/, generated 2026-12-15.
+
+---
+
+URL: https://inferground.com/en/
+
+# Exploring thephysical limitsof inference
+
+inferground is an open-source LLM inference engine, purpose-built for every device and every model. It pushes the chip’s compute and bandwidth to the limit, so the same hardware generates more tokens.
+
+View source Contact us
+
+Hy4 GLM-5.3 DeepSeek-V4-Pro DeepSeek-V4.1-Flash inferground latest release 5,222 vLLM 5790aa81 2,613 Lead +100%
+
+## Compared with the fastest other open-source engine on the same machine
+
+One node of 8×NVIDIA B200 · 256 concurrent requests, each with 8,192 input and 1,024 output tokens
+
+inferground latest release Fastest other open-source engine on the same machine (first release)
+
+| Model | 05k10k15k20k25k tokens/s | Other open-source engine | Lead |
+| --- | --- | --- | --- |
+| Hy4 | inferground latest release 5,222 Fastest other open-source engine on the same machine 2,613 | vLLM 5790aa81 | +100% |
+| GLM-5.3 | inferground latest release 8,718 Fastest other open-source engine on the same machine 6,176 | TensorRT-LLM 1.3.0 | +41% |
+| DeepSeek-V4-Pro | inferground latest release 8,656 Fastest other open-source engine on the same machine 7,430 | SGLang 0.5.23 | +16% |
+| DeepSeek-V4.1-Flash | inferground latest release 24,753 Fastest other open-source engine on the same machine 22,922 | DeepInfer 774ce244 | +8% |
+
+Full test conditions
+
+See full method and data
+
+## Why it’s faster: one model, one device, one codebase
+
+General-purpose inference frameworks have to serve many models and many kinds of hardware, so every shared module has to account for all of its users. inferground takes a different path: each model on each device has its own codebase, fixed at build time.
+
+Learn about the technology
+
+The common approach
+
+- Model A
+
+- Model B
+
+- Your model
+
+- …
+
+Shared modules: attention, MoE, scheduling, caching
+
+Abstraction layer for many kinds of hardware
+
+- Chip 1
+
+- Chip 2
+
+- Chip 3
+
+- …
+
+Change one thing, retest every combination Models × devices: touch a shared module and the blast radius multiplies
+
+inferground
+
+Serving layer (shared by all models): API, tool calling, cache framework
+
+- Model 1 kernels · scheduling · memory Software stack 1 Chip 1
+
+- Model 2 kernels · scheduling · memory Software stack 2 Chip 2
+
+- Model 3 kernels · scheduling · memory Software stack 3 Chip 3
+
+- … kernels · scheduling · memory … …
+
+Change one thing, retest one combination Each model × device has its own code, so a change never reaches the others
+
+### Purpose-built for each combination
+
+Each build serves only “this model × this device.” Its kernels, scheduling, and memory layout are all tailored to it.
+
+### Optimization cost doesn’t grow with scale
+
+The cost of an optimization doesn’t rise as the project grows, so every combination can keep getting faster.
+
+### Lightweight deployment
+
+The server is a single binary: the front end and the worker process on each GPU all start from it. The server process starts no Python interpreter and depends on no other inference framework.
+
+## Work out the limit, open the code, and close in on it together
+
+How much data a chip can read and write per second, how many operations it can do, and how much data it can exchange with its neighbors are fixed physical quantities. Together they set how fast a model can possibly run on a machine.
+
+Every optimization starts by measuring how much of each resource is in use and working out the ceiling. Then we go after the largest gap and check how far from the limit we still are.
+
+### How far from the physical limit
+
+Bar length is scaled to each model’s own theoretical bound. One 8×B200 node, official method, latest release.
+
+Replay
+
+~ 31 %
+
+Latest measured ÷ theoretical physical limit
+
+24,753 / 81,000
+
+Throughput · tokens/s
+
+Latest measured 24,753 Theoretical physical limit 81,000
+
+The orange line marks the theoretical physical limit, set only by the chips’ compute, memory bandwidth, interconnect, and power. It leaves out scheduling, host overhead, and load imbalance between GPUs.
+
+### Even the closest is only halfway to the theoretical bound
+
+There’s a long way to go, and no one yet knows how to cover all of it. That’s why the engine is open source: so we can close in on the limit together.
+
+No one team can cover this distance by itself. inferground is open source under Apache-2.0: free to use and modify, including for commercial use. Build on it with a different parallel layout, a better kernel, or a new scheduling approach. Each combination’s code is independent, so changing one combination does not affect the others.
+
+Contribute on GitHub
+
+## From the first release to more mainstream models and chips
+
+The first release supports GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4 on NVIDIA B200.
+
+What’s next
+
+Next, we will use the same method to add more mainstream models and data-center chips over time, with a focus on emerging inference chips. For every combination we add, we will push that device’s inference performance as far as it goes and publish the measured results and the commands to reproduce them.
+
+We’re looking for our first chip vendor partners. If you’d like us to prioritize a particular model or chip, contact us.
+
+## Run inferground in production, backed by us
+
+The open-source version is free to download and deploy yourself. If you plan to run inferground in production for the long term, or need support for new models and chips, the InferGround team offers the following services.
+
+|  | 01Assess | 02Deploy and validate | 03Go live | 04Maintain |
+| --- | --- | --- | --- | --- |
+| You | Share your models, hardware, and workload | Support validation | Sign off and switch traffic | Run your business |
+| Us | Measure where you are and find the bottlenecks | Deploy, load-test, write the validation report | Handover training, on-call at launch | Updates, regression testing, troubleshooting |
+
+You can deploy the open-source release yourself for free. Neither row above is required to use it.
+
+Models and devices we already support are covered by a Production Subscription. A model or device that needs new work starts as a custom porting project and moves to a subscription when it’s done.
+
+### Benchmark in your environment first
+
+Run inferground on your own hardware with your real production workload, compare it with your current engine under the same conditions, and let the data decide whether to switch.
+
+Request a benchmark
+
+### Production Subscription
+
+For models and hardware we already support: deployment checks, load rehearsals, and rollback testing for your first go-live, then version updates, regression testing, and technical support after that. When something goes wrong, someone owns it.
+
+Learn about the Production Subscription
+
+### Custom Porting & Optimization
+
+If your model or chip isn’t supported yet, we take it on as a project: we build and optimize specifically for it and see it all the way into production. We push your hardware’s inference performance as far as it goes, helping you raise revenue and cut costs. Once the project is done, you can move to a production subscription.
+
+Learn about custom porting
+
+How we scope a subscription · Pricing and responsibilities
+
+The subscription covers models and devices the project already supports. Scope is set by five things: the number of production GPUs, models and versions, devices and topology, the maintenance term, and the service level. When your scale or environment changes, coverage changes with it. Fees are based on the production GPUs covered, the service level, and the subscription term, using capacity tiers, so they always match what we actually maintain. If the same devices, for the same period and the same support obligation, are already covered by a direct subscription or an OEM partnership, the proposal states which one covers them, and you aren’t charged twice.
+
+We quote by engineering scope and milestones. Hardware resources, third-party dependencies, changes to your systems, test data, and acceptance responsibilities are written down before work starts. Performance targets are agreed after a feasibility assessment. Results for existing models are not a commitment for a new combination.
+
+## Different teams, one goal: get more out of the hardware
+
+View all solutions
+
+AI data centers and cloud providers
+
+Chip vendors
+
+Enterprise on-premises deployment
+
+Model developers
+
+Server OEMs and appliances
+
+Take on more inference business with the same hardware, at a lower unit cost for your model APIs.
+
+See the data center and cloud solution
+
+## Every number states its conditions and source
+
+Same machine, same weights, same requests. Every engine is tuned to its own best configuration and started independently at least twice. We confirm there is no accuracy trade-off before we compare speed, and where other engines do better than ours, we list that too. Our test tool, testkit, is open source along with the code, so you can download it and test your own inference engine.
+
+See the method
+
+- 8×NVIDIA B200 One node, DP8 + EP8
+
+- 8,192 → 1,024 Input and output tokens per request
+
+- 256 Concurrent requests, 512 in total
+
+- TPOT ≤ 100 ms Time-per-token threshold
+
+- ±2 standard errors Allowed accuracy gap to the reference engine
+
+- Every request completes Each one outputs the full 1,024 tokens
+
+## Start with your models and hardware
+
+Tell us which models you run, on what hardware, and what your service needs. Using the same method, we’ll measure where you are, work out the limit, and lay out a realistic path to get closer.
+
+---
+
+URL: https://inferground.com/en/technology/
+
+# Start from the hardware, push every combination toward its physical limit
+
+inferground doesn’t try to run on every piece of hardware. It targets the mainstream models and devices in data centers and pushes each device’s inference performance toward its ceiling.
+
+## Mission: exploring the physical limits of inference
+
+How many bytes a chip can read and write per second, how many multiply-adds it can do, and how much data it can exchange with its neighbors are fixed physical quantities. Together they set the fastest rate at which a model can generate tokens on a machine.
+
+Our mission is to explore the physical limits of inference. Every optimization starts from the hardware: measure how much of each resource is in use, work out the ceiling, then start where the gap is largest.
+
+## Design choice: one model, one device, one codebase
+
+inferground targets the mainstream models and devices that run in data centers. It is not a general-purpose framework that tries to run on all hardware; it is an inference engine built for the device. To go after peak performance, we made an unusual choice: every model version on every device has its own codebase.
+
+Coupled at build time, not at run time
+
+The model and the device are chosen at build time. One build produces one binary that serves only “this model × this device,” with the official serving configuration compiled in. There is no model switching at run time and no abstraction layer added to support many kinds of hardware.
+
+No sharing of model- or device-specific code
+
+Each combination has its own kernels, scheduling, and memory layout. Only the serving layer, which depends on neither the model nor the device, is shared (for example, the HTTP API, tokenization, and the cross-request cache framework).
+
+The most direct benefit: an optimization never has to be traded off between several models that share a module, and changing a shared module never means regression-testing a long list of other combinations. Engineers can put all their attention on the combination at hand and the physical limits of its hardware.
+
+## The cost of each optimization stays constant
+
+In an architecture built on shared modules, one kernel or one scheduling policy often serves many models and devices at once. The larger the project, the more each edit has to account for: you must show the change doesn’t hurt the other N combinations, and run regression tests on all N of them. The cost of each optimization grows with the size of the project: O(N).
+
+With independent code per combination, an optimization affects only one combination, and regression testing covers only that one. The cost doesn’t grow with the project: O(1).
+
+With optimizations this cheap, we can keep closing in on the physical limit of every combination instead of being forced to slow down as the project grows.
+
+There is a price: the same idea has to be implemented again in each combination, so there is more code in total. For performance at the limit, we think the price is worth paying. And because changing the shared parts still costs O(N), we have kept the shared serving layer as small as possible.
+
+## Tech stack
+
+- The first public release (2026.12.7) supports four models on one node of 8×NVIDIA B200: GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4. The first release runs on B200, but the architecture was not designed for any one vendor.
+
+- The serving layer and host-side scheduling are written in Rust; in the first release, the device kernels on B200 are written in CUDA. The server is a single binary: the front end starts one worker process per GPU from the same binary, so the front end and the workers always come from the same build. The server process starts no Python interpreter and depends on no other inference framework.
+
+- Supporting a new device takes only a few basic capabilities from the vendor’s software stack: a runtime, a kernel compiler, and a collective communications library (math libraries are optional). The software stacks of the mainstream accelerator vendors all provide these. There is no third-party inference framework or language runtime to port first. To ship the first release on schedule, we reused some mature open-source kernel implementations on B200, regenerated for each model’s actual matrix shapes. Each one sits inside its own model × device code and is a choice made for the first release, not an architectural dependency: on other devices, the same places can hold the vendor’s own kernel libraries or kernels written specifically for that hardware.
+
+## Two reference points: how far from the limit
+
+To make “how far” concrete, we mark every result against two reference points.
+
+| Reference point | Definition | What it means for us |
+| --- | --- | --- |
+| Attainable bound | The speed we reach once every optimization we can already see and have planned is done | Where we go next |
+| Theoretical bound | The speed allowed by the chip’s compute, memory bandwidth, interconnect bandwidth, and power alone, assuming a perfect schedule and no other overhead | A distant goal; no one yet knows how to cover much of the way there |
+
+GLM-5.3 as an example
+
+Where the first-release measurement, the attainable bound, and the theoretical bound sit, in tokens/s. The hatched part runs to the high estimate of the attainable bound.
+
+GLM-5.3 First release: 7,368 tokens/s Attainable bound 7,690–9,040 Theoretical bound 18,100
+
+An analogy: the attainable bound is a race car’s lap time once every planned upgrade is done; the theoretical bound is the lap time set by engine power and tire grip alone.
+
+Our job is to turn the distance between the two, step by step, into work we can schedule.
+
+## Why the theoretical bound is out of reach today
+
+The theoretical bound assumes that each phase is limited only by its tightest resource, that scheduling is perfect, and that everything else costs nothing. The distance from the attainable bound to the theoretical bound is the part we cannot yet name concrete work for. It has four main causes.
+
+Power cap
+
+Each B200 has a power cap of 1,000 W. With the tensor cores fully loaded, the SM clock drops from about 1,965 MHz to 1,250–1,500 MHz, and the tensor cores and HBM cannot both run at their peaks. Part of the time one kernel saves is offset by lower clocks in other kernels.
+
+Expert-parallel synchronization
+
+Every layer of a mixture-of-experts (MoE) model exchanges data between the 8 GPUs twice and waits for the busiest or slowest-clocked GPU. Which GPU is busiest is decided by the model’s routing.
+
+Kernel efficiency at real shapes
+
+Each decode step handles only tens to hundreds of rows, so matrix multiplications, the expert exchange, and small kernels are bound by the fixed latency of each call, not by bandwidth or compute. Sparse attention at real shapes also runs far below the peak of a large matrix multiplication.
+
+Real-world scheduling
+
+In an ideal schedule, all requests start and finish together. In a real test corpus, there are always a few requests whose speculative-decoding drafts never get accepted, and toward the end only one or two requests are still running.
+
+The attainable bound will keep moving toward the theoretical bound only as we turn these problems, one by one, into work we can schedule. It is a long road, and it is why inferground exists.
+
+## See where we are today
+
+First-release results, same-machine comparisons, and how every number was measured are on the Performance and evaluation page. How both bounds are estimated, and the basis for every item, are on each model’s performance page on GitHub.
+
+---
+
+URL: https://inferground.com/en/product/
+
+# An inference engine purpose-built for your model and device
+
+inferground builds a separate binary for every model × device combination, pushing utilization of the device’s compute, memory bandwidth, and interconnect bandwidth toward the ceiling.
+
+## What the first release supports
+
+| Item | First release 2026.12.7 |
+| --- | --- |
+| Hardware | 8×NVIDIA B200 on one node (183 GB of HBM3e per GPU, fully connected over NVLink 5) |
+| Model | GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4 |
+| Parallel layout | Data-parallel attention across 8 GPUs, expert parallelism across 8 GPUs (DP8 + EP8) |
+| Data formats | FP8, MXFP4, and other formats depending on the model; accuracy validated against a reference engine |
+| Speculative decoding | MTP for GLM-5.3 and DeepSeek-V4-Pro, DSpark for DeepSeek-V4.1-Flash, and DFly2 for Hy4 |
+| Build and launch | Built per model and device in about 5–10 minutes on a 32-thread host (plus a 2.7–4.7 GB download the first time); after the build, one command starts the server, with no environment variables or tuning flags to set; Docker image available |
+| Deployment | A single binary, deployed together with its kernel directory; the server process starts no Python interpreter |
+| Serving API | OpenAI- and Anthropic-compatible HTTP API with streaming |
+| Context limit (default) | 1,048,576 tokens for GLM-5.3, DeepSeek-V4-Pro, and DeepSeek-V4.1-Flash; 917,110 tokens for Hy4 (prompt and output combined) |
+| Input | Text for GLM-5.3 and DeepSeek-V4-Pro; text and images for DeepSeek-V4.1-Flash and Hy4 |
+| License | Apache-2.0 |
+
+## Key features
+
+Tailored to each combination
+
+Each combination has its own kernels, scheduling, and memory layout. The model and device are fixed at build time, so there is no extra compatibility layer at run time, and no hardware capability is spent on being “general-purpose.”
+
+A single binary
+
+The first release is written in Rust and CUDA. The server process starts no Python interpreter and depends on no other inference framework. To deploy, copy the binary together with its kernel directory. Build inputs are downloaded at pinned versions with SHA-256 hashes, and you can place them in a local directory first and build offline, which makes delivery into air-gapped networks easier.
+
+Accuracy matches the reference engine
+
+Every model is compared with a reference engine on the same set of questions, and the differences must be within statistical noise. Speculative decoding passes an equivalence check: for Hy4, 108 greedy requests produce token-for-token identical output across six configurations, with speculative decoding off and with 1–5 drafts.
+
+Just as reliable under complex workloads
+
+Beyond the standard method, we test temperature sampling, JSON structured output, clients disconnecting mid-request, and a composite workload of long documents, tool calling, and structured output. For GLM-5.3, all 6,375 requests in the 180-second timed window of the composite-workload phase completed, and none failed or were truncated.
+
+Cross-request cache, on when you need it
+
+Supports a GPU prefix cache, a host-memory tier, and a disk tier, and routes requests across data-parallel ranks by cache hits. Each tier has its own option to turn it on, but all three are off by default: at high concurrency GPU memory is tight, chat and batch requests have low hit rates, and the cache itself has overhead. Turn them on for workloads that share a long system prompt or tool list, for multi-turn conversations, and for agents that resend their history again and again.
+
+## First-release results
+
+Under the official method (8,192 input and 1,024 output tokens per request, 256 concurrent requests), output throughput for the four models in the first release is:
+
+| Model | Output throughput (tokens/s) | Share of the attainable bound |
+| --- | --- | --- |
+| GLM-5.3 | 7,368 | 82%–96% (midpoint 90%) |
+| DeepSeek-V4-Pro | 8,485 | 88%–95% |
+| DeepSeek-V4.1-Flash | 23,487 | 93%–98% |
+| Hy4 | 3,674 | Neutral scenario 71%–73%; optimistic scenario 59%–61% |
+
+The first three models have reached about 90% of their attainable bounds. Hy4 is the newest model line in the first release and still has more room to improve. In release 2026.12.14, output throughput for the four models has risen to 8,718, 8,656, 24,753, and 5,222 tokens/s, respectively. The table above is for the first release, 2026.12.7; attainable bounds will be recalculated for the new release.
+
+## FAQ
+
+**Can it be a drop-in replacement for our current inference service?**
+It depends on your API protocol, request parameters, precision settings, and existing management platform. We start with a compatibility and load assessment, then propose a direct replacement, a side-by-side validation, or a phased migration.
+
+**How soon can I use a newly released model?**
+Once a model is officially released, we publish its support code in the open-source project as soon as we can. Model developers can work with us under NDA before release so the inference implementation is ready in advance. See the Model developers page.
+
+**Do I need to buy a separate management platform?**
+No. inferground is an inference execution engine that plugs into your existing scheduling, routing, and monitoring systems. We work out the exact integration during the assessment.
+
+**How does it relate to cluster scheduling systems like NVIDIA Dynamo and llm-d?**
+They work at different layers and complement each other. Dynamo and llm-d handle cluster-level request routing, autoscaling, and cache scheduling, and use an inference engine as their backend. inferground handles model execution inside each machine, pushing a single node’s hardware toward its ceiling. Whether it can serve directly as the backend for a particular scheduling system depends on interface support: the official support notes have the final word, and we can also confirm it during an assessment.
+
+## Don’t see your model or hardware?
+
+We bring up every new model or device the same way: measure resource usage, work out the ceiling, then optimize item by item to push inference performance toward it. On the hardware side, our focus is emerging inference chips. Tell us your model and hardware combination. We’ll assess engineering feasibility and effort first, then add it through a custom porting project.
+
+---
+
+URL: https://inferground.com/en/performance/
+
+# More tokens from every device, without hurting the user experience
+
+That is the one rule we use to choose our benchmark. This page publishes the first release’s method and results, and how far each result is from its ceiling. The test tool, testkit, is open source along with the engine, so you can download it and run the tests yourself.
+
+## The official method
+
+| Item | Setting |
+| --- | --- |
+| Hardware | One node of 8×NVIDIA B200 |
+| Requests | 8,192 input tokens and 1,024 output tokens per request; 512 requests in total, 256 concurrent |
+| Throughput | Mean output tokens per second over the whole test window |
+| User-experience threshold | TPOT (mean time per output token after the first) of at most 100 ms, or at least about 10 tokens/s per request, on par with human reading speed |
+| Time to first token (TTFT) | No threshold; only the distribution is reported |
+| Accuracy | Compared with a reference engine on the same questions; the difference must be within statistical noise |
+
+Time to first token (TTFT) has no threshold because the test opens with 256 requests arriving at once, with about 2 million input tokens queued for processing. The high TTFT percentiles mostly reflect that burst, not waiting in steady-state operation.
+
+## First-release results: how far from the bounds
+
+How far each model is from its physical limit
+
+A full bar is the model’s own theoretical physical limit; percentages are measured throughput as a share of it. One 8×B200 node, official method; first release 2026.12.7, latest release 2026.12.14.
+
+GLM-5.3 First release 41% → latest 48% Latest measured: 8,718 tokens/s Theoretical physical limit 18,100
+
+DeepSeek-V4-Pro First release 51% → latest 52% Latest measured: 8,656 tokens/s Theoretical physical limit 16,700
+
+DeepSeek-V4.1-Flash First release 29% → latest 31% Latest measured: 24,753 tokens/s Theoretical physical limit 81,000
+
+Hy4 First release 23% → latest 33% Latest measured: 5,222 tokens/s Theoretical physical limit 15,859
+
+| Model | Output throughput (tokens/s) | Attainable bound (tokens/s) | Share of the attainable bound | Theoretical bound (tokens/s, for reference only) |
+| --- | --- | --- | --- | --- |
+| GLM-5.3 | 7,368 | 7,690–9,040 (midpoint 8,180) | 82%–96% (midpoint 90%) | 18,100 |
+| DeepSeek-V4-Pro | 8,485 | 8,980–9,650 | 88%–95% | 16,700 |
+| DeepSeek-V4.1-Flash | 23,487 | 24,050–25,320 | 93%–98% | 81,000 |
+| Hy4 | 3,674 | Neutral 5,060–5,200; optimistic 6,030–6,230 | Neutral 71%–73%; optimistic 59%–61% | 15,859 |
+
+How the attainable bound is calculated
+
+For the first three models, the attainable bound is the measured throughput plus the expected gain of every optimization already scheduled. Each item states its basis, its range of gain, and our confidence in it; optimizations that target the same slice of runtime are counted only once.
+
+Why Hy4 is different
+
+Hy4 is the newest model line in the first release. Its attainable bound assumes it reaches the efficiency we already achieve for GLM-5.3 and DeepSeek-V4-Pro on the same machine: the neutral scenario matches GLM-5.3, and the optimistic scenario also matches DeepSeek-V4-Pro’s decode read bandwidth. The table shows the measurement the bound is based on; with the release defaults, Hy4 measured 3,680 tokens/s.
+
+The theoretical bound is not a promise
+
+It leaves out real costs such as scheduling, host overhead, and load imbalance across GPUs. Its job is to mark where the far-off limit lies.
+
+The first three models are already at about 90% of their attainable bounds. Past that point, there is no concrete way forward yet; the Technology page explains why.
+
+## Same-machine comparison
+
+SGLang, vLLM, TensorRT-LLM, and DeepInfer are fellow travelers on the road to the physical limit, and we have learned a lot from their implementations. For reference, we tested each of them on the same machine with the same method, each tuned to its best configuration.
+
+| Model | inferground (tokens/s) | Other open-source engines on the same machine, each in its best configuration (tokens/s) |
+| --- | --- | --- |
+| GLM-5.3 | 7,368 | TensorRT-LLM 6,176; SGLang 4,892; vLLM 4,820 |
+| DeepSeek-V4-Pro (node B) | 8,468 | SGLang 7,430; TensorRT-LLM 7,195; vLLM 5,843 |
+| DeepSeek-V4.1-Flash (node A) | 23,888 | DeepInfer 22,922 |
+| DeepSeek-V4.1-Flash (node B) | 23,487 | TensorRT-LLM 20,113; vLLM 15,750; SGLang 12,435 |
+| Hy4 | 3,680 | vLLM 2,613; SGLang 2,231 |
+
+We tested on two identical machines (node A and node B) and compared engines only on the same machine, so a few numbers differ slightly from the previous table. DeepInfer and inferground were measured alternately on the same machine in the same time window. Engine versions released after 00:00 UTC on December 2, 2026, were not tested. Some comparisons use commits from development branches or pull requests (SGLang for GLM-5.3; vLLM and SGLang for Hy4); exact versions and commits are on each model’s performance page.
+
+Take GLM-5.3: on the same machine, changing only the inference engine moves throughput anywhere from 4,820 to 8,718 tokens per second, with the fastest about 81% ahead of the slowest. Under this method, all four models run faster than any other open-source engine we measured on the same machine. That was true at the first release, and the lead is wider in the latest release. It was never a goal we set; it is simply where the road toward the physical limit led.
+
+Our peers do better in some scenarios and on some metrics. We list them plainly below, and every one is on our to-do list:
+
+GLM-5.3
+
+At concurrency 1 and 16, vLLM has faster decode steps and higher throughput. TensorRT-LLM’s decode steps match ours or are slightly faster at every concurrency level.
+
+DeepSeek-V4-Pro
+
+Some engines have a lower median time to first token. On the composite workload of long documents, tool calling, and structured output, SGLang has higher throughput.
+
+DeepSeek-V4.1-Flash
+
+On the composite workload, DeepInfer’s throughput is 5.6% higher. Some engines have a lower median time to first token.
+
+Hy4
+
+At concurrency 1, vLLM has a lower TPOT.
+
+Measured against the physical limit, every engine on that machine, ours included, is still far from the theoretical bound. We are all still partway there.
+
+## Fairness rules
+
+- Every engine runs on the same machine, with the same weights, the same test client, and the same requests.
+
+- Every engine uses the same parallel layout as inferground (DP8 + EP8); tensor-parallel layouts are not compared.
+
+- Every engine is tuned (for example, speculative decoding on or off, and draft depth), and its best configuration is used. Each configuration in the comparison is started independently at least twice.
+
+- Every run in the comparison passed testkit’s self-check, which samples the client and the host every 2 seconds to confirm that neither limited the measurement. Our own runs also had an internal 200 ms GPU and host sampler that voids a run if the host stalls for more than 1 second inside the timed window; that sampler is not part of this release.
+
+- Every run in the comparison completed all 512 requests, each with the full 1,024 output tokens.
+
+- Accuracy is compared pairwise with the reference engine on benchmarks such as GSM8K, GPQA Diamond, MMLU-Pro, and LongBench v2; a difference within 2 standard errors is a pass.
+
+- Test environment: 1,000 W power cap per GPU, driver 580.159.04, CUDA 13.0.
+
+## Since the first release: every model is faster
+
+Optimization work on all four models has continued since the first release. The table below shows throughput for the first and latest releases under the same method, and how each compares with the fastest other open-source engine on the same machine.
+
+| Model | First release 2026.12.7 (tokens/s) | Latest release 2026.12.14 (tokens/s) | Gain | Fastest other open-source engine on the same machine (tokens/s) | Lead |
+| --- | --- | --- | --- | --- | --- |
+| GLM-5.3 | 7,368 | 8,718 | +18.3% | TensorRT-LLM 6,176 | +41% |
+| DeepSeek-V4-Pro | 8,485 | 8,656 | +2.0% | SGLang 7,430 | +16% |
+| DeepSeek-V4.1-Flash | 23,888 | 24,753 | +3.6% | DeepInfer 22,922 | +8% |
+| Hy4 | 3,680 | 5,222 | +41.9% | vLLM 2,613 | +100% |
+
+In the first-release column, GLM-5.3 and DeepSeek-V4-Pro use the measured values from the “First-release results” table on this page; DeepSeek-V4.1-Flash uses 23,888, measured in the same-machine comparison with DeepInfer; Hy4 uses 3,680, measured with the release defaults. Gains are calculated from the numbers shown in the table above. Competitor numbers were measured on the same machine at the first release and were not re-measured this round.
+
+The latest release is 2026.12.14.
+
+## Accuracy: matching the reference engines
+
+Speed only matters if the results are correct. Each model is compared pairwise with a reference engine on the same questions, and a difference within 2 standard errors counts as a pass. All four models pass.
+
+| Model | Reference engine | GSM8K | GPQA Diamond | MMLU-Pro | LongBench v2 |
+| --- | --- | --- | --- | --- | --- |
+| GLM-5.3 | SGLang | 0.921 / 0.926 | 0.667 / 0.631 | 0.830 / 0.813 | 0.629 / 0.657 |
+| DeepSeek-V4-Pro | SGLang | 0.952 / 0.952 | 0.737 / 0.732 | 0.821 / 0.825 | — |
+| DeepSeek-V4.1-Flash | DeepInfer | 0.921 / 0.916 | 0.732 / 0.778 | 0.849 / 0.851 | 0.602 / 0.596 |
+| Hy4 | SGLang | 0.948 / 0.950 | 0.657 / 0.662 | 0.821 / 0.809 | 0.725 / 0.685 |
+
+Each cell shows “inferground score / reference engine score.” MMLU-Pro is a fixed 1,400-question subset for all four models. For DeepSeek-V4.1-Flash, LongBench v2 uses the short subset, and the image benchmark MMMU was also run (0.670 / 0.688). Hy4’s GSM8K uses chat format. Smaller sets (such as GPQA Diamond) swing more from run to run, so results are judged by statistical error, not by whether a single number is higher or lower.
+
+Speculative decoding is checked for equivalence. On Hy4, 108 greedy requests produced token-for-token identical output across six configurations: speculative decoding off, and on with 1–5 drafts. On DeepSeek-V4-Pro, switching speculative decoding on and off left 491 of 504 greedy outputs identical, in line with the 493 that match between two runs of the default configuration itself.
+
+## Beyond the official method
+
+We also measured low concurrency (short chats at concurrency 1, 16, and 64; DeepSeek-V4-Pro was not measured in this release) and mixed-load phases, each timed for 180 seconds: greedy, temperature 0.7, 10% JSON structured output, 5% of clients disconnecting midway, and a composite workload of long documents, tool calling, and structured output. In the composite-workload phase, for example, GLM-5.3 generated 9,490 tokens per second, against 2,100 for SGLang on the same machine, and all 6,375 requests completed, with no failures or truncations. Full data for each model is on its performance page on GitHub.
+
+## Test your own inference engine with the same tool
+
+Every number on this page was measured with testkit, a black-box test system that is open source along with the engine and covers correctness, accuracy, stability, and performance. It talks to the inference server only through standard HTTP APIs, so it can test any server compatible with the OpenAI or Anthropic API: inferground itself, or other engines such as SGLang and vLLM. We also use it to record the reference baselines of other engines.
+
+You’ll find testkit in the testkit directory of the GitHub repository, released under Apache-2.0. Anyone can download it to test their own inference engine or to reproduce the results on this page.
+
+### What testkit tests
+
+| Suite | What it tests | Pass criteria |
+| --- | --- | --- |
+| smoke | Startup, health checks, chat and streaming, model listing, and graceful shutdown | All checks pass |
+| api | Field formats and stream framing, stop conditions, logprobs, and error codes; tool calling, reasoning content, and structured output (JSON schema, regex); Anthropic /v1/messages and official SDK compatibility | Item-by-item protocol checks; at least 98% valid tool calls and structured outputs |
+| correctness | Whether two runs agree; whether greedy output matches the reference engine; logprob error; sampling distribution; whether results are equivalent with speculative decoding on or off and with cache hits or misses | Compared with itself and with the reference engine, judged by statistical tests |
+| accuracy | GSM8K (1,319 questions), MMLU-Pro (fixed 1,400-question subset), GPQA Diamond (198 questions), and LongBench v2 (short subset); MMMU as well for vision models | Difference from the reference engine within the tolerance of the combined standard error |
+| cache | Hit rate and throughput for multi-turn chat, shared system prompts, and long documents; eviction pressure; disk cache after a restart | Hit rate at or above the threshold, with no errors |
+| stability | Long runs under mixed load, concurrency ramping to twice capacity, disconnect storms, fuzzing, maximum context, graceful shutdown, and killed worker processes | No crashes; growth in memory, GPU memory, and file handles within thresholds |
+| perf | The official method (256 concurrent requests, 8K input and 1K output, closed loop); TTFT and TPOT percentiles at concurrency 1, 16, and 64; throughput with cache hits; five-phase mixed load | Official throughput compared with the published baseline; no mixed-load phase may be significantly slower than a competitor’s baseline on the same machine |
+
+## Key practices in our methodology
+
+Timing matches industry practice
+
+Official throughput is timed the same way as SGLang’s bench_serving: warm up, flush the cache, start in sync, and time from the release of the requests to the end of the last one.
+
+Traceable reference baselines
+
+The same test cases are first run on the reference engine and recorded as a baseline. Every record states the engine, version, launch arguments, weights, and date.
+
+Judged by statistics, not single numbers
+
+Accuracy is judged by standard error, sampling distributions by a chi-squared test or KL divergence, and mixed load by Welch’s t-test. A difference that is not significant is not counted as falling behind.
+
+The measurement is checked too
+
+Client CPU, system CPU, and GPU utilization are sampled every 2 seconds. If the client becomes the bottleneck or the host stalls for 10 seconds or more, the run is voided.
+
+Results can be compared case by case
+
+Each suite writes a result.json that records fingerprints of the binary, source commit, driver, CUDA, and weights. Case IDs are fixed, so results from different models, machines, and engines can be compared case by case.
+
+No code changes to add a model
+
+Everything model- or hardware-specific lives in two TOML profiles, and the tests never name a model. Adding a model or a machine only takes new profiles and baselines.
+
+## Run it yourself
+
+- Download and install Get the inferground source from GitHub and run pip install -e testkit from the repository root. Requires Python 3.10 or later.
+
+- Prepare the eval data Download the eval sets once; each file’s SHA-256 is verified. The eval sets are not distributed with the repository, and the input corpus for the official method is generated locally with a pinned tokenizer version.
+
+- Test your server Start your inference server, point --base-url at it, and pick the matching profiles with --model and --hw. To try just the API first, run only the smoke and api suites.
+
+- Compare results Compare two runs case by case, or record a reference engine’s results as a baseline first and compare your engine against it.
+
+pip install -e testkit # install from the repo root; needs Python 3.10 or later testkit data import --allow-network # download and verify the eval sets (only once) # test a running server (suites: smoke, api, correctness, accuracy, cache, stability, perf, or full) testkit run --model glm53 --hw b200x8 --suite full \ --base-url http://127.0.0.1:30000 --out runs/mine testkit compare runs/a runs/b # compare two runs case by case
+
+After installing, run testkit commands from a directory outside the repository.
+
+The repository currently ships profiles for the four first-release models (glm53, dsv4pro, dsv41f, and hy4) and for 8×B200 (b200x8). To test another model or machine, add a model profile, a hardware profile, and reference baselines; no code changes are needed. testkit also comes with a fake server that runs on the CPU and a self-test suite, so you can get the commands working before you have a GPU. Full instructions are in testkit/README.md in the repository.
+
+The eval code in testkit and the measurement logic of its load generator are ported from SGLang (Apache-2.0); the eval scripts in that code were in turn adapted from openai/simple-evals (MIT). The eval datasets keep their own licenses and are not distributed with the repository.
+
+## Speed only matters if the release is reliable
+
+Every number on this page comes from a tested release. Before any change that affects how a model runs becomes the default, it must pass three gates, scoped to what it touches: results must not get worse, speed must not improve at just one point, and stability must hold beyond ideal conditions.
+
+Correctness: results must not get worse
+
+An optimization that claims it “does not change results” has its output compared token by token with the optimization on and off. Against the reference engine, we compare greedy output, probability error, and sampling distributions, measuring the numerical noise first and then judging whether a difference exceeds it. On standard benchmarks, the difference must be within 2 standard errors.
+
+Performance: not just fast at one point
+
+A change that touches GPU code must not lower official throughput by more than 2%. Throughput and time to first token are also measured under five kinds of mixed traffic. Whether a change is enabled by default depends on several rounds of the old and new versions running alternately on the same machine, with the pass criteria written down before the runs start.
+
+Stress: not just stable under ideal conditions
+
+Long mixed-load runs to catch memory, GPU memory, and handle leaks; concurrency raised to twice capacity, then a mass client disconnect; malformed requests, oversized requests, and context-length edge cases; worker processes killed and shutdown signals sent mid-run.
+
+The point of a standard is to be willing to say “no.” Of the changes made since the first release, some are now on by default and some were stopped. A prefill with 4-bit activations for DeepSeek-V4.1-Flash passed every numerical check, but its full-node timing missed the bar set in advance, so it was not adopted. A batch of GLM-5.3 optimizations passed every code check, but a few section references in the docs did not follow conventions, so the whole batch was sent back and merged only after fixes.
+
+## Next steps
+
+Each model has a work list ordered by expected gain, and each item states its basis and our confidence in it. Here are the top items:
+
+| Model | Top of the list | Expected gain (official method) |
+| --- | --- | --- |
+| GLM-5.3 | Low-latency path for the verify-step expert exchange; a second round of small-kernel fusion in prefill; two-batch overlap for the prefill expert exchange; faster sparse MLA attention | Eight items combined: +4% to +23%, midpoint about +11% |
+| DeepSeek-V4-Pro | Small-kernel fusion in decode; a new kernel structure for decode dense GEMMs; a shorter cross-GPU protocol for MegaMoE; replicating hot experts | Twelve items combined: +5.8% to +13.7% |
+| DeepSeek-V4.1-Flash | Small-row decode kernels (split-K GEMM, sparse attention split over keys); the second half of the decode MoE kernel; prefill mHC; small host-side items | Five items combined: +2.4% to +7.8% |
+| Hy4 | Context-parallel prefill, so the load is balanced across the 8 GPUs in every prefill step; per-row prefill cost brought down to GLM-5.3’s level; verify-step read bandwidth matched to GLM-5.3, and to DeepSeek-V4-Pro in the optimistic scenario | Neutral +38% to +42%, optimistic +64% to +70% |
+
+Under mixed load, the biggest single improvement for DeepSeek-V4-Pro is keeping prefill from pausing decode. Together with the other items, its composite-workload result is expected to improve by 19% to 61%.
+
+## Evaluate in your own environment
+
+The published results apply only to the devices, models, and method above. Different model versions, input and output lengths, concurrency, or latency requirements will give different results. You can start by running testkit in your own environment. If you want us involved, we’ll use the same method to measure where you stand, find the bottlenecks, and lay out a practical optimization path. See the contact page for what to include when you write to us.
+
+---
+
+URL: https://inferground.com/en/open-source/
+
+# Open source, so anyone can use inferground as a baseline
+
+inferground is open source under Apache-2.0: free to use, modify, and distribute, including for commercial purposes. On that foundation, we offer enterprises deployment, porting, and long-term maintenance services.
+
+## Open-source release
+
+| Item | Details |
+| --- | --- |
+| First release | 2026.12.7 (December 7, 2026) |
+| License | Apache-2.0 |
+| Source repository | GitHub: InferGround/inferground |
+| Supported models and hardware | GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4 on one node of 8×NVIDIA B200 |
+| What’s published | Source code, the testkit test tool, the official method, and performance pages with reproduction commands for all four models |
+
+## Build on it and keep closing in on the limit
+
+Anyone is welcome to build on it and keep exploring: try another parallel layout, write a better kernel, or test a new scheduling approach. Each combination’s code is independent, so changing one combination does not affect the others.
+
+Code and docs are mainly in English, with a Simplified Chinese README. The project was started and is maintained by our team, and we plan to open up governance gradually so that long-term community contributors can become maintainers. The community’s next focus is support for more inference chips: each device’s code lives in its own directory, so chip vendors can work directly on development and optimization for their own devices without affecting other devices.
+
+## Contributing
+
+How to submit
+
+Open an issue or pull request in the GitHub repository. For anything beyond a bug fix, open an issue first to discuss the design. Code and docs are in English, and every commit is signed off under the DCO (Developer Certificate of Origin) with git commit -s. The full rules are in CONTRIBUTING.md in the repository.
+
+Merge criteria
+
+Changes that touch GPU code must not regress official throughput by more than 2% and must include the result.json from the relevant testkit tests on 8×B200. Changes that affect how a model runs must pass the same three gates as internal changes: correctness, performance, and stress. That means token-by-token output checks, an official-throughput regression of no more than 2%, and a long mixed-workload run to check for leaks. Before merging into main, a change must also pass more than 8,000 automated unit tests, static checks, a license scan, and a scan for internal information. For the full criteria, see Every change clears three gates first.
+
+Reporting vulnerabilities
+
+Don’t report security problems in public issues. Report them through GitHub’s private vulnerability reporting, with the affected release or commit, the build options, and a description of the impact. We aim to acknowledge reports within 3 business days and will agree on a disclosure timeline with you. Only the latest release receives security fixes.
+
+Secure deployment
+
+By default, the server listens only on localhost. To serve external traffic, set an API key and put the server behind a reverse proxy with TLS enabled.
+
+## Call for devices
+
+If you have data-center hardware we don’t support yet, we’d welcome you to join the porting work. The port is open-sourced with the project. See the Ecosystem partnerships page for how we work together and what to prepare.
+
+## Self-host or use enterprise services
+
+The code is free. What enterprises pay for is the ongoing responsibility they would rather not carry themselves: validation and upgrades in production, troubleshooting, and support for new models and devices.
+
+The open-source project inferground and the company InferGround share a name. The project was started and is maintained by the team, and it publishes its source code, benchmark method, and each model’s test results; anyone can download and use it for free and help improve it. The company is the project’s commercial arm, offering paid services to enterprises that need help going live, long-term maintenance, or support for new models and chips. The split is similar to the one between Linux and Red Hat: the project is open source and free, and the company provides enterprise-grade products and services.
+
+|  | Open source, self-hosted | InferGround enterprise services |
+| --- | --- | --- |
+| Cost | Free, under the Apache-2.0 license | Quoted by scope and services |
+| Supported combinations | Officially supported models and hardware | Supported combinations, plus models or hardware added for you |
+| Deployment and go-live | On your own | Help with deployment, load validation, and go-live |
+| Release maintenance | Follow public releases | Releases validated for your production environment, with updates and regression testing |
+| Technical support | Issues and pull requests on GitHub | Agreed channels, hours, and response targets |
+| New models and hardware | Build it yourself or raise it with the community | Custom Porting & Optimization, pushing your hardware’s inference performance as far as it goes |
+
+Each set of rules is governed by its own document: the license covers your rights to use the code, the trademark guidelines cover use of the name and logo, and the contribution guidelines cover how to take part in the project.
+
+## FAQ
+
+**Can I use the open-source version commercially?**
+Yes. Apache-2.0 allows commercial use, modification, and redistribution. When you redistribute, you must include the license, add prominent notices to any files you modified stating that you changed them, keep the original copyright, patent, trademark, and attribution notices, and include the attribution notices from the NOTICE file. The license grants no trademark rights. Model weights and the third-party components downloaded at build time are used under their own licenses. The license text in the repository is authoritative.
+
+**Do I have to buy enterprise services to use it?**
+No. You don’t need to buy anything to use the open-source code or take part in the community. Enterprise services cover deployment, maintenance, and new engineering work within an agreed scope, and you can validate the open-source version yourself before you buy.
+
+**Can I use the inferground name to release a modified version or offer services?**
+You can truthfully say it is “based on inferground,” but you must not suggest that it is an official version, officially certified, or affiliated with us. See the trademark guidelines for details.
+
+**Releases come out often. How do you ensure quality?**
+Before any change that affects how a model runs becomes default behavior, it must clear three gates on a full 8×B200 machine: correctness, performance, and stress. Release candidates accept only fixes, and any model with changes is retested on GPU for correctness and official throughput. Since the first release, some optimizations have been rejected for falling short of criteria written down in advance, and one batch of changes was sent back in full because its documentation did not meet our standards.
+
+## Start with the open-source version, then decide on enterprise services
+
+Get the source directly from GitHub. When you need production deployment, long-term maintenance, or support for new hardware, talk to us about the right way to work together.
+
+---
+
+URL: https://inferground.com/en/services/subscription/
+
+# From launch through long-term operation, we stand behind your production deployment
+
+The open-source version is updated on the community’s schedule. Production needs a smooth launch, predictable upgrades, and a clear owner when something goes wrong. The Production Subscription provides these for the models and devices in your agreement.
+
+## What the subscription includes
+
+Launch support
+
+On your first deployment, we help with environment checks, pre-launch validation, load rehearsals, and rollback testing, as described below.
+
+Validated version
+
+A version validated for your model, device, precision, and parallel layout, documenting the conditions it runs under and how it performs. “Validated” here means tested by us under the agreed conditions, not certified by a third party.
+
+Standard updates
+
+Every update states what changed, which environments it applies to, and what upgrading will affect.
+
+Regression testing
+
+Before each update, we re-measure accuracy, latency, and throughput in the agreed standard scenarios to confirm nothing has regressed.
+
+Technical support
+
+We take issues through agreed channels and help diagnose and resolve them. We tell you in advance which logs, configurations, and reproduction materials we need for troubleshooting.
+
+## From launch to long-term maintenance
+
+- Confirm the environment Define the model, precision, devices, topology, and production workload. Map your existing scheduling, routing, access control, logging, and monitoring systems, and identify integration points, dependencies, and owners.
+
+- Pre-launch validation Measure accuracy, time to first token, generation speed, throughput, and stability in your environment, keeping the versions, parameters, and raw results. Only results that meet the agreed conditions can be used to sign off the launch.
+
+- Rehearsal and cutover Rehearse with a representative workload and check error handling, monitoring, recovery, and rollback procedures. Then cut over traffic or add capacity through your change-management process.
+
+- Long-term maintenance After launch, we provide updates, regression testing, and technical support within the subscription scope. When a new model, device, or business requirement comes up, we assess the impact first, then decide whether it’s a standard update or custom project work.
+
+## Who does what
+
+Us
+
+We handle the software and technical work within the subscription scope, and document the operating conditions, known limitations, and validation results.
+
+You
+
+You provide authorized access to the environment, your business requirements, and the data we need, and you operate the agreed infrastructure and your services.
+
+Third-party systems
+
+When other systems are involved, we agree together on the interfaces and who is responsible for what.
+
+## What you can verify in every delivery
+
+- Version numbers of the binary, image, or other build artifacts
+
+- Hardware, drivers, dependencies, configuration, and deployment steps
+
+- Workloads, criteria, and reports for launch validation and regression testing
+
+- Guidance on monitoring, filing issues, rollback, and upgrades
+
+- What is maintained, for how long, and who is responsible for service
+
+## How we scope a subscription
+
+The subscription covers models and devices the project already supports. Scope is set by five things: the number of production GPUs, models and versions, devices and topology, the maintenance term, and the service level. When your scale or environment changes, coverage changes with it. Fees are based on the production GPUs covered, the service level, and the subscription term, using capacity tiers, so they always match what we actually maintain. If the same devices, for the same period and the same support obligation, are already covered by a direct subscription or an OEM partnership, the proposal states which one covers them, and you aren’t charged twice.
+
+New models, new devices, major topology changes, and customer-specific features are new engineering work. They run as a separate Custom Porting & Optimization project and join the subscription once complete. That keeps responsibility for routine maintenance and for new development clearly apart.
+
+## Optional services
+
+For business-critical services, you can also add regression testing on your own scenarios, long-term support (LTS) versions, a dedicated technical lead, and support for key launches. We confirm what each of these can deliver item by item, depending on how mature it is, and spell out the scenarios, versions, number of engagements, term, and responsibilities covered. Billing follows the service package you choose; dedicated work lists its effort and deliverables separately. Support hours and response targets are listed in the service description.
+
+## What we need to get started
+
+- The models, precision, and software and dependency versions you run in production today
+
+- Device model, count, topology, and deployment location
+
+- Standard workloads, key business scenarios, and service requirements
+
+- Target launch date, version change plans, maintenance term, and upgrade constraints
+
+- Who operates what on each side, and the channels for handling issues
+
+Contact us even if you don’t have all of this yet.
+
+## FAQ
+
+**Is there a standard published price?**
+No. The amount of work varies widely across models, environments, and service scopes. We agree on scope with you first. If the combination is new or the gains are still uncertain, we start with whatever assessment is needed. Then we explain what the product, engineering, and services each include, and give you a quote and delivery plan that match the scope.
+
+**Does the subscription cover every new model and device?**
+No. The subscription covers the environments listed in the contract. For a new combination, we first estimate the work, then decide whether it falls under standard updates or a custom project.
+
+**How long does it take to go live?**
+It depends on environment readiness, system integration, and the scope of validation. Supported combinations need no extra development; the work is mostly deployment and validation. Once your requirements are mapped out, we give you a phased plan.
+
+**Can it be deployed on an air-gapped network?**
+Yes. Build inputs can be staged in a local directory for an offline build, and deployment only means copying the binary and its kernel directory. The server process starts no Python interpreter. See the Inference engine page for details. Drivers, model weights, access methods, and maintenance procedures need to be confirmed for your environment.
+
+**Is upgrading to the latest release required?**
+No. Your upgrade cadence is set by your business needs and the supported version lifecycle. If you need to stay on one version long term, you can choose a long-term support (LTS) version.
+
+**Is there a fixed response time?**
+It depends on your service level. Support hours, response targets, and escalation paths are set by issue severity and the service level you choose, and written into the service description.
+
+## Scope your subscription
+
+Tell us the models and devices you run in production and your service requirements. We’ll confirm the scope and send you a proposal and quote.
+
+---
+
+URL: https://inferground.com/en/services/optimization/
+
+# Close in on the limit with your own models and hardware
+
+In inferground, every combination is its own codebase, built for the device. When you need a new model, a new chip, or a specific workload, we build and optimize it as a project, through to launch in your environment, so the same hardware delivers higher inference performance, raising revenue and lowering costs.
+
+## Where it fits
+
+New models
+
+A new model architecture, weight format, or precision needs support across the full path: loading, execution, and serving.
+
+New devices
+
+A new accelerator, memory system, or interconnect needs a dedicated implementation, from kernels to scheduling.
+
+Complex topologies
+
+A specific multi-GPU or cluster setup means re-analyzing compute, communication, and runtime constraints.
+
+Specific workloads
+
+Unusual input and output lengths, concurrency, arrival patterns, or latency requirements need targeted optimization.
+
+## How a project runs
+
+- Define success criteria Define the model, precision, devices, topology, and workload. Map your existing scheduling, routing, access control, logging, and monitoring systems, and identify integration points and owners. Agree on acceptance criteria for accuracy, latency, throughput, and stability, and measure the current baseline.
+
+- Correct first, then fast First get the target combination running correctly and meeting its accuracy targets. Then measure how each resource is used and work out the limit.
+
+- Start where the gap is largest Work through optimizations in order of expected gain, documenting the basis, expected gain range, and confidence for each.
+
+- Like-for-like validation Measure accuracy, time to first token, generation speed, throughput, and stability under comparable conditions, keeping the versions, parameters, workloads, and raw results. Only results that meet the acceptance criteria can be used to sign off the launch.
+
+- Launch and handover Rehearse with a representative workload and check error handling, monitoring, recovery, and rollback procedures, then go live. Hand over the results and agree on ongoing maintenance, which can move straight into a Production Subscription.
+
+## Deliverables
+
+- Binaries or build artifacts within the agreed scope
+
+- Environment, dependencies, runtime parameters, and deployment instructions
+
+- Accuracy and performance test methods, scripts, and reports
+
+- Before-and-after performance comparison, performance and bottleneck analysis, and recommendations for further optimization
+
+- Records of launch rehearsals and rollback tests
+
+- Known limitations, risks, and upgrade and rollback requirements
+
+- Handover records and the scope of ongoing maintenance
+
+## Pricing and responsibilities
+
+We quote by engineering scope and milestones. Hardware resources, third-party dependencies, changes to your systems, test data, and acceptance responsibilities are written down before work starts. Performance targets are agreed after a feasibility assessment. Results for existing models are not a commitment for a new combination.
+
+## FAQ
+
+**Do you commit to a fixed percentage gain?**
+Not up front. How much room there is depends on the current baseline and the actual bottlenecks. We complete an assessment first, then agree on verifiable targets and a phased plan.
+
+**Can you do just an assessment?**
+Yes. The assessment covers where things stand, the main bottlenecks, how much room there is to improve, and the engineering direction we recommend. Then you decide whether to go ahead with development.
+
+**Do you charge for performance testing?**
+Conversations about your needs are free. The scope, resources, and cost of any testing are confirmed before it starts, and starting a conversation is not an order.
+
+**How long does a project take?**
+It depends on the complexity of the target combination, environment readiness, system integration, and the scope of validation. After the feasibility assessment, we give you a phased plan.
+
+**Are changes to the existing platform included?**
+Not by default. We first draw the lines between the engine, your platform, and third-party components. Any changes needed go into the engineering scope and are quoted separately.
+
+**Who maintains it afterward?**
+Your team can take it over, or it can move into a Production Subscription. Handover responsibilities are written into the project.
+
+## Assess first, then commit
+
+Tell us your target model, devices, and workload. We’ll measure the current baseline and main bottlenecks first, then agree on verifiable targets and a phased plan.
+
+---
+
+URL: https://inferground.com/en/solutions/
+
+# Put inference performance to work for your business
+
+Every team faces different compute, delivery, and maintenance problems. We start from the models, devices, and workloads you actually run, measure where you stand and where the limit is, and then agree on what to work on together.
+
+### AI data centers and cloud providers
+
+Serve more inference on the same hardware. Your main models produce more tokens with accuracy matching the reference engine, your model API’s cost per token drops, and new models reach your catalog sooner.
+
+See the data center and cloud solution
+
+### Chip vendors
+
+Using only your own software stack, we write a device layer just for your chip, so mainstream LLMs run with outstanding performance on it. The port is open-sourced as part of the project, building a mainstream-model ecosystem for your chip.
+
+See the chip vendor solution
+
+### Enterprise on-premises inference
+
+Serve more requests on the hardware you already have. With accuracy matched and response times on target, you can tell how much more load you can take on and when you’ll need to add capacity.
+
+See the on-premises solution
+
+### Model developers
+
+We write inference code just for your model, for higher performance with accuracy matching the reference engine. The port is open-sourced as part of the project, so users can download and deploy it for free.
+
+See the model developer solution
+
+### Server OEMs and appliances
+
+Ship each system with an inference engine tuned for it, plus reference configurations and validation documents, with a clear split of responsibility for version maintenance and after-sales support.
+
+See the OEM and appliance solution
+
+## Start with a joint assessment
+
+Tell us your main models, target devices, typical traffic, current problems, and service goals. We’ll judge whether we’re a fit and discuss the baseline, validation scope, and next steps.
+
+---
+
+URL: https://inferground.com/en/solutions/compute-providers/
+
+# Serve more inference on the same hardware
+
+Data centers and cloud providers sell inference that meets the bar on both quality and speed. We push your main models’ throughput on your hardware toward the physical limit, with accuracy matching the reference engine, so every GPU produces more tokens you can sell.
+
+## The problems you face
+
+Your customers aren’t buying peak benchmark scores. They’re buying a service that meets the bar on quality and responsiveness. Speeding up often means low-precision formats such as FP8 and FP4, and a small difference in how an operator is implemented can push outputs away from the official reference. Users feel the model has been “dumbed down,” and you can’t launch the service with confidence.
+
+Once the model, the input and output lengths, or the concurrency mix changes, a one-off benchmark result has to be re-validated under real load. Model updates, configuration changes, and production troubleshooting keep tying up engineering time as well.
+
+## Three more things cloud providers care about
+
+Cost per token for model APIs
+
+For a model API billed per token, gross margin depends on how many tokens each GPU can generate per second. With the same hardware and the same costs, 41% more throughput cuts the hardware cost per token by about 29%.
+
+List new models sooner
+
+When a mainstream open-source model is released, support for it ships in the open-source project as soon as we can manage. When a model developer works with us before release, we can prepare earlier, and cloud platforms can list the new model sooner.
+
+Multi-model, multi-tenant platforms
+
+Each “model × device” combination is its own binary, so you can deploy and scale each model independently without affecting the others. Your platform handles tenant isolation, quotas, and billing; inferground plugs in as the execution engine, and how it integrates is settled during the assessment.
+
+## How we work
+
+Pick the combinations worth optimizing
+
+Together we define the model, precision, devices, topology, and production workload, and agree on acceptance targets for accuracy, latency, throughput, and stability.
+
+Compare on the same machine
+
+On your hardware, compare inferground with the engine you run today using the same method: check accuracy first, then count only output from requests that complete successfully and meet the response requirements. Keep the binaries, configurations, and test records.
+
+Take the gains into production
+
+Go live after deployment checks, load rehearsals, and rollback testing, then keep delivering through version maintenance and regression testing.
+
+## Where the gains show up
+
+Take the latest release: on the same 8×B200 machine, GLM-5.3 runs at 8,718 tokens/s, against 6,176 tokens/s for the fastest other open-source engine on that machine. The same hardware produces about 41% more tokens.
+
+Whether the extra capacity turns into revenue also depends on your customer demand, utilization, and pricing. In the assessment, we calculate technical output and business results separately.
+
+## Faster, without dumbing the model down
+
+Extra tokens only sell if the output is correct. Our speedups don’t come at the cost of accuracy:
+
+Every model, checked one by one
+
+Each model is compared with the reference engine in a paired test on the same set of evaluation questions. It passes only if the difference is within 2 standard errors; if it fails, we trace the deviation layer by layer. All four models in the first release passed.
+
+Speedups that don’t change the output
+
+Speculative decoding just guesses a few tokens ahead, then verifies them in one pass. With Hy4, for example, the same batch of requests produces token-for-token identical output with speculative decoding off and on.
+
+Check it yourself
+
+Our test tool, testkit, is open source along with the code and tests the engine purely as a black box through the standard API. Accuracy is part of launch acceptance and of the regression tests for every update after that.
+
+## FAQ
+
+**Can we start by assessing one set of models and devices?**
+Yes. Start with one set of models, devices, and workloads from your core business, confirm the technical gains and delivery requirements, then decide whether to expand the scope.
+
+**Does 41% more throughput mean 41% more revenue?**
+Not directly. Revenue also depends on demand, utilization, and pricing. The assessment gives you the technical results and the business estimates separately.
+
+**Do we need to buy a full management platform?**
+No. We first define what your existing platform does and what the inference engine does, then decide whether any integration or extra tooling is needed.
+
+**Can it plug into our existing model API platform?**
+It can plug in as the execution engine behind your existing routing, billing, and monitoring systems. The specific interfaces and integration approach are confirmed for your platform during the assessment.
+
+## Start with the inference you already serve
+
+Tell us your main models, fleet size, and response requirements, and we’ll identify the optimization targets worth validating.
+
+---
+
+URL: https://inferground.com/en/solutions/chip-vendors/
+
+# Get top performance from your chip on mainstream LLMs
+
+Using only your own runtime, kernel compiler, and collective communications library, we write a device layer for each of your chips and bring its use of compute, memory bandwidth, and interconnect close to the limit. The port ships open source with the project, so your customers can download and deploy it for free.
+
+## What chip vendors are up against
+
+Having chips doesn’t mean having compute
+
+Customers choose chips by how many tokens per second mainstream models produce on them. Run GLM-5.3 on the same 8×B200 machine, change only the inference engine, and throughput ranges from 4,820 to 8,718 tokens/s, a gap of about 81% between the fastest and the slowest.
+
+More accelerators in the data center
+
+Data centers are deploying a wider range of AI accelerators, and they need more than models that merely run: they need inference performance on mainstream models pushed toward the hardware limit.
+
+Constrained by CUDA
+
+vLLM and SGLang, the leading open-source inference engines, are built around CUDA and PyTorch. A new chip must first be brought up on PyTorch and other intermediate layers, then have its operators ported one at a time. Its final performance is often capped by how well that layer supports it.
+
+## What we do for chip vendors
+
+The performance your chip should deliver, and a sharper competitive edge
+
+We write a device layer specifically for your chip, bringing its use of compute, memory bandwidth, and interconnect close to the limit. What you get: performance optimization and bottleneck analysis for each model.
+
+An inference path independent of CUDA
+
+We use only your own runtime, kernel compiler, and collective communications library (math libraries optional), which every major accelerator vendor’s stack already has. There’s no need to port PyTorch or other third-party frameworks first, or to wait for upstream projects to accept patches. What you get: a device layer written only for your chip, making full use of its specialized capabilities.
+
+Open source, transparent, and under your control
+
+The port is open source under Apache-2.0, with perpetual, irrevocable rights of use. Your customers can audit the code and deploy it themselves, without lock-in to any single vendor. What you get: a place on the public support list, and an application ecosystem built on mainstream models.
+
+## Performance first: one model, one device, one codebase
+
+We put performance first. Instead of one codebase for all hardware, we write and optimize each “model × chip” combination on its own. To support many kinds of hardware, a general-purpose engine needs abstractions, so it can only be designed around the capabilities every vendor shares. A device layer written for your chip can use its specialized instructions, memory hierarchy, and interconnect topology directly.
+
+Dedicated kernels and scheduling
+
+Kernels, batch scheduling, and memory layout are written for this one model on this one chip.
+
+No compromises for other hardware
+
+With no cross-hardware abstraction layer, there’s no “lowest common denominator,” and your chip’s strengths aren’t flattened out.
+
+Data layout tailored to the device
+
+On first launch, the official weights are converted into the layout that best suits your chip’s kernels.
+
+Optimization can keep going
+
+Each optimization only has to be validated on this one combination, so its cost doesn’t grow with the project, and we can keep closing in on the chip’s limit.
+
+## Latest results
+
+This approach has been validated on NVIDIA B200. On the same 8×B200 machine, all four mainstream models get higher throughput with this approach than with any other open-source engine we measured there. Against the fastest other engine on the same machine, Hy4 leads by 100%, GLM-5.3 by 41%, DeepSeek-V4-Pro by 16%, and DeepSeek-V4.1-Flash by 8%. Each model’s accuracy is checked against a reference engine, and the differences are within statistical noise. The method and the commands to reproduce the results are published with the source.
+
+Our peers do better in some scenarios and on some metrics, and the Performance and evaluation page lists those cases openly.
+
+## Performance and bottleneck analysis
+
+Not just benchmark scores: we show which resource is holding your chip back.
+
+- Measure how much of each resource is used We profile every step with hardware counters to see how much compute, memory bandwidth, and interconnect it uses.
+
+- Work out the device’s ceiling The highest speed theoretically possible when compute, memory bandwidth, interconnect, and power are the only constraints. The ceiling is a reference, not a promise.
+
+- Start where the gap is largest We break the gap down into a ranked work list. Each item states its basis, expected gain, and how confident we are in it.
+
+Applied to your chip, this gives you: resource usage and bottlenecks for each model; how much more software can deliver, and which items to tackle first; and recommendations for your software stack and your next chip. For the bottleneck analysis we published for the first release on B200 (power cap, expert-parallel synchronization, kernel efficiency at real shapes), see the Technology page.
+
+## Open source and an application ecosystem
+
+We open-source the port, so your chip comes with an ecosystem of mainstream models.
+
+- Joint porting Push the inference performance of mainstream models on your chip toward the hardware limit.
+
+- Open-source release The port is released under Apache-2.0 and added to the public support list.
+
+- Direct downstream use AI data centers, cloud providers, enterprises, and developers download and deploy it for free, with an OpenAI-compatible API.
+
+- More deployments, more demand Real workloads bring demand for new models and new use cases, which drives the next round of porting and optimization.
+
+A lower barrier for customer trials
+
+Your customers can validate mainstream models on your chip without buying a software license.
+
+Your software stack is unaffected
+
+inferground calls your runtime, compiler, and communications libraries through their C interfaces. They stay under your own license.
+
+Results published jointly
+
+Public results are published once both sides have confirmed them, and each result stays tied to the test conditions behind it.
+
+## A focus on emerging inference chips
+
+The first release runs on NVIDIA B200, but the architecture was never designed around any single vendor. With it, we want every inference chip to push mainstream models toward its own hardware limit using its own software stack, so that LLM inference is not tied to any single ecosystem. The community’s next focus is support for more inference chips, and we are looking for our first chip vendor partners.
+
+## FAQ
+
+**Do you already support our chip?**
+The first release supports only NVIDIA B200. Other chips can be added through a custom porting project, and support for more inference chips is the community’s next focus. Raise it on GitHub or email bd@inferground.com.
+
+**Can we choose which models to optimize for?**
+Yes. Together we agree on priority models and typical workloads, and set acceptance criteria around the quality, latency, and throughput your customers care about.
+
+**What should we prepare for the first technical discussion?**
+Your chip model and network setup, software stack and versions, priority models, and how we can access the hardware. The full checklist is under “Call for devices” on the Ecosystem partnerships page. If you don’t have everything yet, contact us anyway and we’ll start with the model you want to run first.
+
+## Start with one model and validate your chip
+
+Tell us your chip model, software stack, and priority models. We’ll start with the model you want to run first.
+
+---
+
+URL: https://inferground.com/en/solutions/private-inference/
+
+# Serve more requests on the hardware you already have
+
+We optimize for your main models and your deployment environment. With accuracy matching the reference implementation and response times on target, your existing hardware serves more and your unit cost of inference goes down.
+
+## Capacity decisions backed by data
+
+As demand grows, you need to know how much headroom your current hardware has left. A model upgrade, higher concurrency, or longer inputs all change how inference performs. Only by measuring accuracy, response times, resource use, and stability under one set of conditions can you tell what to optimize and when to add hardware.
+
+## How we work
+
+Turn business requirements into test conditions
+
+Confirm the model, precision, input and output profile, concurrency, and response requirements.
+
+Assess resource efficiency
+
+At the same accuracy and response requirements, compare throughput and the GPU-hours needed to do the same work.
+
+Controlled launch
+
+Lock down the binaries, configuration, validation documents, and integration boundaries, and run load rehearsals and rollback testing before going live.
+
+Ongoing maintenance
+
+Version maintenance, standard updates, and regression testing through the Production Subscription.
+
+## Why it suits on-premises deployment
+
+The server is a single binary, deployed together with its kernel directory. The server process starts no Python interpreter and depends on no other inference framework. Build inputs can be staged in a local directory for an offline build, which makes it easier to deploy and upgrade on internal or air-gapped networks.
+
+The engine’s source is public on GitHub, so your security team can review the code and build it from source themselves. The build downloads third-party components and pre-generated kernels pinned by version and SHA-256; some of the NVIDIA components are not open source. As of 2026.12.7, GLM-5.3’s pre-generated kernels cannot yet be regenerated from the repository; they have been checked against the internal validation build that produced the published results.
+
+## For industries with data and compliance requirements
+
+Finance, government, energy, manufacturing, and other industries deploying LLMs usually require data to stay on-site, changes to be traceable, and production versions to be maintained for the long term. With inferground running on your own hardware, inference requests and data don’t need to leave your environment. Each binary maps to a specific model, device, and configuration, so version changes are easy to trace. With a Production Subscription, agreed versions can also get long-term support (LTS).
+
+## Where the gains show up
+
+The assessment answers two questions: can your existing hardware take on more requests that meet your requirements, and can you handle the same volume with fewer GPU-hours and put off adding capacity? Costs are based on your real expenses and deployment model; we don’t extrapolate overall savings from peak throughput.
+
+## FAQ
+
+**Do you support our models and devices?**
+We start by checking the specific models, precision, devices, and software environment. Supported combinations and those that need new porting work are assessed separately; once that’s confirmed, we set the testing and delivery scope.
+
+**Does the assessment need real production data?**
+Not necessarily. We can start with representative de-identified data or a synthetic workload. If real business samples are truly needed, we first agree on authorization, the minimum scope, and how the data is handled.
+
+**How is maintenance handled after a model update?**
+We first confirm whether the update falls within the subscription scope, then schedule validation and regression testing for that version. New models or extra development are assessed separately.
+
+## See how much inference headroom your hardware has
+
+Start with one clear business goal and verify performance, resource needs, and launch requirements.
+
+---
+
+URL: https://inferground.com/en/solutions/model-vendors/
+
+# Get top performance from your model
+
+We write separate inference code for each model, with kernels, scheduling, and memory layout designed around its architecture. The same hardware produces more tokens, with accuracy matched to a reference engine. The port ships open source with the project, so users can download and deploy it for free.
+
+## What model developers are up against
+
+First impressions
+
+When a new model launches, users and cloud platforms care about three things first: can they deploy it right away, how fast does it run, and do the results match the official ones? With general-purpose inference frameworks, support for a new architecture often means waiting.
+
+An 81% gap
+
+Same model, same machine, same requests: changing only the inference engine moves throughput by up to 81% (GLM-5.3 on 8×B200, in tokens/s: inferground 8,718, TensorRT-LLM 6,176, SGLang 4,892, vLLM 4,820). The speed and cost your users experience depend on the inference engine.
+
+The bulk of the cost
+
+Many model developers run their own model APIs, and inference makes up the bulk of their ongoing costs. Getting more tokens from the same hardware directly lowers the cost of every call.
+
+## What we do for model developers
+
+Higher performance, lower unit cost
+
+We write inference code for your model alone, with kernels, scheduling, and memory layout designed around its architecture. The same hardware produces more tokens.
+
+Trustworthy results that protect your model’s reputation
+
+We run paired comparisons against a reference engine on the same set of questions, and the difference must be within statistical noise. The test tools and data are public, so third parties can reproduce the results.
+
+Broader reach, more places to deploy
+
+The port is open source under Apache-2.0. AI data centers, cloud providers, and enterprises can download and deploy it for free, and coverage will gradually extend to more inference chips.
+
+Take GLM-5.3: the same 8×B200 machine outputs 2,542 more tokens per second (8,718 vs. 6,176). At the same node cost, the GPU cost per million output tokens is about 29% lower.
+
+## Performance first: separate inference code for every model
+
+We put performance first. Instead of one codebase for every model, we write and optimize each “model × device” combination on its own. In a general-purpose inference framework, many models share one set of modules: a new architecture first has to find a place in those shared modules, and every change has to account for every model. Here, your model has its own codebase. Only the serving layer, such as the API, tool calling, and structured output, is shared.
+
+Dedicated kernels and scheduling
+
+Kernels, batch scheduling, and memory layout are written for this model’s architecture and its actual matrix shapes.
+
+New architectures, no compromises
+
+New attention mechanisms, MoE designs, and other new structures can be implemented directly, without the limits of shared modules.
+
+Built to fit each model
+
+The four models in the first release use different speculative decoding methods (MTP, DSpark, and DFly2).
+
+Optimization can keep going
+
+Each optimization affects only this one model, so the cost of validating it doesn’t grow with the project.
+
+## Latest results
+
+On the same 8×B200 machine, all four mainstream open-source models get higher throughput on inferground than on any other open-source engine we measured there. Against the fastest other engine on the same machine, Hy4 leads by 100% (vs. vLLM), GLM-5.3 by 41% (vs. TensorRT-LLM), DeepSeek-V4-Pro by 16% (vs. SGLang), and DeepSeek-V4.1-Flash by 8% (vs. DeepInfer).
+
+Higher throughput under composite workloads too
+
+On a composite workload of long documents, tool calling, and structured output, GLM-5.3 outputs 9,490 tokens/s, versus 2,100 tokens/s for SGLang on the same machine.
+
+Long context and image input
+
+GLM-5.3, DeepSeek-V4-Pro, and DeepSeek-V4.1-Flash support a 1M-token context by default, and Hy4 about 917K. DeepSeek-V4.1-Flash and Hy4 accept image and text input.
+
+Everything you need in production
+
+Compatible with the OpenAI and Anthropic APIs, with streaming, tool calling, structured output, reasoning content returned separately, and multi-tier caching.
+
+Our peers do better in some scenarios. For example, on DeepSeek-V4.1-Flash under a composite workload, DeepInfer’s throughput is 5.6% higher. The Performance and evaluation page lists these cases openly.
+
+## Accuracy: matching the reference engines
+
+Each model is compared pairwise with a reference engine on the same set of questions. A difference within 2 standard errors is a pass, and all four models pass. Speculative decoding doesn’t change the results either: for 108 greedy requests on Hy4, the output is identical token for token across six configurations (speculative decoding off, and on with 1–5 drafts).
+
+Our test tool, testkit, is open source along with the code. It runs black-box tests through standard APIs only, and we use it to test the reference engine too. You can also use it to check the quality of your model’s deployments on other platforms.
+
+## Open source and distribution
+
+- Pre-release coordination Optional. Share the model architecture under NDA so we can prepare the inference implementation early and you can launch sooner.
+
+- Implementation and validation We write a dedicated implementation for your model, with accuracy matched to a reference engine.
+
+- Open-source launch Once your model is officially released, its code is open-sourced with the project as soon as possible.
+
+- Wide deployment AI data centers, cloud providers, enterprises, and developers download and deploy it for free, with an OpenAI-compatible API.
+
+A lower barrier to deployment
+
+No software license to buy: download and deploy, with little or no change to existing applications.
+
+A trusted baseline for third-party deployments
+
+Performance and accuracy data are public and reproducible, so platforms can check their own deployments against them.
+
+Confidential until release
+
+Before release, model information and implementation code are handled under NDA.
+
+Results published jointly
+
+Public results are published once both sides have confirmed them, and each result stays tied to the test conditions behind it. Both sides can use them in their launches and marketing.
+
+## Next: more inference chips
+
+Data centers are deploying a wider range of AI accelerators, and how your model performs on each of them will directly affect its adoption.
+
+We write a separate device layer for each chip, depending only on the chip vendor’s own software stack, and the same model is checked for accuracy on every chip with the same test suite. The first release supports only NVIDIA B200. Support for more inference chips is the community’s next focus, and we are looking for our first chip vendor partners. Tell us which chips your customers use most, so we can set priorities.
+
+## FAQ
+
+**How soon can I use a newly released model?**
+Work can start before launch. Before release, you can share the model architecture under NDA and we prepare the inference implementation in advance. Once the model is officially released, its code is open-sourced with the project as soon as possible.
+
+**What do you need from us?**
+A description of the model architecture and your release plan; how to get the weights and the official reference implementation; your accuracy evaluation sets and the criteria for a match; and the hardware you want covered, plus typical workloads on your own API. If you want us to prepare before launch, you can share these under NDA. If you don’t have everything yet, contact us anyway and we’ll start with the model you want to run first.
+
+## Start with your next model
+
+Tell us about your models and release plans. We’ll start with the model you want to run first.
+
+---
+
+URL: https://inferground.com/en/solutions/oem/
+
+# Ship each system with an inference engine tuned for it
+
+For server OEMs and appliance makers, we build an inference engine optimized for your system configuration, together with reference configurations and validation documents, into your system offering. Your systems can serve more, and delivery and support responsibilities are spelled out.
+
+## What customers get matches what was tested
+
+A system offering has to ship hardware, software versions, model configurations, and deployment methods together. Presales test results must be reproducible on the same configuration. Once customers go live, they also need to know how versions get updated, who diagnoses problems, and how hardware and software support work together.
+
+## What we deliver together
+
+Reference configurations
+
+Confirm the server, accelerators, models, precision, topology, and workload conditions, and write up the configuration guide customers need to choose and validate a system.
+
+Binaries and images
+
+The server is a single binary, preinstalled together with its kernel directory. Before shipping it with hardware, check the third-party licenses: the project itself does not redistribute some of the NVIDIA components it downloads at build time, and for DeepSeek-V4.1-Flash built with FA4 vision attention, the generated library and downloaded components must not be redistributed. Binaries, configurations, and deployment documents map one-to-one to test results. Certified images and similar items follow a jointly agreed plan.
+
+Validation and acceptance documents
+
+Verify quality, latency, throughput, and stability together, and record the test conditions, results, and where they apply.
+
+Division of maintenance and support
+
+Define who handles version updates, scenario regression testing, problem diagnosis, and after-sales coordination, scaled to the number of units, the delivery model, and service requirements.
+
+## From evaluation units to volume shipments
+
+First we define the target customers, system configuration, and model requirements, then test on evaluation units and validate like for like. Once results are confirmed, we prepare images, configurations, and acceptance documents, run deployment and rollback checks, and then ship and maintain at volume on the partnership plan.
+
+## FAQ
+
+**Can the software ship with the hardware?**
+We can discuss delivering binaries, images, configurations, and documentation as a bundle, with licensing, versions, maintenance, and each side’s support responsibilities written down.
+
+**Can servers with different configurations share the same results?**
+Not directly. Changes in hardware, topology, software, or workload all affect performance, so you need to confirm which configurations the results cover, or run extra validation.
+
+**Who supports customers when they update models later?**
+The partnership agreement sets what standard updates and maintenance cover. For new models, additional porting, and validation on customer scenarios, responsibilities and engineering plans are agreed separately.
+
+## Define the inference capability of your next system
+
+Tell us your target customers, server configuration, and the models you plan to run. We’ll work out the validation plan, deliverables, and joint support model.
+
+---
+
+URL: https://inferground.com/en/partners/
+
+# Building a thriving open-source AI ecosystem with industry partners
+
+We work with chip and accelerator vendors, model developers, server OEMs and integrators, and compute operators. Together we validate on real models and workloads, build solutions that can be delivered, reproduced, and maintained over the long term, and push the hardware’s inference performance toward its limit.
+
+## Call for devices
+
+If you have data-center hardware we don’t support yet, we’d like to hear from you, and makers of emerging inference chips are especially welcome. Using only the vendor’s own runtime, kernel compiler, and collective communications library, we write a dedicated device layer for the hardware, work with you on porting, optimization, and validation, and provide performance and bottleneck analysis for each model.
+
+The port is open-sourced as part of the project under the Apache-2.0 license, so downstream customers can download and deploy it for free, building a mainstream-model ecosystem for the chip. Any published results are confirmed by both sides first.
+
+Please include
+
+- Device model, accelerators per node, and interconnect
+
+- Your software stack and versions: runtime, kernel compiler, collective communications library, and math libraries
+
+- The mainstream models you want to run first, and the scenarios your downstream customers care about
+
+- How we can access the hardware (remote or evaluation unit)
+
+Contact: Open an issue in the GitHub repository or email bd@inferground.com. Don’t have everything yet? Reach out anyway, and we’ll start with the one model you most want to run.
+
+## Results and permissions
+
+Before publishing results, displaying names, or using logos, you must obtain the appropriate authorization and accurately distinguish between technical validation, a partnership, and a commercial customer relationship. Use of the inferground name and logo must follow the trademark guidelines and the partnership authorization. Taking part in the community or completing a single test does not grant commercial authorization.
+
+## Start with one device or one model
+
+Tell us about your hardware, model, or system configuration and what you want to achieve. We’ll work out the validation plan, deliverables, and how we’ll work together.
+
+---
+
+URL: https://inferground.com/en/resources/
+
+# The facts behind inference choices and production deployment
+
+From methodology and results to release maintenance: material to judge performance gains, plan a technical evaluation, and carry optimizations into real workloads.
+
+## Technical articles
+
+### Effective throughput: linking performance to the unit cost of inference
+
+Only tokens that meet both quality and latency targets count as real output. This article defines effective throughput and shows how to use it to calculate the unit cost of inference.
+
+### How to run a fair, comparable inference benchmark
+
+Model, precision, hardware, and workload all change test results. This article covers the conditions to align before an evaluation, and how to judge the results on accuracy, latency, throughput, and stability.
+
+### Planning ahead for production maintenance after an open-source deployment
+
+Serving the first request is only the start of a production deployment. This article covers version tracking, regression testing, upgrades and rollbacks, and who owns support.
+
+### Every change clears three gates first—correctness, performance, and stress
+
+When an inference engine goes wrong, it often fails quietly. This article shows how keeping each combination in its own codebase narrows the scope of testing, and the three gates every change must pass before it reaches users, including real cases where changes were stopped.
+
+## Product and evaluation materials
+
+| Material | Details | How to get it |
+| --- | --- | --- |
+| inferground product overview | Positioning, supported scope, customer value, and ways to work with us | Email bd@inferground.com |
+| Evaluation materials for your use case | Checks your specific model, device, precision, and workload against our existing test coverage | Provided once your evaluation needs are confirmed |
+| testkit | Black-box tests for correctness, accuracy, stability, and performance; works with any inference server compatible with the OpenAI or Anthropic API | Download from GitHub |
+| Open-source code and docs | Source code, the official method, per-model performance pages with reproduction commands, and deployment guides | Available on GitHub |
+
+## Tell us what you’re evaluating
+
+Tell us the models, devices, and business goals you care about. We’ll reply with the product overview or use-case evaluation materials we can share, and discuss a sensible plan for further validation.
+
+---
+
+URL: https://inferground.com/en/resources/effective-throughput/
+
+# Effective throughput links performance to the unit cost of inference
+
+Only tokens that meet quality and latency targets count as output. Measure effective throughput and put cost and output on one basis to see what an optimization is worth.
+
+## First, define what counts as “effective”
+
+Discussions of inference efficiency usually start with how many tokens are generated per second. But customers need a service that gets the job done and meets their quality and latency targets. A request that fails, returns wrong output, or runs so slowly that users give up should not count as output, even if it kept the hardware busy.
+
+So before any evaluation, agree on what “effective” means. Take inferground’s official method as an example: each request generates at least about 10 tokens per second (TPOT of at most 100 ms), accuracy is within statistical noise of the reference engine, and every request produces its full output. The number of tokens produced per second while all of these conditions hold is the effective throughput.
+
+## Measure cost and output on the same basis
+
+The unit cost of inference answers two questions: how many resources went in, and how much effective output came out.
+
+### Unit cost of inference = resource costs for the workload in the period ÷ effective output in the same period
+
+If you compare “cost per million effective output tokens,” the numerator and the denominator must cover the same hardware over the same period. For rented hardware, account fully for GPU-hours and instance fees. For hardware you own, use one consistent method to allocate depreciation and operating costs. The conclusion depends on these assumptions, so record the period, the cost scope, and how the hardware is used along with the calculation.
+
+## How throughput gains turn into real value
+
+With the same hardware and the same costs, a 19% gain in effective throughput lowers the hardware cost per unit of output by about 16% (1 − 1 ÷ 1.19).
+
+Whether that saving holds up in production also depends on demand, how load is distributed, and hardware utilization. Extra capacity that no requests use does not turn into revenue, and fixed costs do not drop right away just because the engine runs faster. For a compute provider, the question is how much more business it can take on. For an enterprise, it is how many fewer GPU-hours the same work takes, and whether adding capacity can be postponed.
+
+## Ground your choice in real workloads
+
+A useful evaluation states the conditions behind its quality, latency, effective throughput, and cost figures, all in one place. Verify the technical results first, then interpret the gains against your own requirements and costs. Only then can a performance optimization serve as a verifiable basis for a purchasing decision.
+
+Want to know the effective output of your current models and hardware? Email us your workload and latency targets, and we’ll agree on how to measure it together.
+
+---
+
+URL: https://inferground.com/en/resources/evaluation-guide/
+
+# How to run a fair, comparable inference benchmark
+
+Comparing inference performance starts with matching conditions. Fix the model, environment, and workload, check accuracy, then compare latency, throughput, and stability.
+
+## First, make sure you’re measuring the same thing
+
+Two models with the same name can differ in weights, numeric precision, or how they were prepared. Differences in model files, tokenizer, chat template, sampling, and stop conditions all affect the output and the measurements. Before comparing, write these conditions down and confirm that every setup is running the same task.
+
+Spell out the hardware and software environment too. Device model and count, interconnect, driver, software versions, and key settings should all be kept with the final report. If two setups use different resources, say so explicitly; don’t compare only the final throughput numbers.
+
+## Let your workload define the test
+
+Input length, output length, concurrency, and how requests arrive determine what kind of work a test actually exercises. Fixed-length requests are good for controlling variables, but real traffic usually mixes long and short requests and rises and falls over time. Start with well-defined scenarios to set a baseline, then validate with a representative production workload.
+
+Settle the latency requirements before testing, too. Time to first token (TTFT), the time per output token after that (TPOT), and the total request time each reflect a different part of the user experience. Only by comparing output under the same latency requirements can you tell whether an option fits the target workload.
+
+## Check accuracy first, then compare speed
+
+Speed can’t make up for wrong output or failed requests. Check the quality of the results first, then count only the requests that succeeded and met the latency target, and the output they produced. This keeps inconsistent counting rules from skewing the comparison.
+
+## Make results reproducible
+
+Results should show their variance. Repeat runs with independent launches, record failures, and look at behavior under different workloads; that is how you tell a consistent gain from a lucky result. When a feature isn’t supported or conditions can’t be matched, state the reason and the scope plainly instead of treating it as zero throughput.
+
+## For reference: inferground’s fairness rules
+
+- Every engine runs on the same machine, with the same weights, the same test client, and the same requests.
+
+- Every engine uses the same parallel layout.
+
+- Every engine is tuned to its own best configuration, and each configuration in the comparison is started independently at least twice.
+
+- Runs in which the client or host limited the measurement are excluded (each run must pass the test tool’s self-check). Internally, we also sample every 200 ms and discard any run with a host stall longer than 1 second.
+
+- Every run completes all requests, and every request generates the full specified output length.
+
+These rules are built into testkit, inferground’s open-source test tool. It can benchmark any inference service with an OpenAI- or Anthropic-compatible API, so you can download it and evaluate your own engine with the same method.
+
+## Tie the results back to your business
+
+Finally, return to the deployment scenario. Does the candidate meet your quality and latency requirements? Do the gains hold across your main workloads? Are its stability and rollout path acceptable? Only data that clears these bars is worth discussing further.
+
+Tell us your model, hardware, typical workload, and latency requirements, and we’ll work with you on a set of comparable test conditions.
+
+---
+
+URL: https://inferground.com/en/resources/production-maintenance/
+
+# Planning ahead for production maintenance after an open-source deployment
+
+Steady production service needs version records, regression tests, rollout checks, and clear support ownership. What to settle before splitting maintenance with a vendor.
+
+## The first successful request is only the beginning
+
+Once in production, the team still has to handle model updates, software upgrades, and troubleshooting, and any of these changes can affect output, latency, or resource usage. Open-source code gives you the foundation to use and improve the software on your own. What an enterprise has to decide is which work to do in-house and which to hand to an outside service.
+
+## Know exactly what’s running in production
+
+Record the model, the software, its dependencies, the configuration, and the hardware environment, so the team knows exactly what is running. When something goes wrong, clear version and change records help narrow the search, and give regression testing and recovery a baseline to work from.
+
+inferground compiles the model, the device, and the official serving configuration into a single binary. One version number covers all models, so before going live, run inferground info --json to record the model the binary serves, its hardware, version, source commit, and kernel identifiers.
+
+When defining what is maintained, a product name is not enough. Spell out which models, devices, versions, and deployment environments are covered, and what a standard update includes. Any older version you need to keep long term should have its own maintenance arrangement.
+
+## Keep regression testing close to real workloads
+
+Before every update, re-test accuracy, latency, throughput, and stability in fixed scenarios, then add your key production workloads. That way you catch functional changes and can tell whether performance has regressed.
+
+## Prepare for rollout and rollback
+
+Before going live, run deployment checks and load rehearsals, and test the rollback plan. Write down the triggers, the recovery steps, and who owns them, so the team can follow the plan when something goes wrong.
+
+## Pin down support in concrete, actionable terms
+
+When evaluating a maintenance service, ask exactly what standard updates, regression testing, and technical support each include. Regression testing on your own scenarios, long-term support releases, support for new models, and go-live support each take a different level of effort, so the deliverables and responsibilities for each should be written down separately. How support responds, who the contacts are, what information an issue report needs, and how the teams work together should also match what your team actually needs.
+
+## Let production requirements decide who does what
+
+In-house maintenance and outside services can be divided task by task. Clarify your production requirements and in-house capabilities first, then decide which support to buy. That way, cost and responsibility line up, and you have a documented basis for the service you can expect after each version change.
+
+Take stock of the models, hardware, and versions you run today, and talk with us about the Production Subscription, regression testing on your scenarios, and how to split maintenance.
+
+---
+
+URL: https://inferground.com/en/company/
+
+# The open-source team exploring the physical limits of inference
+
+We created and maintain inferground, an open-source data-center inference engine that pushes mainstream LLMs toward the hardware limit, and we help enterprises deploy, port, and maintain it long term.
+
+OUR VISION
+
+## Intelligence that belongs to all of humanity
+
+## Who we are
+
+Our core team has years of R&D experience in systems software and AI. Pushing inference to its physical limits means understanding both ends at once: chips, memory, interconnects, and systems software on one side, and the architecture and compute characteristics of LLMs on the other. This has long been the team’s focus, and it is what lets us publish how far from the limit we are.
+
+The open-source project inferground and the company InferGround share a name, and they split the work much like Linux and Red Hat. The project is open source and free, started and maintained by the team. The company is the project’s commercial arm: it offers products and services to enterprises, focused on deployment, porting, and long-term maintenance in enterprise environments.
+
+## The problem we focus on
+
+How much real serving capacity you get from the same investment in compute depends on the model, the software, the hardware, and the workload. General-purpose inference software usually aims to support as much hardware as possible. We take a different path: we optimize for one device and one model, bring compute and bandwidth utilization close to the limit, and publish the distance between current performance and the physical limit.
+
+## Our principles
+
+Start from the hardware
+
+We measure how much of each hardware resource is actually used, work out the performance ceiling, then start optimizing where the gap is largest.
+
+Matched accuracy
+
+Every optimization must keep accuracy matched to the reference implementation. Accuracy validation and performance measurements are recorded separately.
+
+Traceable data
+
+Every performance number states its test method, test conditions, and source. Where we fall short of comparable engines, we list that just as openly.
+
+Maintenance matters as much as performance
+
+Release maintenance, upgrades, and regression testing are as important as performance optimization.
+
+## Open source and community
+
+inferground is open source under the Apache-2.0 license. The source code, test methods, and per-model performance data are all public on GitHub, free to use, modify, and distribute, including for commercial use. Developers and partners are welcome to take it as a baseline and keep exploring.
+
+We plan to open up the project’s governance step by step, so long-term community contributors can become maintainers. The community’s next focus is working with chip vendors to support more inference chips. Code licensing, trademark use, and project participation all follow clear rules; see the Open source page for details.
+
+## Careers and technical discussions
+
+We care whether every FLOP of compute and every byte of bandwidth is put to good use, and we care just as much about accuracy validation, deployment and delivery, and long-term maintenance. If you have hands-on experience or research interest in any of these areas, we’d like to hear from you:
+
+Inference systems and kernel optimization
+
+Analyze and optimize end-to-end performance, from kernels to scheduling, across compute, memory, and interconnect.
+
+Performance validation and benchmarking
+
+Build fair, reproducible test methods, and run baseline, regression, and ceiling analysis.
+
+Production delivery and customer engineering
+
+Understand real deployment needs and turn technical work into deliverables customers can run, verify, and maintain.
+
+Send your resume or a note about what you’d like to discuss to bd@inferground.com, or get involved in the project directly on GitHub. Please don’t send confidential code, internal logs, or any other unauthorized material from a former employer or partner. For open positions and the hiring process, official postings are authoritative.
+
+## Talk with us
+
+If you run inference clusters, are building on-premises inference, develop accelerator chips, or deliver server solutions, tell us about the model and hardware problems you’re facing. We’ll start from your specific setup and goals, and we can meet online or in person.
+
+---
+
+URL: https://inferground.com/en/contact/
+
+# Let’s start with your model and hardware
+
+Email us about the inference workloads you run or plan to launch, and the problems you want to solve. Based on your setup and goals, we’ll confirm whether we’re a fit, the scope of an evaluation, and next steps.
+
+## Get in touch
+
+- Partnerships and careers bd@inferground.com Performance testing, Production Subscription, Custom Porting & Optimization, chip and device integration, ecosystem and OEM partnerships, requests for materials, and careers
+
+- Press pr@inferground.com Press interviews, event invitations, and public communications
+
+- Open-source community InferGround/inferground Source code, technical issues, new-device discussions, and release updates
+
+## What to include in your email
+
+- Performance testing and Production Subscription Target model and version, accuracy requirements, device type and GPU count (single node or cluster), typical input and output lengths, concurrency and latency requirements, and the inference engine you use today and its results (if any).
+
+- Custom porting and new chip partnerships Chip or device type, accelerators per node and interconnect, the vendor software stack (runtime, kernel compiler, collective communications library) and versions, the models you want to run first, and how we can access the environment.
+
+- Model developers, OEMs, and ecosystem partnerships Your model release plans or system configuration, target customer use cases, and how you’d like delivery and joint support to work.
+
+- Product and evaluation materials The models, hardware, and business goals you care about. We’ll send materials that fit your use case and agree with you on evaluation criteria.
+
+- Careers and technical discussions Your resume, or the topics you’d like to discuss, such as inference systems, kernel optimization, performance validation, or production delivery.
+
+Email exchanges are only for clarifying your needs and the scope of an evaluation. They are not a purchase order or a commitment to pay. The scope and fees for any evaluation, engineering, or services are confirmed separately before work begins. In your first email, please don’t send keys, production credentials, raw customer data, or confidential material you aren’t authorized to share. If you need to exchange confidential technical information, contact us first to set up an NDA and a secure way to transfer it.
+
+---
+
+URL: https://inferground.com/en/faq/
+
+# FAQ
+
+Common questions about choosing the product, evaluating performance, open-source licensing, and enterprise services, grouped by topic. If your question isn’t covered here, contact us directly.
+
+## Product and fit
+
+**What is inferground?**
+An open-source LLM inference engine for data-center hardware. The first release is written in Rust and CUDA, and the server is a single binary. Each “model × device” combination gets its own codebase, bringing inference performance close to the hardware limit. The open-source project was started and is maintained by the team; the company of the same name provides enterprises with deployment, porting, and long-term maintenance. The split is similar to the one between Linux and Red Hat.
+
+**How is it different from general-purpose frameworks like vLLM and SGLang?**
+Different design trade-offs. General-purpose frameworks aim to run as many models on as much hardware as possible, so many modules are shared. inferground implements each combination separately, trading generality for performance closer to the physical limit on a given device and a lower cost per optimization.
+
+**Which models and hardware are supported?**
+The first release (2026.12.7) supports GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4 on a single node of 8×NVIDIA B200, and we will keep adding new mainstream models. On the hardware side, our focus is emerging inference chips, and we are looking for our first chip vendor partners. For other hardware, email us; after an assessment, it can be added through a custom porting project.
+
+**What do I need to run it?**
+The first release is validated on a single node of 8×NVIDIA B200 running Ubuntu 24.04 (x86_64) with NVIDIA driver 580 or later (validated on 580.159.04). Building from source also requires the CUDA 13.0 toolkit and Rust 1.98.1. GLM-5.3, DeepSeek-V4.1-Flash, and Hy4 also need the libpython3.12 library on the system at run time.Measured peak host memory varies by model: about 53 GiB for GLM-5.3, about 27 GiB for DeepSeek-V4-Pro (with the context limit set to 9,472), about 560 GiB for DeepSeek-V4.1-Flash, and about 55 GiB for Hy4. Model weights are about 510–865 GB and must be obtained separately from the model publisher. The full list is in the build instructions and each model’s quick-start guide on GitHub.
+
+**How does it relate to cluster scheduling systems like NVIDIA Dynamo and llm-d?**
+They sit at different layers and can complement each other. The scheduling system handles cluster-level routing, scaling, and cache scheduling; inferground handles model execution inside each machine. Whether it can connect directly to a particular scheduling system is determined by the official support notes.
+
+**Which teams is it right for?**
+Teams that have settled on their main models and hardware, need stable operation over the long term, and care about the unit cost of inference.
+
+**Will we need to change our applications to switch to inferground?**
+It depends on your API protocol, request parameters, accuracy requirements, and existing platform. We assess compatibility first, then decide how to integrate and migrate.
+
+## Performance and evaluation
+
+**What do “attainable bound” and “theoretical bound” mean?**
+The attainable bound is the speed we reach once every optimization we can already identify and have planned is done. The theoretical bound is the top speed when the only limits are the chip’s compute, memory bandwidth, interconnect bandwidth, and power, assuming a perfect schedule. The first is our next target; the second is the far-off limit.
+
+**Can I use the published results directly in a purchasing decision?**
+Use them as a reference, but they apply only to the hardware, models, and method in the report. Before you buy, we recommend validating again in your own environment with a representative workload.
+
+**Does higher throughput mean more revenue or lower costs?**
+Not directly. Demand, utilization, cost structure, and other system overhead all affect business results, and each needs to be calculated separately.
+
+**Do we need to provide real customer data for an evaluation?**
+Not necessarily. You can start with representative de-identified data or a synthetic workload. If real business samples are truly needed, we first agree on authorization, the minimum scope, and how the data will be handled.
+
+**Can we use your test tool on our own inference engine?**
+Yes. Our test tool, testkit, is open source along with the code. It runs black-box tests through standard HTTP APIs only, so it can test any inference service compatible with the OpenAI or Anthropic API, covering correctness, accuracy, stability, and performance. See the Performance and evaluation page for how to use it.
+
+## Open source and branding
+
+**Can I use the open-source version commercially?**
+Yes. inferground is open source under the Apache-2.0 license, which permits commercial use, modification, and redistribution. When you redistribute it, you must include the license, add prominent notices to any files you modified stating that you changed them, keep the original copyright, patent, trademark, and attribution notices, and include the attribution notices from the NOTICE file. The license does not grant trademark rights. Model weights and third-party components downloaded at build time are used under their own licenses. The license text in the repository is authoritative.
+
+**If I use the open-source code, can I use the inferground name and logo?**
+No. The code license and use of the name and logo are handled separately. You may state truthfully that your product is “based on inferground,” but you may not suggest it is an official version or officially certified.
+
+## Subscription and delivery
+
+**What does the Production Subscription include?**
+Validated releases, standard updates, regression testing, and technical support within the agreed scope. The specific models, hardware, term, and service level are set out in your proposal.
+
+**Does the subscription include unlimited work on new models and hardware?**
+No. We first check whether a new request falls within your coverage. Anything beyond it is scoped separately as a custom project.
+
+**Can you deliver on-premises or in an air-gapped network?**
+Yes. Offline builds are supported: put the build inputs in a local directory, then build offline. To deploy, copy the binary together with its kernel directory. Drivers, model weights, access methods, and the maintenance process are confirmed based on your environment.
+
+**Do you offer 24/7 support or guaranteed response times?**
+That depends on your service level. Support channels, hours, response targets, and issue severity levels are all set by the service level you choose.
+
+**Can we buy through an OEM or systems integrator?**
+Yes. We spell out hardware coverage, artifact distribution, and maintenance and after-sales responsibilities, so you aren’t charged twice for the same scope.
+
+## Don’t see your question?
+
+You can contact us even if you haven’t settled on a configuration. Tell us your business goals and current challenges, and we’ll work out which models, hardware, and evaluation conditions need to be pinned down.
+
+---
+
+URL: https://inferground.com/en/privacy/
+
+# Privacy Policy
+
+Effective date: December 12, 2026
+
+This website is operated by InferGround Technology Co., Ltd. (“we,” “us,” or “our”). This Privacy Policy explains how we process your personal information when you browse the website, inquire about performance testing, or contact us. If you have questions about privacy or wish to exercise your rights, please contact bd@inferground.com.
+
+### What information we process and why
+
+When you contact us at an email address published on this website (such as bd@inferground.com or pr@inferground.com) about a business partnership, a technical evaluation, or a media interview, or to send a resume, we process the information you choose to provide in your email, such as your name, company or team, email address, contact details, business requirements, or resume. We use this information to respond to you, confirm the scope of an evaluation, arrange further cooperation, or contact you about recruitment. Please send only what is necessary for the communication. Do not include identity documents, sensitive personal information, model weights, production credentials, or third-party materials you are not authorized to share in your first email.
+
+To operate the website, we process the access logs necessary to keep the service running and to investigate security issues, such as IP addresses, access times, request paths, and error messages. We use these logs for security protection, troubleshooting, and compliance with our legal obligations, and not for marketing purposes.
+
+This website has no forms and offers no subscriptions to marketing messages. We use information you voluntarily provide by email only to the extent necessary to respond to and handle the matter you raised. You may withdraw your consent or request deletion of that information at any time by contacting bd@inferground.com. Withdrawing consent does not affect processing lawfully carried out before the withdrawal.
+
+### How we use and protect information
+
+We use information only for the purposes described above and to the extent necessary. We restrict staff access to it and apply security measures appropriate to the risk. If a personal information security incident occurs, we will respond in accordance with the law and fulfill our notification obligations.
+
+To learn about the technical components and browser storage this website uses, where information is processed, and the service providers that process information on our behalf and what they process, contact us at bd@inferground.com. We require these entrusted parties to process information as agreed and to take on corresponding protection obligations. If we need to provide information to another independent party or to recipients outside the People’s Republic of China, we will follow the procedures required by applicable law, such as notifying you and obtaining your consent.
+
+### Retention and deletion
+
+We retain information only for the period necessary to achieve the purposes of processing and to the extent required by law. When information is no longer needed and we are not required to keep it, we delete or anonymize it.
+
+### Your rights
+
+You may contact bd@inferground.com to request to access, copy, correct, supplement, or delete your personal information, to withdraw your consent, to restrict the relevant processing, or to ask us to explain our processing rules. We will handle your request promptly after verifying the necessary identity information. If we cannot fulfill a request, we will explain the basis and our reasons. This does not affect your right under the law to lodge complaints and seek remedies.
+
+When we update this Privacy Policy, we will publish the new version and its effective date. If the purposes or methods of processing or the types of information processed change, and the law requires us to obtain your consent again, we will separately follow the required procedures.
+
+## Language
+
+This English version is provided for convenience. If it differs from the Chinese version, the Chinese version prevails.
+
+---
+
+URL: https://inferground.com/en/terms/
+
+# Website Terms of Use
+
+Effective date: December 12, 2026
+
+This website is operated by InferGround Technology Co., Ltd. (“we,” “us,” or “our”) to present inferground products, technical materials, and ways to work with us, and to receive business inquiries. Please read these Terms before using the website. These Terms, together with our Privacy Policy, govern your use of this website.
+
+### Website information and business communications
+
+Product descriptions, roadmaps, service overviews, and examples are provided to help you understand and evaluate working with us. Performance results must be read together with the models, devices, versions, workloads, and methods listed with them. They do not mean that the same results can be achieved in every environment, nor that revenue or costs will change in the same proportion. For planned features, the status indicated on the relevant page prevails.
+
+Communications initiated through the contact details published on this website serve only to understand and evaluate your needs, and do not constitute a purchase order, a paid subscription, or a formal project commitment. Specific services, fees, scope of delivery, acceptance, and support responsibilities are governed by a separate agreement signed by both parties. Nothing on this website affects our legal obligations, such as the duty to provide truthful information and to negotiate in good faith.
+
+### Use of materials and software
+
+Rights in the text, images, software, and marks on this website belong to their respective owners. When quoting or using them, comply with the applicable attribution requirements, licenses, and laws, and do not pass yourself off as the author or misrepresent the source.
+
+The inferground software is released under the Apache-2.0 license, and use of its code and documentation is governed by the license that accompanies it. These Terms do not limit the rights to use, modify, distribute, and commercially use the software granted under that license.
+
+For the use of trademarks and logos, see our Trademark Guidelines. Downloading the software, purchasing services, or participating in the project does not by itself authorize you to represent us officially, claim official certification, or co-brand with us.
+
+### Materials you share and acceptable use
+
+Make sure you have the right to provide any materials you send us, and send only the information the communication requires. If confidential technical materials need to be exchanged, confirm the confidentiality arrangements and transfer method with us first. We protect information that must be kept confidential in accordance with the law and any agreement in effect. Without authorization, you may not probe or damage our systems, circumvent access restrictions, introduce malicious code, or mislead others by using a false identity.
+
+### External links and website operation
+
+External links may lead to sites operated by third parties; please review their content and terms separately. A reference on our pages does not imply any certification, sponsorship, or partnership. We maintain the information on this website and correct errors we find, but updates, maintenance, or security measures may affect access. Our liability for such matters is determined in accordance with applicable law and any agreement in effect. Nothing in these Terms excludes liability that cannot be excluded by law or limits your statutory rights.
+
+### Changes and dispute resolution
+
+We will publish updated Terms along with their effective date. Updates do not change any other agreement already in effect. You can report issues with the website to the email address listed on our contact page. In the event of a dispute, the parties will first try to resolve it through negotiation; if negotiation fails, either party may file suit in a people’s court of competent jurisdiction in accordance with the law.
+
+## Language
+
+This English version is provided for convenience. If it differs from the Chinese version, the Chinese version prevails.
+
+---
+
+URL: https://inferground.com/en/trademarks/
+
+# Trademark Guidelines
+
+Effective date: December 12, 2026
+
+These Guidelines set out the principles for using the inferground name and related marks when describing the project, in community discussions, and in business communications. These Guidelines do not by themselves state that any mark is registered or owned by any particular entity. Specific rights and the scope of any authorization are determined by the valid rights documents and licenses.
+
+### Describe your relationship accurately
+
+We welcome developers, users, media, and service providers to describe, review, and discuss inferground accurately. When describing an actual use, integration, or support relationship, you may refer to inferground in text, provided the reference is necessary, objective, and does not cause confusion about the source, and you clearly identify your own organization, product, or service. These Guidelines place no additional restrictions on legitimate uses permitted by law.
+
+Community tutorials, independent deployment services, reviews, and derivative work should not be presented as official releases, as officially certified, or as endorsed by us. Where an authorization or partnership actually exists, describe its scope as actually agreed. Merely using the software, contributing code, purchasing services, or taking part in discussions does not confer official status.
+
+### Use of marks and branding
+
+Co-branding, certification badges, claims of official status, and any other use of marks that could mislead the public about the source require prior authorization from the rights holder. When using a licensed logo, follow the brand guidelines and keep it clear and legible: do not recolor it, combine it with other elements, distort it, or use a confusingly similar design. Without authorization, you may not use these marks in product names, domain names, account names, or commercial packaging in a way that could mislead the public.
+
+Registration symbols must reflect a mark’s actual registration status in the relevant jurisdiction and class; do not label an unregistered mark as a registered trademark. Third-party names and logos are managed by their respective owners. Their appearance on this website does not mean that we hold any rights in them, or that their owners endorse our products.
+
+### Open-source licensing and trademark permission
+
+The code license and trademark permission are separate matters. The inferground software is released under the Apache-2.0 license. You may use, modify, distribute, and commercially use the code under that license, and these Guidelines do not change those rights. Apache-2.0 itself grants no trademark rights: the code may be used, modified, or distributed, but that does not mean you may use a name or mark in a way that leads people to believe a modified version comes from the original project or is officially certified.
+
+Community members or partners who need to use a mark on an ongoing basis may apply through the email address listed on our contact page. Describe the mark you intend to use, its purpose, where it will appear, the territory, and the term, and attach a sample. Any authorization is granted by the rights holder based on its actual rights and the relevant agreements. Future updates to these Guidelines do not affect separate licenses already validly obtained.
+
+## Language
+
+This English version is provided for convenience. If it differs from the Chinese version, the Chinese version prevails.
+
+---
+
+URL: https://inferground.com/en/resources/quality-regression/
+
+# Every change clears three gates first—correctness, performance, and stress
+
+Inference engine bugs can quietly degrade answers without crashing anything. How inferground narrows test scope, and the three gates every change must pass.
+
+## A release is only as good as the testing of its changes
+
+An inference engine is systems software. It runs on the most expensive machines and carries the most critical traffic, and when it goes wrong, it is often silent. A faulty kernel may not crash the server; it may just quietly make answers worse. A resource leak may not show up for hours. An “optimization” may speed up the benchmark while slowing down real mixed traffic.
+
+So we believe the quality of a release depends not on how many features it adds, but on how thoroughly each change was tested before it reached users.
+
+## Independent codebases make thorough testing possible
+
+It isn’t that projects don’t want to test thoroughly; their architecture decides whether they can afford to. When many models and devices share one codebase, changing a shared kernel means, in principle, retesting every “model × device × feature” combination. The number of combinations multiplies, while only so many full machines are available for testing, so sampling becomes unavoidable.
+
+In inferground, each “model × device” combination has its own codebase, so changing one model affects only that model. With a clear boundary around what needs testing, we can test deeply and thoroughly inside it, instead of spot-checking across a huge surface.
+
+| What changed | Regression scope |
+| --- | --- |
+| Code for one model on one device | That one combination, with full GPU validation |
+| The serving layer shared by all models | All actively maintained models |
+| Docs only | No GPU reruns, but every release check still applies |
+
+Models a change does not touch keep their previous test results, and the performance page states which release the data comes from.
+
+## First gate, correctness: results must not get worse
+
+- Token-by-token checks. An optimization that claims it “does not change results” has its output compared token by token with the optimization on and off. A single mismatch is a fail.
+
+- Against the reference engine. With the same weights and the same requests, we compare greedy output, per-token probability error, and sampling distributions. Batched LLM inference has numerical noise, so we first measure how large the noise is, then use statistical tests to decide whether a difference goes beyond it.
+
+- Feature equivalence. With speculative decoding on or off, and with cache hits or misses, results must agree within the allowed error.
+
+- Standard benchmarks. GSM8K, GPQA Diamond, MMLU-Pro, and LongBench v2, plus MMMU for multimodal models. The difference from the reference engine must be within 2 standard errors.
+
+## Second gate, performance: not just fast at one point
+
+- Official throughput. 256 concurrent requests, 8K input, 1K output. A change that touches GPU code must not lower official throughput by more than 2%.
+
+- Mixed load. Five kinds of traffic: greedy, sampled, structured output, mid-stream disconnects, and a mix of long documents and tool calls. Throughput and time to first token are measured for each.
+
+- Paired comparisons. Measurements fluctuate, so a single result doesn’t count. Whether an optimization is turned on by default depends on several rounds of the old and new versions running alternately on the same machine, with the pass criteria written down before the runs start.
+
+## Third gate, stress: not just stable under ideal conditions
+
+- Long mixed-load runs. Long and short requests, tool calls, structured output, and deliberate disconnects run together over a long stretch while we watch for memory, GPU memory, and handle leaks.
+
+- Overload and disconnects. Concurrency ramps up to twice capacity, then a large number of clients disconnect at once.
+
+- Bad input. For malformed requests, oversized requests, and context-length edge cases, the server must return the correct error code and stay healthy.
+
+- Failure drills. We kill worker processes and send shutdown signals mid-run, and check that the server reports errors, drains, and exits as expected.
+
+## From a line of code to a release
+
+- Before merging into main More than 8,000 automated unit tests, plus static checks, license scans, model-isolation checks, and scans for internal information. If any one fails, the whole batch goes back.
+
+- Before changing default behavior Validate on a full 8×B200 machine against the three gates above.
+
+- After cutting a release candidate The candidate takes fixes only. Any model with changes is retested on GPUs for correctness, accuracy, and official throughput, and changes that touch scheduling also get a long stress test.
+
+- After pushing Immediately re-download from the public repository, build, and start the server, following the same path a user would.
+
+These tests are run by testkit, which is open source along with the engine: about 90 black-box test cases covering the API, correctness, accuracy, caching, stability, and performance. It tests the server only through its HTTP API, with no dependence on engine internals, so the same cases can test other engines too. It also has nearly 200 self-tests of its own; one group deliberately injects defects into a fake server to confirm that testkit really catches them.
+
+## A real standard is willing to say “no”
+
+A gate that never stops anything is no gate at all. Here are a few real cases since the first release:
+
+| Change | Test results | Decision |
+| --- | --- | --- |
+| DeepSeek-V4-Pro: reuse results already computed in the decode graph | More than 4,000 bit-for-bit checks, zero differences; mixed load faster in all four paired comparisons, +0.8% on average | On by default |
+| DeepSeek-V4.1-Flash: keep hot GPU memory blocks after long prefills | Faster in all four paired comparisons, +5.0% on average; a 4-hour stress test completed more than 1.23 million requests with zero failures | On by default |
+| DeepSeek-V4.1-Flash: prefill with 4-bit activations | Passed every numerical check, but full-node timing missed the bar set in advance | Not adopted |
+| A batch of GLM-5.3 optimizations | Passed every code check, but a few section references in the docs did not follow conventions | Whole batch sent back; merged after fixes |
+
+The third case deserves a word. Later analysis found that the timing had been skewed by first-time kernel compilation, and with that removed, the numbers were actually good. But the criteria were set before the runs, and we did not relax them after the fact.
+
+## Checks keep getting stricter
+
+No amount of testing can prove software free of bugs, so the release checks themselves must keep getting stricter. Starting with 2026.12.14, we are adding three robustness checks; failing any one of them blocks the release:
+
+- Path coverage. We list each model’s high-risk code paths. If any path goes unexercised by the end of a full test round, the check fails.
+
+- Lifecycle injection. Under overload, we deliberately cancel and disconnect requests at every stage, such as queueing, prefill, decode, and speculative verification, at least 20 times per stage.
+
+- 6-hour soak. An agent workload at 256 concurrent requests runs for 6 hours straight, with cancellations, disconnects, and timeouts injected throughout.
+
+## Don’t take our word for it: check for yourself
+
+- Open-source test system. testkit lives in the same repository as the engine, released under Apache-2.0.
+
+- Public results. Each model has a performance report stating the release, configuration, and method. Anything we didn’t test is marked “not tested,” anything that failed is marked “did not pass,” and where we fall behind, we say so.
+
+- Public commands. Follow the steps on the Performance and evaluation page to reproduce the results on your own 8×B200.
+
+testkit run --model glm53 --hw b200x8 --suite full \ --base-url http://127.0.0.1:30000 --out runs/glm53
+
+Performance decides how fast an inference engine can go; quality decides whether you can trust your business to it. inferground goes after the physical limits of inference, and every step it takes is on tested ground.
+
+Want the detailed test records for a specific model or release? Write to us and let’s talk.

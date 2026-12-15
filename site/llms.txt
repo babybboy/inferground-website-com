@@ -1,0 +1,53 @@
+# inferground
+
+> inferground 是开源的大模型推理引擎，为每一种设备、每一个模型专门构建。在同一台 8×B200 上，最新版本四个模型的吞吐比同机表现最好的其他开源引擎高 8%–100%。Apache-2.0 开源，可免费商用。
+
+- 源码（Apache-2.0）：https://github.com/InferGround/inferground
+- 首个公开版本：2026.12.7
+- 开发与企业服务：InferGround（昭壤（北京）科技有限公司）
+- 联系：bd@inferground.com（业务合作与人才招聘）、pr@inferground.com（媒体采访）
+- 全站正文（纯文本）：https://inferground.com/llms-full.txt
+- English version: https://inferground.com/en/llms.txt
+
+## 概览
+
+- [首页](https://inferground.com/): inferground 是开源的大模型推理引擎，为每一种设备、每一个模型专门构建。在同一台 8×B200 上，最新版本四个模型的吞吐比同机表现最好的其他开源引擎高 8%–100%。Apache-2.0 开源，可免费商用。
+
+## 产品与服务
+
+- [推理引擎](https://inferground.com/product/): inferground 用 Rust 编写，一个模型、一种设备、一套代码。首版支持单机 8×B200 上的 GLM-5.3、DeepSeek-V4-Pro、DeepSeek-V4.1-Flash 和 Hy4，服务端是单个可执行文件。
+- [企业生产订阅](https://inferground.com/services/subscription/): 针对已支持的模型和设备，从首次上线的部署检查和回滚演练，到之后的版本更新、回归测试和技术支持。维护范围和服务等级写入合同。
+- [专项适配与优化](https://inferground.com/services/optimization/): 为新的模型、芯片、拓扑或特定负载构建并优化 inferground，按项目推进至在您的环境中上线，把设备的推理性能推向上限，提高收入、降低成本。
+
+## 解决方案
+
+- [解决方案总览](https://inferground.com/solutions/): 面向 AI 算力中心与云厂商、企业私有化部署、芯片厂商、大模型厂商、服务器 OEM 与一体机，把主流模型在目标设备上的推理性能推向上限，并提供可复现的验证和持续交付。
+- [AI 算力中心与云厂商](https://inferground.com/solutions/compute-providers/): 为算力中心和云厂商把主力模型的吞吐推向设备极限、模型不降智，降低模型 API 的单位 token 成本；以精度、延迟、吞吐和稳定性共同验收，并配套上线与持续维护。
+- [芯片厂商](https://inferground.com/solutions/chip-vendors/): 只用芯片厂商自己的软件栈，为每款芯片单独编写设备层，把主流大模型的推理性能推向硬件上限；适配成果以 Apache-2.0 开源，为芯片建立主流模型的应用生态。
+- [企业私有化推理](https://inferground.com/solutions/private-inference/): 为企业私有化部署提高现有设备的推理效率，精度对齐、响应达标；配套验证、上线和维护，用于评估单位推理成本和扩容时机。
+- [大模型厂商](https://inferground.com/solutions/model-vendors/): 为您的模型单独编写推理代码，同样的设备产出更多 token；精度与参考引擎对齐，测试工具开源、结果可复现；适配成果以 Apache-2.0 开源，用户免费下载即可部署。
+- [服务器 OEM 与一体机](https://inferground.com/solutions/oem/): 把针对整机配置优化的推理引擎、参考配置和验证资料组合进整机方案，并明确版本维护与售后支持分工。
+
+## 开源
+
+- [开源项目](https://inferground.com/open-source/): inferground 以 Apache-2.0 许可开源，源码在 GitHub 公开。了解开源版本包含什么、如何参与，以及自行部署与企业服务的区别。
+- [性能与评估](https://inferground.com/performance/): 在同一台 8×B200 上，按同一测法、精度与参考引擎对齐的前提下，查看 inferground 首版四个模型的吞吐、可达上界、理论上界和同机对照；下载开源测试工具 testkit，用同一套方法测您自己的推理引擎。
+- [技术理念](https://inferground.com/technology/): inferground 为每个“模型 × 设备”组合编写独立代码，从硬件的物理上限出发做优化，并用可达上界和理论上界说明每个成绩距离极限还有多远。
+- [资源中心](https://inferground.com/resources/): 阅读关于有效吞吐、单位推理成本、性能评估和生产维护的文章；获取产品与评估资料。
+- [有效吞吐，把性能和单位推理成本连起来](https://inferground.com/resources/effective-throughput/): 只有质量和响应都达标的 token，才算真正的产出。弄清有效吞吐，并让成本和产出使用同一统计口径，才能判断一次性能优化的实际价值。
+- [如何做一次公平、可比较的推理性能评估](https://inferground.com/resources/evaluation-guide/): 推理性能比较的第一步是对齐条件。固定模型、环境和负载，在精度合格的基础上比较响应、吞吐和稳定性，才能得到可以支撑选型的结果。
+- [开源部署之后，生产维护要提前想清楚的几件事](https://inferground.com/resources/production-maintenance/): 从成功启动到持续服务，推理系统还需要版本记录、回归测试、上线验证和清楚的支持责任。本文介绍企业在自主维护和外部服务之间分工时，需要提前想清楚的事。
+- [每一次修改，都先过正确性、性能和压力三道关](https://inferground.com/resources/quality-regression/): 推理引擎出错时，服务不一定崩溃，可能只是让回答悄悄变差。本文介绍 inferground 怎样用独立架构把测试范围收窄，以及每一处修改要过的正确性、性能和压力三道关。
+
+## 关于我们
+
+- [关于我们](https://inferground.com/company/): 我们发起并维护面向数据中心的开源推理引擎 inferground，将主流大模型的推理性能推向硬件上限，并为企业提供部署、适配与长期维护服务。
+- [生态合作](https://inferground.com/partners/): 与芯片厂商、大模型厂商、服务器 OEM 和算力运营团队联合完成适配、验证与交付；尚未支持的数据中心设备，欢迎响应“征集设备”。
+- [常见问题](https://inferground.com/faq/): 了解 inferground 的产品定位、支持的模型和设备、性能测法、开源许可、生产订阅、专项优化和交付方式。
+- [联系我们](https://inferground.com/contact/): 通过邮件或 GitHub 联系我们，沟通性能评估、企业生产订阅、专项适配、芯片与整机生态合作、媒体采访及人才交流。
+
+## 法律信息
+
+- [隐私政策](https://inferground.com/privacy/)
+- [网站使用条款](https://inferground.com/terms/)
+- [商标使用说明](https://inferground.com/trademarks/)

@@ -1,0 +1,53 @@
+# inferground
+
+> Open-source LLM inference engine built for each device and model. Latest release: 8%–100% more throughput than the fastest other open-source engine on the same 8×B200.
+
+- Source code (Apache-2.0): https://github.com/InferGround/inferground
+- First public release: 2026.12.7
+- Developed by InferGround, which also offers enterprise services
+- Contact: bd@inferground.com (Partnerships and careers), pr@inferground.com (Press)
+- Full site text (plain text): https://inferground.com/en/llms-full.txt
+- Chinese version: https://inferground.com/llms.txt
+
+## Overview
+
+- [Home](https://inferground.com/en/): Open-source LLM inference engine built for each device and model. Latest release: 8%–100% more throughput than the fastest other open-source engine on the same 8×B200.
+
+## Products
+
+- [Inference engine](https://inferground.com/en/product/): Written in Rust: one model, one device, one codebase, in a single binary. First release: GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4 on one 8×B200 node.
+- [Production Subscription](https://inferground.com/en/services/subscription/): For supported models and devices: deployment checks and rollback drills, then updates, regression testing, and support. Scope and service levels set by contract.
+- [Custom Porting & Optimization](https://inferground.com/en/services/optimization/): We build and optimize inferground for new models, chips, topologies, or workloads, through to launch in your environment, pushing performance toward the limit.
+
+## Solutions
+
+- [Solutions overview](https://inferground.com/en/solutions/): For data centers, clouds, on-prem teams, chip vendors, model developers, and OEMs: mainstream models pushed toward the limit on your hardware, with reproducible validation.
+- [AI data centers and cloud providers](https://inferground.com/en/solutions/compute-providers/): Push your main models’ throughput toward the hardware limit without dumbing them down, and lower your model API’s cost per token, with launch and maintenance support.
+- [Chip vendors](https://inferground.com/en/solutions/chip-vendors/): We write a device layer for each chip on the vendor’s own software stack, push mainstream LLMs toward the hardware limit, and open-source the port under Apache-2.0.
+- [Enterprise on-premises inference](https://inferground.com/en/solutions/private-inference/): More inference from your on-prem hardware at matched accuracy and on-target response times. Validation, launch, and maintenance help you judge unit cost and when to scale.
+- [Model developers](https://inferground.com/en/solutions/model-vendors/): Inference code for your model alone: more tokens from the same hardware, accuracy matched to a reference engine, reproducible tests, free Apache-2.0 release.
+- [Server OEMs and appliances](https://inferground.com/en/solutions/oem/): Ship servers with an inference engine optimized for the exact configuration, plus reference configs and validation data, and a clear split of maintenance and support.
+
+## Open source
+
+- [Open-source project](https://inferground.com/en/open-source/): inferground is Apache-2.0 open source on GitHub. See what the open-source version includes, how to contribute, and how self-hosting compares with enterprise services.
+- [Performance and evaluation](https://inferground.com/en/performance/): First-release throughput of inferground’s four models on 8×B200, with bounds and same-machine comparisons at matched accuracy. Test your engine with testkit.
+- [Technology](https://inferground.com/en/technology/): inferground writes separate code for each model × device pair, works from the hardware’s physical limits, and shows each result’s distance to the limit with two bounds.
+- [Resources](https://inferground.com/en/resources/): Articles on effective throughput, inference cost per token, performance evaluation, and production maintenance, plus product and evaluation materials.
+- [Effective throughput links performance to the unit cost of inference](https://inferground.com/en/resources/effective-throughput/): Only tokens that meet quality and latency targets count as output. Measure effective throughput and put cost and output on one basis to see what an optimization is worth.
+- [How to run a fair, comparable inference benchmark](https://inferground.com/en/resources/evaluation-guide/): Comparing inference performance starts with matching conditions. Fix the model, environment, and workload, check accuracy, then compare latency, throughput, and stability.
+- [Planning ahead for production maintenance after an open-source deployment](https://inferground.com/en/resources/production-maintenance/): Steady production service needs version records, regression tests, rollout checks, and clear support ownership. What to settle before splitting maintenance with a vendor.
+- [Every change clears three gates first—correctness, performance, and stress](https://inferground.com/en/resources/quality-regression/): Inference engine bugs can quietly degrade answers without crashing anything. How inferground narrows test scope, and the three gates every change must pass.
+
+## Company
+
+- [About us](https://inferground.com/en/company/): We created and maintain inferground, an open-source data-center inference engine that pushes mainstream LLMs toward the hardware limit, and we help enterprises deploy, port, and maintain it long term.
+- [Ecosystem partnerships](https://inferground.com/en/partners/): Porting, validation, and delivery with chip vendors, model developers, server OEMs, and compute operators. Unsupported data-center hardware? Answer our “Call for devices.”
+- [FAQ](https://inferground.com/en/faq/): What inferground is, which models and hardware it supports, how we benchmark, licensing, the production subscription, custom optimization, and delivery.
+- [Contact us](https://inferground.com/en/contact/): Reach us by email or on GitHub about performance evaluations, the Production Subscription, custom porting, chip and server partnerships, press, and careers.
+
+## Legal
+
+- [Privacy Policy](https://inferground.com/en/privacy/)
+- [Website Terms of Use](https://inferground.com/en/terms/)
+- [Trademark Guidelines](https://inferground.com/en/trademarks/)
