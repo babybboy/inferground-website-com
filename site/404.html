@@ -39,10 +39,12 @@ nav.main.has-open .nav-pill{background:rgba(11,110,79,.1)}
 .navi{position:relative;flex:none;height:100%;display:flex;align-items:center}
 .navi>button,.navi>a{position:relative;z-index:3;display:block;font:inherit;font-size:15px;line-height:1.5;white-space:nowrap;background:none;border:0;padding:8px 12px;color:var(--ink);cursor:pointer;border-radius:7px;text-decoration:none;transition:color 160ms ease}
 .nav-label{display:flex;align-items:center;gap:6px;transition:transform 160ms var(--nav-ease)}
-.navi>button:active .nav-label{transform:scale(.975)}
+.navi>button:active .nav-label,.navi>a:active .nav-label{transform:scale(.975)}
 .chevron{width:9px;height:9px;flex:none;color:var(--muted);opacity:.7;transition:transform 220ms var(--nav-ease),color 160ms ease,opacity 160ms ease}
 .navi>button:hover .chevron,.navi>button:focus-visible .chevron,.navi.cur .chevron,.navi.open .chevron{color:var(--green);opacity:1}
 .navi.open .chevron{transform:rotate(180deg)}
+.ext-ico{width:10px;height:10px;flex:none;color:var(--muted);opacity:.7;transition:transform 200ms var(--nav-ease),color 160ms ease,opacity 160ms ease}
+.navi>a:hover .ext-ico,.navi>a:focus-visible .ext-ico,.mnav a:hover .ext-ico,.mnav a:focus-visible .ext-ico{color:var(--green);opacity:1;transform:translate(1.5px,-1.5px)}
 .navi .menu{position:absolute;z-index:2;top:calc(100% + 6px);left:0;min-width:210px;width:max-content;background:#fff;border:1px solid rgba(22,32,28,.1);border-radius:10px;padding:6px;box-shadow:0 4px 12px rgba(22,32,28,.05),0 18px 40px -8px rgba(22,32,28,.13);opacity:0;visibility:hidden;pointer-events:none;transform-origin:top left;transform:translateY(-6px) scale(.98);transition:opacity 130ms cubic-bezier(.4,0,1,1),transform 130ms cubic-bezier(.4,0,1,1),visibility 0s linear 130ms}
 .navi .menu::before{content:"";position:absolute;left:-1px;right:-1px;bottom:100%;height:12px}
 .navi.open .menu{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity 200ms var(--nav-ease),transform 200ms var(--nav-ease),visibility 0s}
@@ -52,6 +54,7 @@ nav.main.has-open .nav-pill{background:rgba(11,110,79,.1)}
 .menu .mh~.mh{margin-top:6px;padding-top:12px;border-top:1px solid var(--rule)}
 .menu a:hover,.menu a:focus-visible{background:var(--mist);color:var(--green-d);transform:translateX(2px)}
 .navi.cur>button,.navi.cur>a{color:var(--green)}
+.navi>a:hover,.navi>a:focus-visible{color:var(--green)}
 .menu a[aria-current]{color:var(--green);background:rgba(11,110,79,.085)}
 .menu a[aria-current]::before{content:"";position:absolute;left:3px;top:calc(50% - 7px);width:3px;height:14px;border-radius:2px;background:var(--green)}
 .hdr-actions{display:flex;gap:10px;align-items:center}
@@ -66,6 +69,7 @@ nav.main.has-open .nav-pill{background:rgba(11,110,79,.1)}
 .mnav b{display:block;margin:12px 0 4px;font-size:14px;color:var(--muted);font-weight:600}
 .mnav a{display:block;padding:6px 0;color:var(--ink);text-decoration:none}
 .mnav a[aria-current]{color:var(--green);font-weight:600}
+.mnav a.mnav-top{display:flex;align-items:center;gap:6px;margin:12px 0 0;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-weight:600}
 .mnav .mh{display:block;margin:8px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){
   .navi.open .menu a:not(:focus-visible){animation:nav-item-in 150ms var(--nav-ease) var(--item-delay,0ms) backwards}
@@ -74,8 +78,8 @@ nav.main.has-open .nav-pill{background:rgba(11,110,79,.1)}
   @keyframes page-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:reduce){
-  header.site,.hdr-actions .btn,.mbtn,.navi>button,.navi>a,.nav-label,.nav-pill,.nav-ind,.chevron,.navi .menu,.navi.open .menu,.menu a,.mnav,.mnav.open,.tile,.tile h3,.tile-act svg{transition:none}
-  .hdr-actions .btn:active,.navi>button:active .nav-label,.menu a:hover,.menu a:focus-visible,.navi .menu,.tile:hover,.tile:focus-visible,.tile:hover .tile-act svg,.tile:focus-visible .tile-act svg{transform:none}
+  header.site,.hdr-actions .btn,.mbtn,.navi>button,.navi>a,.nav-label,.nav-pill,.nav-ind,.chevron,.ext-ico,.navi .menu,.navi.open .menu,.menu a,.mnav,.mnav.open,.tile,.tile h3,.tile-act svg{transition:none}
+  .hdr-actions .btn:active,.navi>button:active .nav-label,.navi>a:active .nav-label,.navi>a:hover .ext-ico,.navi>a:focus-visible .ext-ico,.mnav a:hover .ext-ico,.mnav a:focus-visible .ext-ico,.menu a:hover,.menu a:focus-visible,.navi .menu,.tile:hover,.tile:focus-visible,.tile:hover .tile-act svg,.tile:focus-visible .tile-act svg{transform:none}
 }
 
 /* buttons */
@@ -284,6 +288,13 @@ footer.site{border-top:1px solid var(--rule);padding:56px 0 40px;font-size:14px;
 @media (max-width:1180px){
   .fgrid{grid-template-columns:repeat(5,1fr)}
   .fbrand{grid-column:1/-1}
+}
+@media (min-width:961px) and (max-width:1080px){
+  .wrap.hdr{padding:0 20px}
+  .hdr{gap:12px}
+  .hdr .brand .wm{width:120px}
+  .navi>button,.navi>a{padding:8px 8px}
+  .hdr-actions{gap:8px}
 }
 @media (max-width:960px){
   nav.main,.hdr-actions .gh{display:none}
@@ -2254,7 +2265,7 @@ body.ig36-page #main .ig37-lead {
 <header class="site">
   <div class="wrap hdr">
     <a class="brand" href="/" aria-label="inferground 首页"><svg class="wm" viewBox="0 0 5190.3 905" aria-hidden="true" focusable="false"><use href="#ig-wordmark" width="5190.3" height="905"></use></svg></a>
-    <nav class="main" id="nav" aria-label="主导航"><span class="nav-pill" aria-hidden="true"></span><span class="nav-ind" aria-hidden="true"></span><div class="navi" data-g="产品与服务"><button type="button" aria-expanded="false" aria-controls="nav-menu-0"><span class="nav-label">产品与服务<svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button><div class="menu" id="nav-menu-0" inert=""><a href="/product/" data-p="/product">推理引擎</a><a href="/services/subscription/" data-p="/services/subscription">企业生产订阅</a><a href="/services/optimization/" data-p="/services/optimization">专项适配与优化</a></div></div><div class="navi" data-g="解决方案"><button type="button" aria-expanded="false" aria-controls="nav-menu-1"><span class="nav-label">解决方案<svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button><div class="menu" id="nav-menu-1" inert=""><a href="/solutions/" data-p="/solutions">解决方案总览</a><a href="/solutions/compute-providers/" data-p="/solutions/compute-providers">AI 算力中心与云厂商</a><a href="/solutions/chip-vendors/" data-p="/solutions/chip-vendors">芯片厂商</a><a href="/solutions/private-inference/" data-p="/solutions/private-inference">企业私有化推理</a><a href="/solutions/model-vendors/" data-p="/solutions/model-vendors">大模型厂商</a><a href="/solutions/oem/" data-p="/solutions/oem">服务器 OEM 与一体机</a></div></div><div class="navi" data-g="开源"><button type="button" aria-expanded="false" aria-controls="nav-menu-2"><span class="nav-label">开源<svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button><div class="menu" id="nav-menu-2" inert=""><a href="/open-source/" data-p="/open-source">开源项目</a><a href="/performance/" data-p="/performance">性能与评估</a><a href="/technology/" data-p="/technology">技术理念</a><a href="/resources/" data-p="/resources">资源中心</a></div></div><div class="navi" data-g="关于我们"><button type="button" aria-expanded="false" aria-controls="nav-menu-3"><span class="nav-label">关于我们<svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button><div class="menu" id="nav-menu-3" inert=""><a href="/company/" data-p="/company">关于我们</a><a href="/partners/" data-p="/partners">生态合作</a><a href="/faq/" data-p="/faq">常见问题</a><a href="/contact/" data-p="/contact">联系我们</a></div></div></nav>
+    <nav class="main" id="nav" aria-label="主导航"><span class="nav-pill" aria-hidden="true"></span><span class="nav-ind" aria-hidden="true"></span><div class="navi" data-g="产品与服务"><button type="button" aria-expanded="false" aria-controls="nav-menu-0"><span class="nav-label">产品与服务<svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button><div class="menu" id="nav-menu-0" inert=""><a href="/product/" data-p="/product">推理引擎</a><a href="/services/subscription/" data-p="/services/subscription">企业生产订阅</a><a href="/services/optimization/" data-p="/services/optimization">专项适配与优化</a></div></div><div class="navi" data-g="解决方案"><button type="button" aria-expanded="false" aria-controls="nav-menu-1"><span class="nav-label">解决方案<svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button><div class="menu" id="nav-menu-1" inert=""><a href="/solutions/" data-p="/solutions">解决方案总览</a><a href="/solutions/compute-providers/" data-p="/solutions/compute-providers">AI 算力中心与云厂商</a><a href="/solutions/chip-vendors/" data-p="/solutions/chip-vendors">芯片厂商</a><a href="/solutions/private-inference/" data-p="/solutions/private-inference">企业私有化推理</a><a href="/solutions/model-vendors/" data-p="/solutions/model-vendors">大模型厂商</a><a href="/solutions/oem/" data-p="/solutions/oem">服务器 OEM 与一体机</a></div></div><div class="navi" data-g="开源"><button type="button" aria-expanded="false" aria-controls="nav-menu-2"><span class="nav-label">开源<svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button><div class="menu" id="nav-menu-2" inert=""><a href="/open-source/" data-p="/open-source">开源项目</a><a href="/performance/" data-p="/performance">性能与评估</a><a href="/technology/" data-p="/technology">技术理念</a><a href="/resources/" data-p="/resources">资源中心</a></div></div><div class="navi" data-g="博客"><a href="https://inferground.org/zh/blog/" target="_blank" rel="noopener"><span class="nav-label">博客<svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></div><div class="navi" data-g="关于我们"><button type="button" aria-expanded="false" aria-controls="nav-menu-4"><span class="nav-label">关于我们<svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button><div class="menu" id="nav-menu-4" inert=""><a href="/company/" data-p="/company">关于我们</a><a href="/partners/" data-p="/partners">生态合作</a><a href="/faq/" data-p="/faq">常见问题</a><a href="/contact/" data-p="/contact">联系我们</a></div></div></nav>
     <div class="hdr-actions">
       <a class="lang-sw" id="langsw" href="/en/" hreflang="en" lang="en" aria-label="English version"><svg class="lang-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.4"></circle><path d="M1.6 8h12.8M8 1.6c1.9 1.8 2.9 4 2.9 6.4S9.9 12.6 8 14.4C6.1 12.6 5.1 10.4 5.1 8S6.1 3.4 8 1.6z"></path></g></svg><span>EN</span></a>
       <a class="btn sec sm gh" href="https://github.com/InferGround/inferground" target="_blank" rel="noopener"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#gh-mark" width="16" height="16"></use></svg>GitHub</a>
@@ -2262,7 +2273,7 @@ body.ig36-page #main .ig37-lead {
       <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav">菜单</button>
     </div>
   </div>
-  <div class="mnav" id="mnav" inert=""><div class="mnav-clip"><div class="mnav-content" id="mnav-content"><b>产品与服务</b><a href="/product/" data-p="/product">推理引擎</a><a href="/services/subscription/" data-p="/services/subscription">企业生产订阅</a><a href="/services/optimization/" data-p="/services/optimization">专项适配与优化</a><b>解决方案</b><a href="/solutions/" data-p="/solutions">解决方案总览</a><a href="/solutions/compute-providers/" data-p="/solutions/compute-providers">AI 算力中心与云厂商</a><a href="/solutions/chip-vendors/" data-p="/solutions/chip-vendors">芯片厂商</a><a href="/solutions/private-inference/" data-p="/solutions/private-inference">企业私有化推理</a><a href="/solutions/model-vendors/" data-p="/solutions/model-vendors">大模型厂商</a><a href="/solutions/oem/" data-p="/solutions/oem">服务器 OEM 与一体机</a><b>开源</b><a href="/open-source/" data-p="/open-source">开源项目</a><a href="/performance/" data-p="/performance">性能与评估</a><a href="/technology/" data-p="/technology">技术理念</a><a href="/resources/" data-p="/resources">资源中心</a><b>关于我们</b><a href="/company/" data-p="/company">关于我们</a><a href="/partners/" data-p="/partners">生态合作</a><a href="/faq/" data-p="/faq">常见问题</a><a href="/contact/" data-p="/contact">联系我们</a></div></div></div>
+  <div class="mnav" id="mnav" inert=""><div class="mnav-clip"><div class="mnav-content" id="mnav-content"><b>产品与服务</b><a href="/product/" data-p="/product">推理引擎</a><a href="/services/subscription/" data-p="/services/subscription">企业生产订阅</a><a href="/services/optimization/" data-p="/services/optimization">专项适配与优化</a><b>解决方案</b><a href="/solutions/" data-p="/solutions">解决方案总览</a><a href="/solutions/compute-providers/" data-p="/solutions/compute-providers">AI 算力中心与云厂商</a><a href="/solutions/chip-vendors/" data-p="/solutions/chip-vendors">芯片厂商</a><a href="/solutions/private-inference/" data-p="/solutions/private-inference">企业私有化推理</a><a href="/solutions/model-vendors/" data-p="/solutions/model-vendors">大模型厂商</a><a href="/solutions/oem/" data-p="/solutions/oem">服务器 OEM 与一体机</a><b>开源</b><a href="/open-source/" data-p="/open-source">开源项目</a><a href="/performance/" data-p="/performance">性能与评估</a><a href="/technology/" data-p="/technology">技术理念</a><a href="/resources/" data-p="/resources">资源中心</a><a class="mnav-top" href="https://inferground.org/zh/blog/" target="_blank" rel="noopener">博客<svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><b>关于我们</b><a href="/company/" data-p="/company">关于我们</a><a href="/partners/" data-p="/partners">生态合作</a><a href="/faq/" data-p="/faq">常见问题</a><a href="/contact/" data-p="/contact">联系我们</a></div></div></div>
 </header>
 <main id="main"><section class="hero"><div class="wrap"><h1>页面不存在</h1><p class="lead">您要找的页面不存在或已经移动。</p><div class="btns"><a class="btn pri" href="/">返回首页</a><a class="btn sec" href="/contact/">联系我们</a></div></div></section></main>
 <footer class="site" id="footer"><div class="wrap"><div class="fgrid">
@@ -4417,6 +4428,7 @@ const NAV = [
   {label:'产品与服务', items:['/product','/services/subscription','/services/optimization']},
   {label:'解决方案', items:['/solutions','/solutions/compute-providers','/solutions/chip-vendors','/solutions/private-inference','/solutions/model-vendors','/solutions/oem']},
   {label:'开源', items:['/open-source','/performance','/technology','/resources']},
+  {label:'博客', href:'https://inferground.org/zh/blog/'},
   {label:'关于我们', items:['/company','/partners','/faq','/contact']},
 ];
 // A dropdown group as a list of sections: [{h?, items:[path...]}]. Plain groups are one untitled section.
@@ -4786,11 +4798,16 @@ function renderChrome(){
   const item = x => `<a href="#${x}" data-p="${x}">${LABEL[x]}</a>`;
   const menu = (g, hTag) => navSections(g).map(s => (s.h ? `<${hTag} class="mh">${s.h}</${hTag}>` : '') + s.items.map(item).join('')).join('');
   const chevron = '<svg class="chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const extIco = '<svg class="ext-ico" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const markers = '<span class="nav-pill" aria-hidden="true"></span><span class="nav-ind" aria-hidden="true"></span>';
-  document.getElementById('nav').innerHTML = markers + NAV.map((g, i) => g.path
-    ? `<div class="navi" data-g="${g.label}"><a href="#${g.path}">${g.label}</a></div>`
-    : `<div class="navi" data-g="${g.label}"><button type="button" aria-expanded="false" aria-controls="nav-menu-${i}"><span class="nav-label">${g.label}${chevron}</span></button><div class="menu" id="nav-menu-${i}" inert>${menu(g, 'div')}</div></div>`).join('');
-  document.getElementById('mnav-content').innerHTML = NAV.map(g => g.path ? `<a href="#${g.path}">${g.label}</a>` : `<b>${g.label}</b>` + menu(g, 'span')).join('');
+  document.getElementById('nav').innerHTML = markers + NAV.map((g, i) => g.href
+    ? `<div class="navi" data-g="${g.label}"><a href="${g.href}" target="_blank" rel="noopener"><span class="nav-label">${g.label}${extIco}</span></a></div>`
+    : g.path
+      ? `<div class="navi" data-g="${g.label}"><a href="#${g.path}">${g.label}</a></div>`
+      : `<div class="navi" data-g="${g.label}"><button type="button" aria-expanded="false" aria-controls="nav-menu-${i}"><span class="nav-label">${g.label}${chevron}</span></button><div class="menu" id="nav-menu-${i}" inert>${menu(g, 'div')}</div></div>`).join('');
+  document.getElementById('mnav-content').innerHTML = NAV.map(g => g.href
+    ? `<a class="mnav-top" href="${g.href}" target="_blank" rel="noopener">${g.label}${extIco}</a>`
+    : g.path ? `<a class="mnav-top" href="#${g.path}">${g.label}</a>` : `<b>${g.label}</b>` + menu(g, 'span')).join('');
   const col = (h, items) => `<div><h4>${h}</h4>${items.map(x => `<a href="#${x}">${LABEL[x]}</a>`).join('')}</div>`;
   document.getElementById('footer').innerHTML = `<div class="wrap"><div class="fgrid">
     <div class="fbrand"><a class="brand" href="/" aria-label="inferground 首页"><svg class="wm" viewBox="0 0 5190.3 905" aria-hidden="true" focusable="false"><use href="#ig-wordmark" width="5190.3" height="905"/></svg></a><dl class="fmail"><dt>合作与招聘</dt><dd><a href="mailto:bd@inferground.com">bd@inferground.com</a></dd><dt>媒体采访</dt><dd><a href="mailto:pr@inferground.com">pr@inferground.com</a></dd></dl></div>
@@ -4883,7 +4900,8 @@ function setupNavigation(){
       clearTimeout(hoverTimer);
       pointedTab = tab;
       updatePill();
-      if (!tab.panel || blockedTab === tab || performance.now() < hoverCooldown) return;
+      if (!tab.panel){ if (openTab && !locked) setOpen(null); return; }
+      if (blockedTab === tab || performance.now() < hoverCooldown) return;
       if (openTab) setOpen(tab, locked);
       else hoverTimer = setTimeout(() => setOpen(tab), 55);
     });
@@ -4895,7 +4913,7 @@ function setupNavigation(){
         hoverTimer = setTimeout(() => setOpen(null), 130);
       }
     });
-    if (!tab.panel) continue;
+    if (!tab.panel){ tab.trigger.addEventListener('click', () => dismissMenu(true)); continue; }
     tab.trigger.addEventListener('click', () => {
       if (openTab === tab){
         if (!locked && performance.now() - openedAt < 380) setOpen(tab, true);
