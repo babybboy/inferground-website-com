@@ -6,8 +6,11 @@
 - First public release: 2026.12.7
 - Developed by InferGround, which also offers enterprise services
 - Contact: bd@inferground.com (Partnerships and careers), pr@inferground.com (Press)
-- Full site text (plain text): https://inferground.com/en/llms-full.txt
+- Latest benchmark (2026.12.14, One node of 8×NVIDIA B200): GLM-5.3 8,718, DeepSeek-V4-Pro 8,656, DeepSeek-V4.1-Flash 24,753, Hy4 5,222 tokens/s.
+- Full site text: https://inferground.com/en/llms-full.txt
 - Chinese version: https://inferground.com/llms.txt
+- Full site text in Chinese: https://inferground.com/llms-full.txt
+- Sitemap: https://inferground.com/sitemap.xml
 
 ## Overview
 

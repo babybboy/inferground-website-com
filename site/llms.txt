@@ -6,8 +6,11 @@
 - 首个公开版本：2026.12.7
 - 开发与企业服务：InferGround（昭壤（北京）科技有限公司）
 - 联系：bd@inferground.com（业务合作与人才招聘）、pr@inferground.com（媒体采访）
-- 全站正文（纯文本）：https://inferground.com/llms-full.txt
+- 最新基准测试（2026.12.14，单机 8×NVIDIA B200）：GLM-5.3 8,718、DeepSeek-V4-Pro 8,656、DeepSeek-V4.1-Flash 24,753、Hy4 5,222 token/秒。
+- 全站正文：https://inferground.com/llms-full.txt
 - English version: https://inferground.com/en/llms.txt
+- Full site text in English: https://inferground.com/en/llms-full.txt
+- 网站地图：https://inferground.com/sitemap.xml
 
 ## 概览
 
