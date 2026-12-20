@@ -3,13 +3,14 @@
 > Open-source LLM inference engine built for each device and model. Latest release: 8%–100% more throughput than the fastest other open-source engine on the same 8×B200.
 
 - Source code (Apache-2.0): https://github.com/InferGround/inferground
-- First public release: 2026.12.7
+- Latest public release: 2026.12.14 (first release: 2026.12.7)
 - Developed by InferGround, which also offers enterprise services
 - Contact: bd@inferground.com (Partnerships and careers), pr@inferground.com (Press)
 - Latest benchmark (2026.12.14, One node of 8×NVIDIA B200): GLM-5.3 8,718, DeepSeek-V4-Pro 8,656, DeepSeek-V4.1-Flash 24,753, Hy4 5,222 tokens/s.
+- Official sites: English main site https://inferground.com/en/, Chinese main site https://inferground.cn/, Engineering Blog https://inferground.org/blog/ (Chinese blog https://inferground.org/zh/blog/), HardwareGround Partner Handbook https://inferground.org/hardwareground/handbook/
 - Full site text: https://inferground.com/en/llms-full.txt
-- Chinese version: https://inferground.com/llms.txt
-- Full site text in Chinese: https://inferground.com/llms-full.txt
+- Chinese version: https://inferground.cn/llms.txt
+- Full site text in Chinese: https://inferground.cn/llms-full.txt
 - Sitemap: https://inferground.com/sitemap.xml
 
 ## Overview

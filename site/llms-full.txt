@@ -2,13 +2,13 @@
 
 > inferground 是开源的大模型推理引擎，为每一种设备、每一个模型专门构建。在同一台 8×B200 上，最新版本四个模型的吞吐比同机表现最好的其他开源引擎高 8%–100%。Apache-2.0 开源，可免费商用。
 
-来源：https://inferground.com/ ，生成日期 2026-12-20。
+来源：https://inferground.cn/ ，生成日期 2026-12-20。
 
 ---
 
 ## 网站首页
 
-网址：https://inferground.com/
+网址：https://inferground.cn/
 
 > inferground 是开源的大模型推理引擎，为每一种设备、每一个模型专门构建。在同一台 8×B200 上，最新版本四个模型的吞吐比同机表现最好的其他开源引擎高 8%–100%。Apache-2.0 开源，可免费商用。
 
@@ -60,7 +60,7 @@ inferground 是开源的大模型推理引擎。它为每一种设备、每一�
 
 首版已支持 NVIDIA B200 上的 GLM-5.3、DeepSeek-V4-Pro、DeepSeek-V4.1-Flash 和 Hy4。接下来，我们会用同一套方法，逐步支持更多主流模型和数据中心芯片，重点是中国推理芯片；每加入一个组合，都会把这台设备的推理性能充分发挥出来，并公开实测成绩和复现命令。
 
-我们正在寻找首批合作的中国芯片厂商。如果您希望优先支持某个模型或芯片，欢迎[联系我们](https://inferground.com/contact/)。
+我们正在寻找首批合作的中国芯片厂商。如果您希望优先支持某个模型或芯片，欢迎[联系我们](https://inferground.cn/contact/)。
 
 ### 企业服务
 
@@ -92,7 +92,7 @@ inferground 是开源的大模型推理引擎。它为每一种设备、每一�
 
 ## 技术理念
 
-网址：https://inferground.com/technology/
+网址：https://inferground.cn/technology/
 
 > inferground 为每个“模型 × 设备”组合编写独立代码，从硬件的物理上限出发做优化，并用可达上界和理论上界说明每个成绩距离极限还有多远。
 
@@ -163,7 +163,7 @@ inferground 面向数据中心里运行的主流模型和主流设备。它不�
 
 ## 推理引擎
 
-网址：https://inferground.com/product/
+网址：https://inferground.cn/product/
 
 > inferground 用 Rust 编写，一个模型、一种设备、一套代码。首版支持单机 8×B200 上的 GLM-5.3、DeepSeek-V4-Pro、DeepSeek-V4.1-Flash 和 Hy4，服务端是单个可执行文件。
 
@@ -230,7 +230,7 @@ inferground 为每个“模型 × 设备”组合构建独立的可执行文件�
 
 #### 新模型发布后，多快能用上？
 
-模型正式发布后，适配代码尽快随项目开源上线。模型厂商可在发布前通过保密协议对接，以便提前准备推理实现，详见[大模型厂商](https://inferground.com/solutions/model-vendors/)页。
+模型正式发布后，适配代码尽快随项目开源上线。模型厂商可在发布前通过保密协议对接，以便提前准备推理实现，详见[大模型厂商](https://inferground.cn/solutions/model-vendors/)页。
 
 #### 需要额外购买管理平台吗？
 
@@ -248,7 +248,7 @@ inferground 为每个“模型 × 设备”组合构建独立的可执行文件�
 
 ## 性能与评估
 
-网址：https://inferground.com/performance/
+网址：https://inferground.cn/performance/
 
 > 在同一台 8×B200 上，按同一测法、精度与参考引擎对齐的前提下，查看 inferground 首版四个模型的吞吐、可达上界、理论上界和同机对照；下载开源测试工具 testkit，用同一套方法测您自己的推理引擎。
 
@@ -282,7 +282,7 @@ inferground 为每个“模型 × 设备”组合构建独立的可执行文件�
 - **Hy4 为什么不同** · Hy4 是首版中最新的一条产品线。其可达上界按“达到我们在同一台机器上已为 GLM-5.3 和 DeepSeek-V4-Pro 实现的效率”估算：中性情景对齐 GLM-5.3，乐观情景再对齐 DeepSeek-V4-Pro 的解码读带宽。表中为上界所依据的那次实测；发布版默认配置实测为 3,680 token/秒。
 - **理论上界不是承诺** · 它不计调度、主机开销、卡间负载不均等真实开销，用于标出远处的极限所在。
 
-前三个模型已达到可达上界的九成左右。再往前，便进入今天尚无具体做法的区间，原因见[技术理念](https://inferground.com/technology/)页。
+前三个模型已达到可达上界的九成左右。再往前，便进入今天尚无具体做法的区间，原因见[技术理念](https://inferground.cn/technology/)页。
 
 ### 同机对比
 
@@ -441,7 +441,7 @@ testkit compare runs/a runs/b             # 逐项比较两次运行
 
 ## 开源与企业服务
 
-网址：https://inferground.com/open-source/
+网址：https://inferground.cn/open-source/
 
 > inferground 以 Apache-2.0 许可开源，源码在 GitHub 公开。了解开源版本包含什么、如何参与，以及自行部署与企业服务的区别。
 
@@ -470,7 +470,7 @@ inferground 以 Apache-2.0 许可开源，可免费使用、修改、分发和�
 ### 参与贡献
 
 - **提交方式** · 在 GitHub 仓库提交 issue 或 pull request；超出缺陷修复的改动，先开 issue 讨论设计。代码和文档使用英文，提交时以 `git commit -s` 签署 DCO（开发者原创声明）。完整规则见仓库中的 CONTRIBUTING.md。
-- **合入标准** · 影响 GPU 的改动，官方吞吐回退不得超过 2%，并须附上 8×B200 上相关 testkit 测试的 result.json。影响模型运行的修改，与内部改动一样须过正确性、性能、压力三道关：逐 token 核对结果，官方吞吐回退不超过 2%，以长时间混合负载检查泄漏。合入主线前，还须通过 8,000 多项自动化单元测试、静态检查、许可证扫描与内部信息扫描。具体标准见[《每一次修改，都先过正确性、性能和压力三道关》](https://inferground.com/resources/quality-regression/)。
+- **合入标准** · 影响 GPU 的改动，官方吞吐回退不得超过 2%，并须附上 8×B200 上相关 testkit 测试的 result.json。影响模型运行的修改，与内部改动一样须过正确性、性能、压力三道关：逐 token 核对结果，官方吞吐回退不超过 2%，以长时间混合负载检查泄漏。合入主线前，还须通过 8,000 多项自动化单元测试、静态检查、许可证扫描与内部信息扫描。具体标准见[《每一次修改，都先过正确性、性能和压力三道关》](https://inferground.cn/resources/quality-regression/)。
 - **漏洞报告** · 安全问题请勿发在公开 issue 中，请通过 GitHub 的私密漏洞报告提交，并附上受影响的版本或提交、构建选项与影响说明。我们争取在 3 个工作日内确认，并与您约定披露时间；仅最新版本获得安全修复。
 - **部署安全** · 服务默认只监听本机地址。需要对外提供服务时，请设置 API 密钥，并将服务置于启用 TLS 的反向代理之后。
 
@@ -521,7 +521,7 @@ inferground 以 Apache-2.0 许可开源，可免费使用、修改、分发和�
 
 ## 企业生产订阅
 
-网址：https://inferground.com/services/subscription/
+网址：https://inferground.cn/services/subscription/
 
 > 针对已支持的模型和设备，从首次上线的部署检查和回滚演练，到之后的版本更新、回归测试和技术支持。维护范围和服务等级写入合同。
 
@@ -576,7 +576,7 @@ inferground 以 Apache-2.0 许可开源，可免费使用、修改、分发和�
 
 订阅覆盖项目已支持的模型和设备。范围由五项内容确定：生产卡数、模型与版本、设备与拓扑、维护期限、服务等级。业务规模或环境发生变化时，覆盖范围随之调整，费用按覆盖的生产卡数、服务等级和订阅期限，结合容量阶梯确定，始终与实际维护对象对应。同一批设备、同一时期、同一项支持责任，如果已经通过直接订阅或 OEM 合作覆盖，会在方案中写明归属，不重复收费。
 
-新增模型、新设备、大幅调整拓扑或客户专属功能，属于新的工程工作，按[专项适配与优化](https://inferground.com/services/optimization/)单独立项；项目完成后，再纳入订阅。这样，日常维护和新增建设的责任各自清楚。
+新增模型、新设备、大幅调整拓扑或客户专属功能，属于新的工程工作，按[专项适配与优化](https://inferground.cn/services/optimization/)单独立项；项目完成后，再纳入订阅。这样，日常维护和新增建设的责任各自清楚。
 
 ### 可选服务
 
@@ -608,7 +608,7 @@ inferground 以 Apache-2.0 许可开源，可免费使用、修改、分发和�
 
 #### 能在隔离网络中部署吗？
 
-可以。构建输入可以先放入本地目录离线构建，部署时只需拷贝可执行文件与配套内核目录，服务进程不启动 Python 解释器，详见[推理引擎](https://inferground.com/product/)页。驱动、模型权重、访问方式和维护流程，需要根据您的环境确认。
+可以。构建输入可以先放入本地目录离线构建，部署时只需拷贝可执行文件与配套内核目录，服务进程不启动 Python 解释器，详见[推理引擎](https://inferground.cn/product/)页。驱动、模型权重、访问方式和维护流程，需要根据您的环境确认。
 
 #### 必须升级到最新版本吗？
 
@@ -626,7 +626,7 @@ inferground 以 Apache-2.0 许可开源，可免费使用、修改、分发和�
 
 ## 专项适配与优化
 
-网址：https://inferground.com/services/optimization/
+网址：https://inferground.cn/services/optimization/
 
 > 为新的模型、芯片、拓扑或特定负载构建并优化 inferground，按项目推进至在您的环境中上线，把设备的推理性能推向上限，提高收入、降低成本。
 
@@ -647,7 +647,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 2. **先做对，再做快** · 先让目标组合正确运行、精度达标，再测清楚各项资源的使用情况，算出上限。
 3. **从差距最大处入手** · 按预期收益排序推进优化，每一项都写明依据、收益区间和把握程度。
 4. **对齐验证** · 在可比较的条件下测量精度、首 token 时间、生成速度、吞吐和稳定性，保留版本、参数、负载和原始结果。只有满足验收条件的结果，才作为上线依据。
-5. **上线与交接** · 用代表性负载演练，核对错误处理、监控、恢复和回滚流程后上线；交付成果并约定后续维护，可以直接转入[企业生产订阅](https://inferground.com/services/subscription/)。
+5. **上线与交接** · 用代表性负载演练，核对错误处理、监控、恢复和回滚流程后上线；交付成果并约定后续维护，可以直接转入[企业生产订阅](https://inferground.cn/services/subscription/)。
 
 ### 交付物
 
@@ -697,7 +697,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 
 ## 解决方案总览
 
-网址：https://inferground.com/solutions/
+网址：https://inferground.cn/solutions/
 
 > 面向 AI 算力中心与云厂商、企业私有化部署、芯片厂商、大模型厂商、服务器 OEM 与一体机，把主流模型在目标设备上的推理性能推向上限，并提供可复现的验证和持续交付。
 
@@ -733,7 +733,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 
 ## 解决方案一：AI 算力中心与云厂商
 
-网址：https://inferground.com/solutions/compute-providers/
+网址：https://inferground.cn/solutions/compute-providers/
 
 > 为算力中心和云厂商把主力模型的吞吐推向设备极限、模型不降智，降低模型 API 的单位 token 成本；以精度、延迟、吞吐和稳定性共同验收，并配套上线与持续维护。
 
@@ -799,7 +799,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 
 ## 解决方案二：芯片厂商
 
-网址：https://inferground.com/solutions/chip-vendors/
+网址：https://inferground.cn/solutions/chip-vendors/
 
 > 只用芯片厂商自己的软件栈，为每款芯片单独编写设备层，把主流大模型的推理性能推向硬件上限；适配成果以 Apache-2.0 开源，为芯片建立主流模型的应用生态。
 
@@ -842,7 +842,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 2. **算出这台设备的上限** · 只受算力、显存带宽、互联和功耗约束时，理论上能达到的最高速度。上限仅作参照，不是承诺。
 3. **从差距最大的地方动手** · 把差距拆成排好序的工作清单，每项写明依据、预期收益和把握程度。
 
-用在您的芯片上，您将得到：各模型下的资源占用与瓶颈；软件还能提升多少、先做哪几项；对软件栈和下一代芯片的建议。首版在 B200 上公开的瓶颈分析（功耗上限、专家并行同步、真实形状下的内核效率），见[技术理念](https://inferground.com/technology/)页。
+用在您的芯片上，您将得到：各模型下的资源占用与瓶颈；软件还能提升多少、先做哪几项；对软件栈和下一代芯片的建议。首版在 B200 上公开的瓶颈分析（功耗上限、专家并行同步、真实形状下的内核效率），见[技术理念](https://inferground.cn/technology/)页。
 
 ### 开源与应用生态
 
@@ -873,7 +873,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 
 #### 首次技术交流需要准备什么？
 
-芯片型号与组网、软件栈及版本、优先模型和设备访问方式，完整清单见[生态合作](https://inferground.com/partners/)页的“征集设备”。资料不全也可以先联系我们，从您最想先跑的一个模型谈起。
+芯片型号与组网、软件栈及版本、优先模型和设备访问方式，完整清单见[生态合作](https://inferground.cn/partners/)页的“征集设备”。资料不全也可以先联系我们，从您最想先跑的一个模型谈起。
 
 ### 从一个模型开始，验证您的芯片
 
@@ -883,7 +883,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 
 ## 解决方案三：企业私有化推理
 
-网址：https://inferground.com/solutions/private-inference/
+网址：https://inferground.cn/solutions/private-inference/
 
 > 为企业私有化部署提高现有设备的推理效率，精度对齐、响应达标；配套验证、上线和维护，用于评估单位推理成本和扩容时机。
 
@@ -938,7 +938,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 
 ## 解决方案四：大模型厂商
 
-网址：https://inferground.com/solutions/model-vendors/
+网址：https://inferground.cn/solutions/model-vendors/
 
 > 为您的模型单独编写推理代码，同样的设备产出更多 token；精度与参考引擎对齐，测试工具开源、结果可复现；适配成果以 Apache-2.0 开源，用户免费下载即可部署。
 
@@ -1021,7 +1021,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 
 ## 解决方案五：服务器 OEM 与一体机
 
-网址：https://inferground.com/solutions/oem/
+网址：https://inferground.cn/solutions/oem/
 
 > 把针对整机配置优化的推理引擎、参考配置和验证资料组合进整机方案，并明确版本维护与售后支持分工。
 
@@ -1066,7 +1066,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 
 ## 生态合作
 
-网址：https://inferground.com/partners/
+网址：https://inferground.cn/partners/
 
 > 与芯片厂商、大模型厂商、服务器 OEM 和算力运营团队联合完成适配、验证与交付；尚未支持的数据中心设备，欢迎响应“征集设备”。
 
@@ -1099,7 +1099,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 
 ## 资源中心
 
-网址：https://inferground.com/resources/
+网址：https://inferground.cn/resources/
 
 > 阅读关于有效吞吐、单位推理成本、性能评估和生产维护的文章；获取产品与评估资料。
 
@@ -1142,7 +1142,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 
 ## 文章一：有效吞吐，把性能和单位推理成本连起来
 
-网址：https://inferground.com/resources/effective-throughput/
+网址：https://inferground.cn/resources/effective-throughput/
 
 > 只有质量和响应都达标的 token，才算真正的产出。弄清有效吞吐，并让成本和产出使用同一统计口径，才能判断一次性能优化的实际价值。
 
@@ -1176,7 +1176,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 
 ## 文章二：如何做一次公平、可比较的推理性能评估
 
-网址：https://inferground.com/resources/evaluation-guide/
+网址：https://inferground.cn/resources/evaluation-guide/
 
 > 推理性能比较的第一步是对齐条件。固定模型、环境和负载，在精度合格的基础上比较响应、吞吐和稳定性，才能得到可以支撑选型的结果。
 
@@ -1220,7 +1220,7 @@ inferground 的每个组合都是为设备定制的独立代码。需要新的�
 
 ## 文章三：开源部署之后，生产维护要提前想清楚的几件事
 
-网址：https://inferground.com/resources/production-maintenance/
+网址：https://inferground.cn/resources/production-maintenance/
 
 > 从成功启动到持续服务，推理系统还需要版本记录、回归测试、上线验证和清楚的支持责任。本文介绍企业在自主维护和外部服务之间分工时，需要提前想清楚的事。
 
@@ -1258,7 +1258,7 @@ inferground 把模型、设备和官方服务配置一起编译进一个可执�
 
 ## 关于我们
 
-网址：https://inferground.com/company/
+网址：https://inferground.cn/company/
 
 > 我们发起并维护面向数据中心的开源推理引擎 inferground，将主流大模型的推理性能推向硬件上限，并为企业提供部署、适配与长期维护服务。
 
@@ -1311,7 +1311,7 @@ inferground 以 Apache-2.0 许可开源，源代码、测试方法与各模型�
 
 ## 联系我们
 
-网址：https://inferground.com/contact/
+网址：https://inferground.cn/contact/
 
 > 通过邮件或 GitHub 联系我们，沟通性能评估、企业生产订阅、专项适配、芯片与整机生态合作、媒体采访及人才交流。
 
@@ -1339,7 +1339,7 @@ inferground 以 Apache-2.0 许可开源，源代码、测试方法与各模型�
 
 ## 常见问题
 
-网址：https://inferground.com/faq/
+网址：https://inferground.cn/faq/
 
 > 了解 inferground 的产品定位、支持的模型和设备、性能测法、开源许可、生产订阅、专项优化和交付方式。
 
@@ -1441,7 +1441,7 @@ inferground 以 Apache-2.0 许可开源，源代码、测试方法与各模型�
 
 ## 隐私政策
 
-网址：https://inferground.com/privacy/
+网址：https://inferground.cn/privacy/
 
 生效日期：2026 年 12 月 12 日
 
@@ -1475,7 +1475,7 @@ inferground 以 Apache-2.0 许可开源，源代码、测试方法与各模型�
 
 ## 网站使用条款
 
-网址：https://inferground.com/terms/
+网址：https://inferground.cn/terms/
 
 生效日期：2026 年 12 月 12 日
 
@@ -1511,7 +1511,7 @@ inferground 软件以 Apache-2.0 许可发布，代码、文档的使用适用�
 
 ## 商标使用说明
 
-网址：https://inferground.com/trademarks/
+网址：https://inferground.cn/trademarks/
 
 生效日期：2026 年 12 月 12 日
 
@@ -1539,7 +1539,7 @@ inferground 软件以 Apache-2.0 许可发布，代码、文档的使用适用�
 
 ## 文章四：每一次修改，都先过正确性、性能和压力三道关
 
-网址：https://inferground.com/resources/quality-regression/
+网址：https://inferground.cn/resources/quality-regression/
 
 > 推理引擎出错时，服务不一定崩溃，可能只是让回答悄悄变差。本文介绍 inferground 怎样用独立架构把测试范围收窄，以及每一处修改要过的正确性、性能和压力三道关。
 
