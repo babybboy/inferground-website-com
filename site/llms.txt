@@ -3,7 +3,7 @@
 > inferground 是开源的大模型推理引擎，为每一种设备、每一个模型专门构建。在同一台 8×B200 上，最新版本四个模型的吞吐比同机表现最好的其他开源引擎高 8%–100%。Apache-2.0 开源，可免费商用。
 
 - 源码（Apache-2.0）：https://github.com/InferGround/inferground
-- 发版节奏：每周一发布稳定版，最新发版请见 https://github.com/InferGround/inferground/releases （本站基准数据对应版本：2026.12.14；首个公开版本：2026.12.7）
+- 发版节奏：按周发布稳定版，最新发版请见 https://github.com/InferGround/inferground/releases （本站基准数据对应版本：2026.12.14；首个公开版本：2026.12.7）
 - 开发与企业服务：InferGround（昭壤（北京）科技有限公司）
 - 联系：bd@inferground.com（业务合作与人才招聘）、pr@inferground.com（媒体采访）
 - 基准测试快照（2026.12.14，单机 8×NVIDIA B200）：GLM-5.3 8,718、DeepSeek-V4-Pro 8,656、DeepSeek-V4.1-Flash 24,753、Hy4 5,222 token/秒。
