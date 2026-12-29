@@ -1,12 +1,12 @@
 # inferground
 
-> inferground 是开源的大模型推理引擎，为每一种设备、每一个模型专门构建。在同一台 8×B200 上，最新版本四个模型的吞吐比同机表现最好的其他开源引擎高 8%–100%。Apache-2.0 开源，可免费商用。
+> inferground 是开源的大模型推理引擎，为每一种设备、每一个模型专门构建。在同一台 8×B200 上，首批四个模型的吞吐比同机表现最好的其他开源引擎高 12% 以上。Apache-2.0 开源，可免费商用。
 
 - 源码（Apache-2.0）：https://github.com/InferGround/inferground
-- 发版节奏：按周发布稳定版，最新发版请见 https://github.com/InferGround/inferground/releases （本站基准数据对应版本：2026.12.14；首个公开版本：2026.12.7）
+- 发版节奏：按周发布稳定版，最新发版请见 https://github.com/InferGround/inferground/releases （本站基准数据对应版本：2026.12.28；首个公开版本：2026.12.7）
 - 开发与企业服务：InferGround（昭壤（北京）科技有限公司）
 - 联系：bd@inferground.com（业务合作与人才招聘）、pr@inferground.com（媒体采访）
-- 基准测试快照（2026.12.14，单机 8×NVIDIA B200）：GLM-5.3 8,718、DeepSeek-V4-Pro 8,656、DeepSeek-V4.1-Flash 24,753、Hy4 5,222 token/秒。
+- 基准测试快照（2026.12.28，单机 8×NVIDIA B200）：GLM-5.3 8,851、DeepSeek-V4-Pro 8,656、DeepSeek-V4.1-Flash 24,799、Hy4 5,222、MiMo-V2.6-Flash 12,117、Hy4-Flash 12,747、GLM-5.3-Flash 14,781 token/秒。Hy4 的最新实测是打开两项优化后测得的。这两项可能影响精度，修正之前在发布版中默认关闭。Hy4 和 DeepSeek-V4-Pro 沿用 2026.12.14 版的成绩，对手的数字为首版时的同机测量；其余各行为 2026.12.28 版实测，对手也在同一台机器上重新测过。
 - 官方站点：中文主站 https://inferground.cn/ 、海外英文主站 https://inferground.com/en/ 、工程博客与硬件手册 https://inferground.org/zh/blog/ （英文博客 https://inferground.org/blog/ 、HardwareGround 适配手册 https://inferground.org/hardwareground/handbook/ ）
 - 全站正文：https://inferground.cn/llms-full.txt
 - English version: https://inferground.com/en/llms.txt
@@ -15,11 +15,11 @@
 
 ## 概览
 
-- [首页](https://inferground.cn/): inferground 是开源的大模型推理引擎，为每一种设备、每一个模型专门构建。在同一台 8×B200 上，最新版本四个模型的吞吐比同机表现最好的其他开源引擎高 8%–100%。Apache-2.0 开源，可免费商用。
+- [首页](https://inferground.cn/): inferground 是开源的大模型推理引擎，为每一种设备、每一个模型专门构建。在同一台 8×B200 上，首批四个模型的吞吐比同机表现最好的其他开源引擎高 12% 以上。Apache-2.0 开源，可免费商用。
 
 ## 产品与服务
 
-- [推理引擎](https://inferground.cn/product/): inferground 用 Rust 编写，一个模型、一种设备、一套代码。首版支持单机 8×B200 上的 GLM-5.3、DeepSeek-V4-Pro、DeepSeek-V4.1-Flash 和 Hy4，服务端是单个可执行文件。
+- [推理引擎](https://inferground.cn/product/): inferground 用 Rust 编写，一个模型、一种设备、一套代码。支持单机 8×B200 上的 GLM-5.3、DeepSeek-V4-Pro、DeepSeek-V4.1-Flash、Hy4、MiMo-V2.6-Flash 和 MiniMax-H3 等 8 个模型，服务端是单个可执行文件。
 - [企业生产订阅](https://inferground.cn/services/subscription/): 针对已支持的模型和设备，从首次上线的部署检查和回滚演练，到之后的版本更新、回归测试和技术支持。维护范围和服务等级写入合同。
 - [专项适配与优化](https://inferground.cn/services/optimization/): 为新的模型、芯片、拓扑或特定负载构建并优化 inferground，按项目推进至在您的环境中上线，把设备的推理性能推向上限，提高收入、降低成本。
 
@@ -35,7 +35,7 @@
 ## 开源
 
 - [开源项目](https://inferground.cn/open-source/): inferground 以 Apache-2.0 许可开源，源码在 GitHub 公开。了解开源版本包含什么、如何参与，以及自行部署与企业服务的区别。
-- [性能与评估](https://inferground.cn/performance/): 在同一台 8×B200 上，按同一测法、精度与参考引擎对齐的前提下，查看 inferground 首版四个模型的吞吐、可达上界、理论上界和同机对照；下载开源测试工具 testkit，用同一套方法测您自己的推理引擎。
+- [性能与评估](https://inferground.cn/performance/): 在同一台 8×B200 上，按同一测法、精度与参考引擎对齐的前提下，查看 inferground 各模型的吞吐、可达上界、理论上界和同机对照；下载开源测试工具 testkit，用同一套方法测您自己的推理引擎。
 - [技术理念](https://inferground.cn/technology/): inferground 为每个“模型 × 设备”组合编写独立代码，从硬件的物理上限出发做优化，并用可达上界和理论上界说明每个成绩距离极限还有多远。
 - [资源中心](https://inferground.cn/resources/): 阅读关于有效吞吐、单位推理成本、性能评估和生产维护的文章；获取产品与评估资料。
 - [有效吞吐，把性能和单位推理成本连起来](https://inferground.cn/resources/effective-throughput/): 只有质量和响应都达标的 token，才算真正的产出。弄清有效吞吐，并让成本和产出使用同一统计口径，才能判断一次性能优化的实际价值。

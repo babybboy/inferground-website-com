@@ -1,8 +1,8 @@
 # inferground: full site text
 
-> Open-source LLM inference engine built for each device and model. Latest release: 8%–100% more throughput than the fastest other open-source engine on the same 8×B200.
+> Open-source LLM inference engine built for each device and model. Our first four models run at least 12% faster than the fastest other open-source engine on the same 8×B200.
 
-Source: https://inferground.com/en/, generated 2026-12-20.
+Source: https://inferground.com/en/, generated 2026-12-29.
 
 ---
 
@@ -10,7 +10,7 @@ Source: https://inferground.com/en/, generated 2026-12-20.
 
 URL: https://inferground.com/en/
 
-> Open-source LLM inference engine built for each device and model. Latest release: 8%–100% more throughput than the fastest other open-source engine on the same 8×B200.
+> Open-source LLM inference engine built for each device and model. Our first four models run at least 12% faster than the fastest other open-source engine on the same 8×B200.
 
 ### Exploring the physical limits of inference
 
@@ -21,11 +21,11 @@ Compared with the fastest other open-source engine on the same machine
 | Model | inferground latest release (tokens/s) | Fastest other open-source engine on the same machine (tokens/s) | Lead |
 | --- | --- | --- | --- |
 | Hy4 | 5,222 | 2,613 (vLLM 5790aa81) | +100% |
-| GLM-5.3 | 8,718 | 6,176 (TensorRT-LLM 1.3.0) | +41% |
+| GLM-5.3 | 8,851 | 5,927 (TensorRT-LLM 1.3.0) | +49% |
 | DeepSeek-V4-Pro | 8,656 | 7,430 (SGLang 0.5.23) | +16% |
-| DeepSeek-V4.1-Flash | 24,753 | 22,922 (DeepInfer 774ce244) | +8% |
+| DeepSeek-V4.1-Flash | 24,799 | 22,120 (DeepInfer 774ce244) | +12% |
 
-**Test conditions** · Latest inferground release on one node of 8×NVIDIA B200; 256 concurrent requests, each with 8,192 input and 1,024 output tokens; every engine runs the same weights in its own best configuration. Numbers for the other engines were measured on the same machine at the first release. The latest release is 2026.12.14. DeepInfer has no formal version number, so we list its commit hash; the vLLM used for the Hy4 comparison comes from the official Hy4 image, so we list that image’s commit hash.
+**Test conditions** · Latest inferground release on one node of 8×NVIDIA B200; 256 concurrent requests, each with 8,192 input and 1,024 output tokens; every engine runs the same weights in its own best configuration. For GLM-5.3 and DeepSeek-V4.1-Flash, both sides were re-measured on the same machine shortly before release 2026.12.28. For Hy4 and DeepSeek-V4-Pro, our numbers are from release 2026.12.14 and the other engines were measured on the same machine at the first release. Hy4 was measured with two optimizations turned on. They may affect accuracy, so they are off by default in the release until that is fixed. DeepInfer has no formal version number, so we list its commit hash; the vLLM used for the Hy4 comparison comes from the official Hy4 image, so we list that image’s commit hash.
 
 - **Open source, free for commercial use** · Apache-2.0 licensed. The source code, benchmark method, each model’s test results, and the commands to reproduce them are public on GitHub.
 - **Purpose-built for the device** · One model, one device, one codebase: every chip pushed to its limit.
@@ -58,7 +58,7 @@ No one team can cover this distance by itself. inferground is open source under 
 
 #### From the first release to more mainstream models and chips
 
-The first release supports GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4 on NVIDIA B200. Next, we will use the same method to add more mainstream models and data-center chips over time, with a focus on emerging inference chips. For every combination we add, we will push that device’s inference performance as far as it goes and publish the measured results and the commands to reproduce them.
+inferground currently supports eight models on NVIDIA B200: GLM-5.3, GLM-5.3-Flash, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, Hy4, Hy4-Flash, MiMo-V2.6-Flash, and MiniMax-H3 for video generation. Next, we will use the same method to add more mainstream models and data-center chips over time, with a focus on emerging inference chips. For every combination we add, we will push that device’s inference performance as far as it goes and publish the measured results and the commands to reproduce them.
 
 We’re looking for our first chip vendor partners. If you’d like us to prioritize a particular model or chip, [contact us](https://inferground.com/en/contact/).
 
@@ -127,7 +127,7 @@ There is a price: the same idea has to be implemented again in each combination,
 
 ### Tech stack
 
-- The first public release (2026.12.7) supports four models on one node of 8×NVIDIA B200: GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4. The first release runs on B200, but the architecture was not designed for any one vendor.
+- inferground currently supports eight models on one node of 8×NVIDIA B200. Four of them, GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4, date from the first public release (2026.12.7). It runs only on B200 today, but the architecture was not designed for any one vendor.
 - The serving layer and host-side scheduling are written in **Rust**; in the first release, the device kernels on B200 are written in CUDA. The server is a single binary: the front end starts one worker process per GPU from the same binary, so the front end and the workers always come from the same build. The server process starts no Python interpreter and depends on no other inference framework.
 - Supporting a new device takes only a few basic capabilities from the vendor’s software stack: **a runtime, a kernel compiler, and a collective communications library** (math libraries are optional). The software stacks of the mainstream accelerator vendors all provide these. There is no third-party inference framework or language runtime to port first. To ship the first release on schedule, we reused some mature open-source kernel implementations on B200, regenerated for each model’s actual matrix shapes. Each one sits inside its own model × device code and is a choice made for the first release, not an architectural dependency: on other devices, the same places can hold the vendor’s own kernel libraries or kernels written specifically for that hardware.
 
@@ -157,7 +157,7 @@ The attainable bound will keep moving toward the theoretical bound only as we tu
 
 ### See where we are today
 
-First-release results, same-machine comparisons, and how every number was measured are on the Performance and evaluation page. How both bounds are estimated, and the basis for every item, are on each model’s performance page on GitHub.
+Measured results, same-machine comparisons, and how every number was measured are on the Performance and evaluation page. How both bounds are estimated, and the basis for every item, are on each model’s performance page on GitHub.
 
 ---
 
@@ -165,27 +165,28 @@ First-release results, same-machine comparisons, and how every number was measur
 
 URL: https://inferground.com/en/product/
 
-> Written in Rust: one model, one device, one codebase, in a single binary. First release: GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4 on one 8×B200 node.
+> Written in Rust: one model, one device, one codebase, in a single binary. Runs eight models on one 8×B200 node, including GLM-5.3, DeepSeek-V4-Pro, Hy4, and MiniMax-H3.
 
 ### An inference engine purpose-built for your model and device
 
 inferground builds a separate binary for every model × device combination, pushing utilization of the device’s compute, memory bandwidth, and interconnect bandwidth toward the ceiling.
 
-### What the first release supports
+### Supported models and hardware
 
-| Item | First release 2026.12.7 |
+| Item | Latest release 2026.12.29 |
 | --- | --- |
 | Hardware | 8×NVIDIA B200 on one node (183 GB of HBM3e per GPU, fully connected over NVLink 5) |
-| Model | GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4 |
-| Parallel layout | Data-parallel attention across 8 GPUs, expert parallelism across 8 GPUs (DP8 + EP8) |
+| Model | Seven language models: GLM-5.3, GLM-5.3-Flash, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, Hy4, Hy4-Flash, and MiMo-V2.6-Flash; one video generation model: MiniMax-H3 |
+| Parallel layout | Language models: data-parallel attention across 8 GPUs, expert parallelism across 8 GPUs (DP8 + EP8). MiniMax-H3: all 8 GPUs work together on one video at a time |
 | Data formats | FP8, MXFP4, and other formats depending on the model; accuracy validated against a reference engine |
-| Speculative decoding | MTP for GLM-5.3 and DeepSeek-V4-Pro, DSpark for DeepSeek-V4.1-Flash, and DFly2 for Hy4 |
+| Speculative decoding | MTP for GLM-5.3, GLM-5.3-Flash, DeepSeek-V4-Pro, and MiMo-V2.6-Flash; DSpark for DeepSeek-V4.1-Flash; DFly2 for Hy4 and Hy4-Flash |
 | Build and launch | Built per model and device in about 5–10 minutes on a 32-thread host (plus a 2.7–4.7 GB download the first time); after the build, one command starts the server, with no environment variables or tuning flags to set; Docker image available |
 | Deployment | A single binary, deployed together with its kernel directory; the server process starts no Python interpreter |
-| Serving API | OpenAI- and Anthropic-compatible HTTP API with streaming |
-| Context limit (default) | 1,048,576 tokens for GLM-5.3, DeepSeek-V4-Pro, and DeepSeek-V4.1-Flash; 917,110 tokens for Hy4 (prompt and output combined) |
-| Input | Text for GLM-5.3 and DeepSeek-V4-Pro; text and images for DeepSeek-V4.1-Flash and Hy4 |
+| Serving API | OpenAI- and Anthropic-compatible HTTP API with streaming for language models; a video generation API for MiniMax-H3 |
+| Context limit (default) | 900,086 tokens for Hy4, 1,048,566 for Hy4-Flash, and 1,048,576 for the other language models (prompt and output combined) |
+| Input | Text for GLM-5.3, DeepSeek-V4-Pro, and MiMo-V2.6-Flash; text and images for GLM-5.3-Flash, DeepSeek-V4.1-Flash, Hy4, and Hy4-Flash; MiniMax-H3 turns text, key frames, or reference media into video with sound |
 | License | Apache-2.0 |
+| Security update | In release 2026.12.28 and earlier, a single request could stop the server. This affects GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash, Hy4, and Hy4-Flash. Please upgrade to 2026.12.29; see the security advisories on GitHub for details |
 
 ### Key features
 
@@ -195,7 +196,7 @@ Each combination has its own kernels, scheduling, and memory layout. The model a
 
 **A single binary**
 
-The first release is written in Rust and CUDA. The server process starts no Python interpreter and depends on no other inference framework. To deploy, copy the binary together with its kernel directory. Build inputs are downloaded at pinned versions with SHA-256 hashes, and you can place them in a local directory first and build offline, which makes delivery into air-gapped networks easier.
+inferground is written in Rust and CUDA. The server process starts no Python interpreter and depends on no other inference framework. To deploy, copy the binary together with its kernel directory. Build inputs are downloaded at pinned versions with SHA-256 hashes, and you can place them in a local directory first and build offline, which makes delivery into air-gapped networks easier.
 
 **Accuracy matches the reference engine**
 
@@ -207,7 +208,7 @@ Beyond the standard method, we test temperature sampling, JSON structured output
 
 **Cross-request cache, on when you need it**
 
-Supports a GPU prefix cache, a host-memory tier, and a disk tier, and routes requests across data-parallel ranks by cache hits. Each tier has its own option to turn it on, but all three are off by default: at high concurrency GPU memory is tight, chat and batch requests have low hit rates, and the cache itself has overhead. Turn them on for workloads that share a long system prompt or tool list, for multi-turn conversations, and for agents that resend their history again and again.
+Supports a GPU prefix cache, a host-memory tier, and a disk tier, and routes requests across data-parallel ranks by cache hits. Each tier has its own option to turn it on, and all are off by default except Hy4’s GPU prefix cache (MiMo-V2.6-Flash has no disk tier yet): at high concurrency GPU memory is tight, chat and batch requests have low hit rates, and the cache itself has overhead. Turn them on for workloads that share a long system prompt or tool list, for multi-turn conversations, and for agents that resend their history again and again.
 
 ### First-release results
 
@@ -220,7 +221,7 @@ Under the official method (8,192 input and 1,024 output tokens per request, 256 
 | DeepSeek-V4.1-Flash | 23,487 | 93%–98% |
 | Hy4 | 3,674 | Neutral scenario 71%–73%; optimistic scenario 59%–61% |
 
-The first three models have reached about 90% of their attainable bounds. Hy4 is the newest model line in the first release and still has more room to improve. In release 2026.12.14, output throughput for the four models has risen to 8,718, 8,656, 24,753, and 5,222 tokens/s, respectively. The table above is for the first release, 2026.12.7; attainable bounds will be recalculated for the new release.
+The first three models have reached about 90% of their attainable bounds. Hy4 is the newest model line in the first release and still has more room to improve. In our latest measurements, output throughput for the four models has risen to 8,851, 8,656, 24,799, and 5,222 tokens/s, respectively. Hy4 was measured with two optimizations turned on, which are currently off by default in the release. MiMo-V2.6-Flash, Hy4-Flash, and GLM-5.3-Flash, added since the first release, run at 12,117, 12,747, and 14,781 tokens/s. The table above is for the first release, 2026.12.7; attainable bounds will be recalculated for the new release.
 
 ### FAQ
 
@@ -250,11 +251,11 @@ We bring up every new model or device the same way: measure resource usage, work
 
 URL: https://inferground.com/en/performance/
 
-> First-release throughput of inferground’s four models on 8×B200, with bounds and same-machine comparisons at matched accuracy. Test your engine with testkit.
+> Measured throughput of inferground’s models on 8×B200, with bounds and same-machine comparisons at matched accuracy. Test your engine with testkit.
 
 ### More tokens from every device, without hurting the user experience
 
-That is the one rule we use to choose our benchmark. This page publishes the first release’s method and results, and how far each result is from its ceiling. The test tool, testkit, is open source along with the engine, so you can download it and run the tests yourself.
+That is the one rule we use to choose our benchmark. This page publishes our method, our first-release and latest results, and how far we still are from the ceiling. The test tool, testkit, is open source along with the engine, so you can download it and run the tests yourself.
 
 ### The official method
 
@@ -288,7 +289,7 @@ The first three models are already at about 90% of their attainable bounds. Past
 
 SGLang, vLLM, TensorRT-LLM, and DeepInfer are fellow travelers on the road to the physical limit, and we have learned a lot from their implementations. For reference, we tested each of them on the same machine with the same method, each tuned to its best configuration.
 
-| Model | inferground (tokens/s) | Other open-source engines on the same machine, each in its best configuration (tokens/s) |
+| Model | inferground, first release (tokens/s) | Other open-source engines on the same machine, each in its best configuration (tokens/s) |
 | --- | --- | --- |
 | GLM-5.3 | 7,368 | TensorRT-LLM 6,176; SGLang 4,892; vLLM 4,820 |
 | DeepSeek-V4-Pro (node B) | 8,468 | SGLang 7,430; TensorRT-LLM 7,195; vLLM 5,843 |
@@ -298,14 +299,16 @@ SGLang, vLLM, TensorRT-LLM, and DeepInfer are fellow travelers on the road to th
 
 **Note** · We tested on two identical machines (node A and node B) and compared engines only on the same machine, so a few numbers differ slightly from the previous table. DeepInfer and inferground were measured alternately on the same machine in the same time window. Engine versions released after 00:00 UTC on December 2, 2026, were not tested. Some comparisons use commits from development branches or pull requests (SGLang for GLM-5.3; vLLM and SGLang for Hy4); exact versions and commits are on each model’s performance page.
 
-Take GLM-5.3: on the same machine, changing only the inference engine moves throughput anywhere from 4,820 to 8,718 tokens per second, with the fastest about 81% ahead of the slowest. Under this method, all four models run faster than any other open-source engine we measured on the same machine. That was true at the first release, and the lead is wider in the latest release. It was never a goal we set; it is simply where the road toward the physical limit led.
+Take GLM-5.3: on the same machine, changing only the inference engine moves throughput anywhere from 4,820 to 8,749 tokens per second (inferground release 2026.12.21), with the fastest about 82% ahead of the slowest. Under this method, all seven language models we support run faster than any other open-source engine we measured on the same machine. It was never a goal we set; it is simply where the road toward the physical limit led.
 
 Our peers do better in some scenarios and on some metrics. We list them plainly below, and every one is on our to-do list:
 
-- **GLM-5.3** · At concurrency 1 and 16, vLLM has faster decode steps and higher throughput. TensorRT-LLM’s decode steps match ours or are slightly faster at every concurrency level.
-- **DeepSeek-V4-Pro** · Some engines have a lower median time to first token. On the composite workload of long documents, tool calling, and structured output, SGLang has higher throughput.
-- **DeepSeek-V4.1-Flash** · On the composite workload, DeepInfer’s throughput is 5.6% higher. Some engines have a lower median time to first token.
+- **GLM-5.3** · At concurrency 1 and 16, vLLM has faster decode steps and higher throughput. TensorRT-LLM’s decode steps are slightly faster at concurrency 1 through 64.
+- **DeepSeek-V4-Pro** · On the composite workload of long documents, tool calling, and structured output, SGLang had higher throughput at the first release. We have not compared them again since.
+- **DeepSeek-V4.1-Flash** · In long agent conversations, SGLang gives each user faster output.
 - **Hy4** · At concurrency 1, vLLM has a lower TPOT.
+- **GLM-5.3-Flash** · vLLM has higher throughput on two of the five mixed loads: sampling at temperature 0.7, and the composite workload of long documents, tool calling, and structured output.
+- **MiMo-V2.6-Flash** · In long agent conversations, the slowest tenth of requests wait longer for their first token than on SGLang.
 
 Measured against the physical limit, every engine on that machine, ours included, is still far from the theoretical bound. We are all still partway there.
 
@@ -321,24 +324,31 @@ Measured against the physical limit, every engine on that machine, ours included
 
 ### Latest release
 
-#### Since the first release: every model is faster
+#### From the first release to now: four models have become eight
 
-Optimization work on all four models has continued since the first release. The table below shows throughput for the first and latest releases under the same method, and how each compares with the fastest other open-source engine on the same machine.
+Since the first release, we have kept optimizing the models we support and added four more. The table below shows each language model’s throughput under the same method, and how it compares with the fastest other open-source engine on the same machine.
 
-| Model | First release 2026.12.7 (tokens/s) | Latest release 2026.12.14 (tokens/s) | Gain | Fastest other open-source engine on the same machine (tokens/s) | Lead |
+| Model | First release 2026.12.7 (tokens/s) | Latest results (tokens/s) | Gain | Fastest other open-source engine on the same machine (tokens/s) | Lead |
 | --- | --- | --- | --- | --- | --- |
-| GLM-5.3 | 7,368 | 8,718 | +18.3% | TensorRT-LLM 6,176 | +41% |
+| GLM-5.3 | 7,368 | 8,851 | +20.1% | TensorRT-LLM 5,927 | +49% |
 | DeepSeek-V4-Pro | 8,485 | 8,656 | +2.0% | SGLang 7,430 | +16% |
-| DeepSeek-V4.1-Flash | 23,888 | 24,753 | +3.6% | DeepInfer 22,922 | +8% |
+| DeepSeek-V4.1-Flash | 23,888 | 24,799 | +3.8% | DeepInfer 22,120 | +12% |
 | Hy4 | 3,680 | 5,222 | +41.9% | vLLM 2,613 | +100% |
+| MiMo-V2.6-Flash | — | 12,117 | New | SGLang 9,191 | +32% |
+| Hy4-Flash | — | 12,747 | New | vLLM 8,394 | +52% |
+| GLM-5.3-Flash | — | 14,781 | New | vLLM 11,932 | +24% |
 
-**Note** · In the first-release column, GLM-5.3 and DeepSeek-V4-Pro use the measured values from the “First-release results” table on this page; DeepSeek-V4.1-Flash uses 23,888, measured in the same-machine comparison with DeepInfer; Hy4 uses 3,680, measured with the release defaults. Gains are calculated from the numbers shown in the table above. Competitor numbers were measured on the same machine at the first release and were not re-measured this round.
+**Note** · Hy4’s latest result was measured with two optimizations turned on. They may affect accuracy, so they are off by default in the release until that is fixed. Hy4 and DeepSeek-V4-Pro keep their results from release 2026.12.14, against engines measured on the same machine at the first release. All other rows were measured for release 2026.12.28, with the other engines re-measured on the same machine.
 
-**Note** · The latest release is 2026.12.14.
+**Note** · In the first-release column, GLM-5.3 and DeepSeek-V4-Pro use the measured values from the “First-release results” table on this page; DeepSeek-V4.1-Flash uses 23,888, measured in the same-machine comparison with DeepInfer; Hy4 uses 3,680, measured with the release defaults. Gains are calculated from the numbers shown in the table above. Hy4-Flash and GLM-5.3-Flash have been compared only with vLLM.
+
+**Note** · The latest release, 2026.12.29, is a security update and keeps the performance results of 2026.12.28. If you run an earlier release, please upgrade. This release also fixes a long-context problem in GLM-5.3-Flash, which measured 14,709 tokens/s after the fix.
+
+**Note** · MiniMax-H3 generates video and is measured differently, so it is not in the table above. Under the same latency limit, we estimate that it can serve 1.06 to 1.24 times as many requests per hour as SGLang on the same machine (release 2026.12.14).
 
 ### Accuracy: matching the reference engines
 
-Speed only matters if the results are correct. Each model is compared pairwise with a reference engine on the same questions, and a difference within 2 standard errors counts as a pass. All four models pass.
+Speed only matters if the results are correct. Each model is compared pairwise with a reference engine on the same questions, and a difference within 2 standard errors counts as a pass. Every comparison in the table below passes.
 
 | Model | Reference engine | GSM8K | GPQA Diamond | MMLU-Pro | LongBench v2 |
 | --- | --- | --- | --- | --- | --- |
@@ -346,14 +356,33 @@ Speed only matters if the results are correct. Each model is compared pairwise w
 | DeepSeek-V4-Pro | SGLang | 0.952 / 0.952 | 0.737 / 0.732 | 0.821 / 0.825 | — |
 | DeepSeek-V4.1-Flash | DeepInfer | 0.921 / 0.916 | 0.732 / 0.778 | 0.849 / 0.851 | 0.602 / 0.596 |
 | Hy4 | SGLang | 0.948 / 0.950 | 0.657 / 0.662 | 0.821 / 0.809 | 0.725 / 0.685 |
+| MiMo-V2.6-Flash | SGLang | 0.911 / 0.898 | 0.591 / 0.667 | — | — |
+| Hy4-Flash | vLLM | 0.966 / 0.956 | — | — | — |
+| GLM-5.3-Flash | vLLM | 0.961 / 0.964 | — | — | 0.685 / 0.691 |
 
-**Note** · Each cell shows “inferground score / reference engine score.” MMLU-Pro is a fixed 1,400-question subset for all four models. For DeepSeek-V4.1-Flash, LongBench v2 uses the short subset, and the image benchmark MMMU was also run (0.670 / 0.688). Hy4’s GSM8K uses chat format. Smaller sets (such as GPQA Diamond) swing more from run to run, so results are judged by statistical error, not by whether a single number is higher or lower.
+**Note** · Each cell shows “inferground score / reference engine score.” Scores for the first four models are from the first release, with MMLU-Pro as a fixed 1,400-question subset. For DeepSeek-V4.1-Flash, LongBench v2 uses the short subset, and the image benchmark MMMU was also run (0.670 / 0.688). GSM8K uses chat format for Hy4, Hy4-Flash, and GLM-5.3-Flash. Hy4’s scores are for the default configuration, without the two optimizations that are off by default. “—” means there is no score to compare with a reference engine. Smaller sets (such as GPQA Diamond) swing more from run to run, so results are judged by statistical error, not by whether a single number is higher or lower.
 
 Speculative decoding is checked for equivalence. On Hy4, 108 greedy requests produced token-for-token identical output across six configurations: speculative decoding off, and on with 1–5 drafts. On DeepSeek-V4-Pro, switching speculative decoding on and off left 491 of 504 greedy outputs identical, in line with the 493 that match between two runs of the default configuration itself.
 
+Comparing outputs one by one is a stricter test than comparing scores. Hy4’s sampling distribution, and the greedy outputs and sampling distributions of Hy4-Flash and GLM-5.3-Flash, still differ from the reference engine, and those checks do not pass yet. Details are on each model’s performance page on GitHub.
+
 ### Beyond the official method
 
-We also measured low concurrency (short chats at concurrency 1, 16, and 64; DeepSeek-V4-Pro was not measured in this release) and mixed-load phases, each timed for 180 seconds: greedy, temperature 0.7, 10% JSON structured output, 5% of clients disconnecting midway, and a composite workload of long documents, tool calling, and structured output. In the composite-workload phase, for example, GLM-5.3 generated 9,490 tokens per second, against 2,100 for SGLang on the same machine, and all 6,375 requests completed, with no failures or truncations. Full data for each model is on its performance page on GitHub.
+We also measured low concurrency (short chats at concurrency 1, 16, and 64) and mixed-load phases, each timed for 180 seconds: greedy, temperature 0.7, 10% JSON structured output, 5% of clients disconnecting midway, and a composite workload of long documents, tool calling, and structured output. In the composite-workload phase, for example, GLM-5.3 generated 12,676 tokens per second, against 7,791 for SGLang on the same machine; across the five phases, GLM-5.3’s throughput is 1.63 to 1.93 times SGLang’s. These comparisons were measured for release 2026.12.28, and SGLang was run once, with one configuration. Full data for each model is on its performance page on GitHub.
+
+#### Long agent conversations
+
+A coding agent resends the whole conversation on every turn, so prompts keep growing, up to about a million tokens. We replay recorded real sessions, 256 at a time, with the prefix cache and host-memory cache turned on for every engine, and look at two numbers: total throughput (input plus output, including tokens served from cache) and the output speed each user sees (median).
+
+| Model | Compared with | Total throughput (tokens/s) | Ratio, total throughput | Speed per user (tokens/s) | Ratio, speed per user |
+| --- | --- | --- | --- | --- | --- |
+| GLM-5.3, default settings | SGLang | 174,217 vs. 152,837 | 1.14× | 28.4 vs. 35.2 | 0.81× |
+| GLM-5.3, tuned settings | SGLang | 214,219 vs. 152,837 | 1.40× | 40.2 vs. 35.2 | 1.14× |
+| DeepSeek-V4.1-Flash | SGLang | 1,201,232 vs. 1,030,359 | 1.17× | 128.5 vs. 196.4 | 0.65× |
+| MiMo-V2.6-Flash, tuned settings | SGLang | 257,428 vs. 255,114 | 1.01× | 38.6 vs. 20.4 | 1.89× |
+| GLM-5.3-Flash | vLLM | 387,947 vs. 379,111 | 1.02× | 23.0 vs. 25.1 | 0.92× |
+
+**Note** · Measured for release 2026.12.28; the first number in each pair is inferground. inferground’s numbers are means of several runs, and SGLang was run once. Tuned settings have to be turned on by hand: GLM-5.3 makes long prompts that miss the cache wait a little longer, and MiMo-V2.6-Flash gives up 13% of its throughput under the official method. For DeepSeek-V4.1-Flash, SGLang had the larger host cache (about 140 GB per GPU, against 64 GiB for inferground). The rows were timed over different lengths, so they should not be compared with one another.
 
 ### testkit: the open-source test tool
 
@@ -373,7 +402,9 @@ You’ll find testkit in the testkit directory of the GitHub repository, release
 | accuracy | GSM8K (1,319 questions), MMLU-Pro (fixed 1,400-question subset), GPQA Diamond (198 questions), and LongBench v2 (short subset); MMMU as well for vision models | Difference from the reference engine within the tolerance of the combined standard error |
 | cache | Hit rate and throughput for multi-turn chat, shared system prompts, and long documents; eviction pressure; disk cache after a restart | Hit rate at or above the threshold, with no errors |
 | stability | Long runs under mixed load, concurrency ramping to twice capacity, disconnect storms, fuzzing, maximum context, graceful shutdown, and killed worker processes | No crashes; growth in memory, GPU memory, and file handles within thresholds |
-| perf | The official method (256 concurrent requests, 8K input and 1K output, closed loop); TTFT and TPOT percentiles at concurrency 1, 16, and 64; throughput with cache hits; five-phase mixed load | Official throughput compared with the published baseline; no mixed-load phase may be significantly slower than a competitor’s baseline on the same machine |
+| perf | The official method (256 concurrent requests, 8K input and 1K output, closed loop); TTFT and TPOT percentiles at concurrency 1, 16, and 64; throughput with cache hits; five-phase mixed load; long agent conversations | Official throughput compared with the published baseline; no mixed-load phase may be significantly slower than a competitor’s baseline on the same machine |
+| robust | Requests cancelled under overload while queued, in prefill, while decoding, and at other stages; GPU memory pressure; six hours of long agent conversations | The server stays healthy, all resources are returned, and growth in memory and GPU memory stays within thresholds |
+| video | Output, API, cancellation, restart, and long runs for video models | Output is byte-identical to the reference engine’s, and API behavior matches |
 
 ### Key practices in our methodology
 
@@ -386,17 +417,17 @@ You’ll find testkit in the testkit directory of the GitHub repository, release
 
 ### Run it yourself
 
-1. **Download and install** · Get the inferground source from GitHub and run `pip install -e testkit` from the repository root. Requires Python 3.10 or later.
+1. **Download and install** · Get the inferground source from GitHub and run `pip install -e 'testkit[fetch,corpus]'` from the repository root. Requires Python 3.10 or later.
 2. **Prepare the eval data** · Download the eval sets once; each file’s SHA-256 is verified. The eval sets are not distributed with the repository, and the input corpus for the official method is generated locally with a pinned tokenizer version.
 3. **Test your server** · Start your inference server, point `--base-url` at it, and pick the matching profiles with `--model` and `--hw`. To try just the API first, run only the smoke and api suites.
 4. **Compare results** · Compare two runs case by case, or record a reference engine’s results as a baseline first and compare your engine against it.
 
 ```sh
-pip install -e testkit                    # install from the repo root; needs Python 3.10 or later
+pip install -e 'testkit[fetch,corpus]'    # install from the repo root; needs Python 3.10 or later
 testkit data import --allow-network       # download and verify the eval sets (only once)
 
-# test a running server (suites: smoke, api, correctness, accuracy, cache, stability, perf, or full)
-testkit run --model glm53 --hw b200x8 --suite full \
+# test a running server (suites: smoke, api, correctness, accuracy, cache, perf, stability, and more)
+testkit run --model glm53 --hw b200x8 --suite smoke,api,correctness,accuracy,cache,perf \
     --base-url http://127.0.0.1:30000 --out runs/mine
 
 testkit compare runs/a runs/b             # compare two runs case by case
@@ -404,7 +435,7 @@ testkit compare runs/a runs/b             # compare two runs case by case
 
 After installing, run testkit commands from a directory outside the repository.
 
-The repository currently ships profiles for the four first-release models (glm53, dsv4pro, dsv41f, and hy4) and for 8×B200 (b200x8). To test another model or machine, add a model profile, a hardware profile, and reference baselines; no code changes are needed. testkit also comes with a fake server that runs on the CPU and a self-test suite, so you can get the commands working before you have a GPU. Full instructions are in testkit/README.md in the repository.
+The repository currently ships profiles for six models (glm53, dsv4pro, dsv41f, hy4, mimo26f, and mxh3) and for 8×B200 (b200x8). To test another model or machine, add a model profile, a hardware profile, and reference baselines; no code changes are needed. testkit also comes with a fake server that runs on the CPU and a self-test suite, so you can get the commands working before you have a GPU. Full instructions are in testkit/README.md in the repository.
 
 **Note** · The eval code in testkit and the measurement logic of its load generator are ported from SGLang (Apache-2.0); the eval scripts in that code were in turn adapted from openai/simple-evals (MIT). The eval datasets keep their own licenses and are not distributed with the repository.
 
@@ -422,16 +453,16 @@ The point of a standard is to be willing to say “no.” Of the changes made si
 
 ### Next steps
 
-Each model has a work list ordered by expected gain, and each item states its basis and our confidence in it. Here are the top items:
+Models with less than 5% left to gain under the official method are no longer optimized for it; we only make sure they don’t regress. Our focus now is long agent conversations and mixed loads, which matter as much as the official method. The main work for each model is below, and the full lists are on GitHub.
 
-| Model | Top of the list | Expected gain (official method) |
-| --- | --- | --- |
-| GLM-5.3 | Low-latency path for the verify-step expert exchange; a second round of small-kernel fusion in prefill; two-batch overlap for the prefill expert exchange; faster sparse MLA attention | Eight items combined: +4% to +23%, midpoint about +11% |
-| DeepSeek-V4-Pro | Small-kernel fusion in decode; a new kernel structure for decode dense GEMMs; a shorter cross-GPU protocol for MegaMoE; replicating hot experts | Twelve items combined: +5.8% to +13.7% |
-| DeepSeek-V4.1-Flash | Small-row decode kernels (split-K GEMM, sparse attention split over keys); the second half of the decode MoE kernel; prefill mHC; small host-side items | Five items combined: +2.4% to +7.8% |
-| Hy4 | Context-parallel prefill, so the load is balanced across the 8 GPUs in every prefill step; per-row prefill cost brought down to GLM-5.3’s level; verify-step read bandwidth matched to GLM-5.3, and to DeepSeek-V4-Pro in the optimistic scenario | Neutral +38% to +42%, optimistic +64% to +70% |
-
-Under mixed load, the biggest single improvement for DeepSeek-V4-Pro is keeping prefill from pausing decode. Together with the other items, its composite-workload result is expected to improve by 19% to 61%.
+| Model | What we’re working on |
+| --- | --- |
+| GLM-5.3 | Recalculate the attainable bound; fix the long waits some requests see under sustained overload with the prefix cache on |
+| DeepSeek-V4-Pro | Fix the same waits under sustained overload; re-measure another engine on long agent conversations |
+| DeepSeek-V4.1-Flash | Raise the output speed each user sees in long agent conversations |
+| Hy4 | Fix the two optimizations that may affect accuracy, and turn them on by default once they pass the accuracy checks |
+| GLM-5.3-Flash | Catch up with vLLM on the two mixed loads where we are behind; shorten the slowest waits for a first token in long agent conversations |
+| MiMo-V2.6-Flash and Hy4-Flash | Calculate the attainable bounds, then decide what to optimize first |
 
 ### Evaluate in your own environment
 
@@ -454,10 +485,11 @@ inferground is open source under Apache-2.0: free to use, modify, and distribute
 | Item | Details |
 | --- | --- |
 | First release | 2026.12.7 (December 7, 2026) |
+| Latest release | 2026.12.29 (December 29, 2026), a security update; please upgrade if you run an earlier release |
 | License | Apache-2.0 |
 | Source repository | GitHub: InferGround/inferground |
-| Supported models and hardware | GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4 on one node of 8×NVIDIA B200 |
-| What’s published | Source code, the testkit test tool, the official method, and performance pages with reproduction commands for all four models |
+| Supported models and hardware | GLM-5.3, GLM-5.3-Flash, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, Hy4, Hy4-Flash, MiMo-V2.6-Flash, and MiniMax-H3 (video generation) on one node of 8×NVIDIA B200 |
+| What’s published | Source code, the testkit test tool, the official method, and performance pages with reproduction commands for every model |
 
 ### Explore with us
 
@@ -469,8 +501,8 @@ Code and docs are mainly in English, with a Simplified Chinese README. The proje
 
 ### Contributing
 
-- **How to submit** · Open an issue or pull request in the GitHub repository. For anything beyond a bug fix, open an issue first to discuss the design. Code and docs are in English, and every commit is signed off under the DCO (Developer Certificate of Origin) with `git commit -s`. The full rules are in CONTRIBUTING.md in the repository.
-- **Merge criteria** · Changes that touch GPU code must not regress official throughput by more than 2% and must include the result.json from the relevant testkit tests on 8×B200. Changes that affect how a model runs must pass the same three gates as internal changes: correctness, performance, and stress. That means token-by-token output checks, an official-throughput regression of no more than 2%, and a long mixed-workload run to check for leaks. Before merging into main, a change must also pass more than 8,000 automated unit tests, static checks, a license scan, and a scan for internal information. For the full criteria, see [Every change clears three gates first](https://inferground.com/en/resources/quality-regression/).
+- **How to submit** · Open an issue or pull request in the GitHub repository. For anything beyond a bug fix, open an issue first to discuss the design. Code and docs are in English, and every commit is signed off under the DCO (Developer Certificate of Origin) with `git commit -s`. An accepted change ships in the next release that passes the full tests; the pull request then shows as closed rather than merged, and you are listed as a co-author of that release. The full rules are in CONTRIBUTING.md in the repository.
+- **Merge criteria** · For changes that touch GPU code, attach the testkit results you have (result.json). You can still contribute without an 8×B200 machine: we run the GPU tests. Changes that affect how a model runs must pass the same three gates as internal changes: correctness, performance, and stress. That means token-by-token output checks, an official-throughput regression of no more than 2%, and a long mixed-workload run to check for leaks. Before release, a change must also pass more than 8,000 automated unit tests, static checks, a license scan, and a scan for internal information. For the full criteria, see [Every change clears three gates first](https://inferground.com/en/resources/quality-regression/).
 - **Reporting vulnerabilities** · Don’t report security problems in public issues. Report them through GitHub’s private vulnerability reporting, with the affected release or commit, the build options, and a description of the impact. We aim to acknowledge reports within 3 business days and will agree on a disclosure timeline with you. Only the latest release receives security fixes.
 - **Secure deployment** · By default, the server listens only on localhost. To serve external traffic, set an API key and put the server behind a reverse proxy with TLS enabled.
 
@@ -749,7 +781,7 @@ Once the model, the input and output lengths, or the concurrency mix changes, a 
 
 ### Three more things cloud providers care about
 
-- **Cost per token for model APIs** · For a model API billed per token, gross margin depends on how many tokens each GPU can generate per second. With the same hardware and the same costs, 41% more throughput cuts the hardware cost per token by about 29%.
+- **Cost per token for model APIs** · For a model API billed per token, gross margin depends on how many tokens each GPU can generate per second. With the same hardware and the same costs, 49% more throughput cuts the hardware cost per token by about 33%.
 - **List new models sooner** · When a mainstream open-source model is released, support for it ships in the open-source project as soon as we can manage. When a model developer works with us before release, we can prepare earlier, and cloud platforms can list the new model sooner.
 - **Multi-model, multi-tenant platforms** · Each “model × device” combination is its own binary, so you can deploy and scale each model independently without affecting the others. Your platform handles tenant isolation, quotas, and billing; inferground plugs in as the execution engine, and how it integrates is settled during the assessment.
 
@@ -761,7 +793,7 @@ Once the model, the input and output lengths, or the concurrency mix changes, a 
 
 ### Where the gains show up
 
-Take the latest release: on the same 8×B200 machine, GLM-5.3 runs at 8,718 tokens/s, against 6,176 tokens/s for the fastest other open-source engine on that machine. The same hardware produces about 41% more tokens.
+Take the latest release: on the same 8×B200 machine, GLM-5.3 runs at 8,851 tokens/s, against 5,927 tokens/s for the fastest other open-source engine on that machine. The same hardware produces about 49% more tokens.
 
 Whether the extra capacity turns into revenue also depends on your customer demand, utilization, and pricing. In the assessment, we calculate technical output and business results separately.
 
@@ -769,7 +801,7 @@ Whether the extra capacity turns into revenue also depends on your customer dema
 
 Extra tokens only sell if the output is correct. Our speedups don’t come at the cost of accuracy:
 
-- **Every model, checked one by one** · Each model is compared with the reference engine in a paired test on the same set of evaluation questions. It passes only if the difference is within 2 standard errors; if it fails, we trace the deviation layer by layer. All four models in the first release passed.
+- **Every model, checked one by one** · Each model is compared with the reference engine in a paired test on the same set of evaluation questions. It passes only if the difference is within 2 standard errors; if it fails, we trace the deviation layer by layer. All seven language models we support pass on their evaluation scores.
 - **Speedups that don’t change the output** · Speculative decoding just guesses a few tokens ahead, then verifies them in one pass. With Hy4, for example, the same batch of requests produces token-for-token identical output with speculative decoding off and on.
 - **Check it yourself** · Our test tool, testkit, is open source along with the code and tests the engine purely as a black box through the standard API. Accuracy is part of launch acceptance and of the regression tests for every update after that.
 
@@ -779,7 +811,7 @@ Extra tokens only sell if the output is correct. Our speedups don’t come at th
 
 Yes. Start with one set of models, devices, and workloads from your core business, confirm the technical gains and delivery requirements, then decide whether to expand the scope.
 
-#### Does 41% more throughput mean 41% more revenue?
+#### Does 49% more throughput mean 49% more revenue?
 
 Not directly. Revenue also depends on demand, utilization, and pricing. The assessment gives you the technical results and the business estimates separately.
 
@@ -809,7 +841,7 @@ Using only your own runtime, kernel compiler, and collective communications libr
 
 ### What chip vendors are up against
 
-- **Having chips doesn’t mean having compute** · Customers choose chips by how many tokens per second mainstream models produce on them. Run GLM-5.3 on the same 8×B200 machine, change only the inference engine, and throughput ranges from 4,820 to 8,718 tokens/s, a gap of about 81% between the fastest and the slowest.
+- **Having chips doesn’t mean having compute** · Customers choose chips by how many tokens per second mainstream models produce on them. Run GLM-5.3 on the same 8×B200 machine, change only the inference engine, and throughput ranges from 4,820 to 8,749 tokens/s, a gap of about 82% between the fastest and the slowest.
 - **More accelerators in the data center** · Data centers are deploying a wider range of AI accelerators, and they need more than models that merely run: they need inference performance on mainstream models pushed toward the hardware limit.
 - **Constrained by CUDA** · vLLM and SGLang, the leading open-source inference engines, are built around CUDA and PyTorch. A new chip must first be brought up on PyTorch and other intermediate layers, then have its operators ported one at a time. Its final performance is often capped by how well that layer supports it.
 
@@ -830,7 +862,7 @@ We put performance first. Instead of one codebase for all hardware, we write and
 
 ### Latest results
 
-This approach has been validated on NVIDIA B200. On the same 8×B200 machine, all four mainstream models get higher throughput with this approach than with any other open-source engine we measured there. Against the fastest other engine on the same machine, Hy4 leads by 100%, GLM-5.3 by 41%, DeepSeek-V4-Pro by 16%, and DeepSeek-V4.1-Flash by 8%. Each model’s accuracy is checked against a reference engine, and the differences are within statistical noise. The method and the commands to reproduce the results are published with the source.
+This approach has been validated on NVIDIA B200. On the same 8×B200 machine, all four mainstream models get higher throughput with this approach than with any other open-source engine we measured there. Against the fastest other engine on the same machine, Hy4 leads by 100% (with two optimizations that are off by default turned on), GLM-5.3 by 49%, DeepSeek-V4-Pro by 16%, and DeepSeek-V4.1-Flash by 12%. In its default configuration, each model’s evaluation scores are checked against a reference engine, and the differences are within statistical noise. The method and the commands to reproduce the results are published with the source.
 
 Our peers do better in some scenarios and on some metrics, and the Performance and evaluation page lists those cases openly.
 
@@ -859,13 +891,13 @@ We open-source the port, so your chip comes with an ecosystem of mainstream mode
 
 ### A focus on emerging inference chips
 
-The first release runs on NVIDIA B200, but the architecture was never designed around any single vendor. With it, we want every inference chip to push mainstream models toward its own hardware limit using its own software stack, so that LLM inference is not tied to any single ecosystem. The community’s next focus is support for more inference chips, and we are looking for our first chip vendor partners.
+inferground runs on NVIDIA B200 today, but the architecture was never designed around any single vendor. With it, we want every inference chip to push mainstream models toward its own hardware limit using its own software stack, so that LLM inference is not tied to any single ecosystem. The community’s next focus is support for more inference chips, and we are looking for our first chip vendor partners.
 
 ### FAQ
 
 #### Do you already support our chip?
 
-The first release supports only NVIDIA B200. Other chips can be added through a custom porting project, and support for more inference chips is the community’s next focus. Raise it on GitHub or email bd@inferground.com.
+Only NVIDIA B200 is supported today. Other chips can be added through a custom porting project, and support for more inference chips is the community’s next focus. Raise it on GitHub or email bd@inferground.com.
 
 #### Can we choose which models to optimize for?
 
@@ -906,7 +938,7 @@ As demand grows, you need to know how much headroom your current hardware has le
 
 The server is a single binary, deployed together with its kernel directory. The server process starts no Python interpreter and depends on no other inference framework. Build inputs can be staged in a local directory for an offline build, which makes it easier to deploy and upgrade on internal or air-gapped networks.
 
-The engine’s source is public on GitHub, so your security team can review the code and build it from source themselves. The build downloads third-party components and pre-generated kernels pinned by version and SHA-256; some of the NVIDIA components are not open source. As of 2026.12.7, GLM-5.3’s pre-generated kernels cannot yet be regenerated from the repository; they have been checked against the internal validation build that produced the published results.
+The engine’s source is public on GitHub, so your security team can review the code and build it from source themselves. The build downloads third-party components and pre-generated kernels pinned by version and SHA-256; some of the NVIDIA components are not open source. GLM-5.3’s pre-generated kernels cannot yet be regenerated from the repository; they have been checked against the internal validation build that produced the published results.
 
 ### For industries with data and compliance requirements
 
@@ -949,7 +981,7 @@ We write separate inference code for each model, with kernels, scheduling, and m
 ### What model developers are up against
 
 - **First impressions** · When a new model launches, users and cloud platforms care about three things first: can they deploy it right away, how fast does it run, and do the results match the official ones? With general-purpose inference frameworks, support for a new architecture often means waiting.
-- **An 81% gap** · Same model, same machine, same requests: changing only the inference engine moves throughput by up to 81% (GLM-5.3 on 8×B200, in tokens/s: inferground 8,718, TensorRT-LLM 6,176, SGLang 4,892, vLLM 4,820). The speed and cost your users experience depend on the inference engine.
+- **An 82% gap** · Same model, same machine, same requests: changing only the inference engine moves throughput by up to 82% (GLM-5.3 on 8×B200, in tokens/s: inferground 2026.12.21 at 8,749, TensorRT-LLM 6,176, SGLang 4,892, vLLM 4,820). The speed and cost your users experience depend on the inference engine.
 - **The bulk of the cost** · Many model developers run their own model APIs, and inference makes up the bulk of their ongoing costs. Getting more tokens from the same hardware directly lowers the cost of every call.
 
 ### What we do for model developers
@@ -958,7 +990,7 @@ We write separate inference code for each model, with kernels, scheduling, and m
 - **Trustworthy results that protect your model’s reputation** · We run paired comparisons against a reference engine on the same set of questions, and the difference must be within statistical noise. The test tools and data are public, so third parties can reproduce the results.
 - **Broader reach, more places to deploy** · The port is open source under Apache-2.0. AI data centers, cloud providers, and enterprises can download and deploy it for free, and coverage will gradually extend to more inference chips.
 
-Take GLM-5.3: the same 8×B200 machine outputs 2,542 more tokens per second (8,718 vs. 6,176). At the same node cost, the GPU cost per million output tokens is about 29% lower.
+Take GLM-5.3: the same 8×B200 machine outputs 2,924 more tokens per second (8,851 vs. 5,927). At the same node cost, the GPU cost per million output tokens is about 33% lower.
 
 ### Performance first: separate inference code for every model
 
@@ -966,22 +998,22 @@ We put performance first. Instead of one codebase for every model, we write and 
 
 - **Dedicated kernels and scheduling** · Kernels, batch scheduling, and memory layout are written for this model’s architecture and its actual matrix shapes.
 - **New architectures, no compromises** · New attention mechanisms, MoE designs, and other new structures can be implemented directly, without the limits of shared modules.
-- **Built to fit each model** · The four models in the first release use different speculative decoding methods (MTP, DSpark, and DFly2).
+- **Built to fit each model** · The language models we support use different speculative decoding methods (MTP, DSpark, and DFly2).
 - **Optimization can keep going** · Each optimization affects only this one model, so the cost of validating it doesn’t grow with the project.
 
 ### Latest results
 
-On the same 8×B200 machine, all four mainstream open-source models get higher throughput on inferground than on any other open-source engine we measured there. Against the fastest other engine on the same machine, Hy4 leads by 100% (vs. vLLM), GLM-5.3 by 41% (vs. TensorRT-LLM), DeepSeek-V4-Pro by 16% (vs. SGLang), and DeepSeek-V4.1-Flash by 8% (vs. DeepInfer).
+On the same 8×B200 machine, all seven mainstream open-source models get higher throughput on inferground than on any other open-source engine we measured there. Against the fastest other engine on the same machine, Hy4 leads by 100% (vs. vLLM, with two optimizations that are off by default turned on), Hy4-Flash by 52% (vs. vLLM), GLM-5.3 by 49% (vs. TensorRT-LLM), MiMo-V2.6-Flash by 32% (vs. SGLang), GLM-5.3-Flash by 24% (vs. vLLM), DeepSeek-V4-Pro by 16% (vs. SGLang), and DeepSeek-V4.1-Flash by 12% (vs. DeepInfer).
 
-- **Higher throughput under composite workloads too** · On a composite workload of long documents, tool calling, and structured output, GLM-5.3 outputs 9,490 tokens/s, versus 2,100 tokens/s for SGLang on the same machine.
-- **Long context and image input** · GLM-5.3, DeepSeek-V4-Pro, and DeepSeek-V4.1-Flash support a 1M-token context by default, and Hy4 about 917K. DeepSeek-V4.1-Flash and Hy4 accept image and text input.
+- **Higher throughput under composite workloads too** · On a composite workload of long documents, tool calling, and structured output, GLM-5.3 outputs 12,676 tokens/s, versus 7,791 tokens/s for SGLang on the same machine.
+- **Long context and image input** · The language models support a 1M-token context by default, except Hy4 at about 900K. GLM-5.3-Flash, DeepSeek-V4.1-Flash, Hy4, and Hy4-Flash accept image and text input.
 - **Everything you need in production** · Compatible with the OpenAI and Anthropic APIs, with streaming, tool calling, structured output, reasoning content returned separately, and multi-tier caching.
 
-Our peers do better in some scenarios. For example, on DeepSeek-V4.1-Flash under a composite workload, DeepInfer’s throughput is 5.6% higher. The Performance and evaluation page lists these cases openly.
+Our peers do better in some scenarios. For example, on GLM-5.3-Flash under a composite workload, vLLM has higher throughput. The Performance and evaluation page lists these cases openly.
 
 ### Accuracy: matching the reference engines
 
-Each model is compared pairwise with a reference engine on the same set of questions. A difference within 2 standard errors is a pass, and all four models pass. Speculative decoding doesn’t change the results either: for 108 greedy requests on Hy4, the output is identical token for token across six configurations (speculative decoding off, and on with 1–5 drafts).
+Each model is compared pairwise with a reference engine on the same set of questions. A difference within 2 standard errors is a pass, and in their default configuration, all the language models we support pass on their evaluation scores. Speculative decoding doesn’t change the results either: for 108 greedy requests on Hy4, the output is identical token for token across six configurations (speculative decoding off, and on with 1–5 drafts).
 
 Our test tool, testkit, is open source along with the code. It runs black-box tests through standard APIs only, and we use it to test the reference engine too. You can also use it to check the quality of your model’s deployments on other platforms.
 
@@ -1001,7 +1033,7 @@ Our test tool, testkit, is open source along with the code. It runs black-box te
 
 Data centers are deploying a wider range of AI accelerators, and how your model performs on each of them will directly affect its adoption.
 
-We write a separate device layer for each chip, depending only on the chip vendor’s own software stack, and the same model is checked for accuracy on every chip with the same test suite. The first release supports only NVIDIA B200. Support for more inference chips is the community’s next focus, and we are looking for our first chip vendor partners. Tell us which chips your customers use most, so we can set priorities.
+We write a separate device layer for each chip, depending only on the chip vendor’s own software stack, and the same model is checked for accuracy on every chip with the same test suite. Only NVIDIA B200 is supported today. Support for more inference chips is the community’s next focus, and we are looking for our first chip vendor partners. Tell us which chips your customers use most, so we can set priorities.
 
 ### FAQ
 
@@ -1351,7 +1383,7 @@ Common questions about choosing the product, evaluating performance, open-source
 
 #### What is inferground?
 
-An open-source LLM inference engine for data-center hardware. The first release is written in Rust and CUDA, and the server is a single binary. Each “model × device” combination gets its own codebase, bringing inference performance close to the hardware limit. The open-source project was started and is maintained by the team; the company of the same name provides enterprises with deployment, porting, and long-term maintenance. The split is similar to the one between Linux and Red Hat.
+An open-source LLM inference engine for data-center hardware. It is written in Rust and CUDA, and the server is a single binary. Each “model × device” combination gets its own codebase, bringing inference performance close to the hardware limit. The open-source project was started and is maintained by the team; the company of the same name provides enterprises with deployment, porting, and long-term maintenance. The split is similar to the one between Linux and Red Hat.
 
 #### How is it different from general-purpose frameworks like vLLM and SGLang?
 
@@ -1359,13 +1391,13 @@ Different design trade-offs. General-purpose frameworks aim to run as many model
 
 #### Which models and hardware are supported?
 
-The first release (2026.12.7) supports GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4 on a single node of 8×NVIDIA B200, and we will keep adding new mainstream models. On the hardware side, our focus is emerging inference chips, and we are looking for our first chip vendor partners. For other hardware, email us; after an assessment, it can be added through a custom porting project.
+As of release 2026.12.29, inferground supports GLM-5.3, GLM-5.3-Flash, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, Hy4, Hy4-Flash, MiMo-V2.6-Flash, and MiniMax-H3 for video generation, on a single node of 8×NVIDIA B200, and we will keep adding new mainstream models. On the hardware side, our focus is emerging inference chips, and we are looking for our first chip vendor partners. For other hardware, email us; after an assessment, it can be added through a custom porting project.
 
 #### What do I need to run it?
 
-The first release is validated on a single node of 8×NVIDIA B200 running Ubuntu 24.04 (x86_64) with NVIDIA driver 580 or later (validated on 580.159.04). Building from source also requires the CUDA 13.0 toolkit and Rust 1.98.1. GLM-5.3, DeepSeek-V4.1-Flash, and Hy4 also need the libpython3.12 library on the system at run time.
+inferground is currently validated on a single node of 8×NVIDIA B200 running Ubuntu 24.04 (x86_64) with NVIDIA driver 580 or later (validated on 580.159.04). Building from source also requires the CUDA 13.0 toolkit and Rust 1.98.1. Every language model except DeepSeek-V4-Pro also needs the libpython3.12 library on the system at run time, and MiniMax-H3 needs ffmpeg and ffprobe 6.0 or later.
 
-Measured peak host memory varies by model: about 53 GiB for GLM-5.3, about 27 GiB for DeepSeek-V4-Pro (with the context limit set to 9,472), about 560 GiB for DeepSeek-V4.1-Flash, and about 55 GiB for Hy4. Model weights are about 510–865 GB and must be obtained separately from the model publisher. The full list is in the build instructions and each model’s quick-start guide on GitHub.
+Measured peak host memory varies by model: about 53 GiB for GLM-5.3, about 27 GiB for DeepSeek-V4-Pro (with the context limit set to 9,472), about 560 GiB for DeepSeek-V4.1-Flash, about 55 GiB for Hy4, about 92 GiB for GLM-5.3-Flash and MiniMax-H3, about 143 GiB for Hy4-Flash (under long agent conversations), and about 33 GiB for MiMo-V2.6-Flash (not counting the front-end process). Model weights are about 166–865 GB and must be obtained separately from the model publisher. The full list is in the build instructions and each model’s quick-start guide on GitHub.
 
 #### How does it relate to cluster scheduling systems like NVIDIA Dynamo and llm-d?
 
@@ -1602,7 +1634,7 @@ Models a change does not touch keep their previous test results, and the perform
 3. **After cutting a release candidate** · The candidate takes fixes only. Any model with changes is retested on GPUs for correctness, accuracy, and official throughput, and changes that touch scheduling also get a long stress test.
 4. **After pushing** · Immediately re-download from the public repository, build, and start the server, following the same path a user would.
 
-These tests are run by testkit, which is open source along with the engine: about 90 black-box test cases covering the API, correctness, accuracy, caching, stability, and performance. It tests the server only through its HTTP API, with no dependence on engine internals, so the same cases can test other engines too. It also has nearly 200 self-tests of its own; one group deliberately injects defects into a fake server to confirm that testkit really catches them.
+These tests are run by testkit, which is open source along with the engine: more than 100 black-box test cases covering the API, correctness, accuracy, caching, stability, and performance. It tests the server only through its HTTP API, with no dependence on engine internals, so the same cases can test other engines too. It also has nearly 200 self-tests of its own; one group deliberately injects defects into a fake server to confirm that testkit really catches them.
 
 ### A real standard is willing to say “no”
 

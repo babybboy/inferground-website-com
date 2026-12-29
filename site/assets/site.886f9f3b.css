@@ -749,6 +749,7 @@ td{font-variant-numeric:tabular-nums}
   font-variant-numeric: tabular-nums;
 }
 
+.ig36-page #main .ig37-bench-note {margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6}
 .ig37-bench-foot {display: flex; justify-content: space-between; align-items: start; gap: 24px; margin-top: 9px}
 .ig37-bench-foot > a {display: inline-flex; align-items: center; flex: none; min-height: 42px}
 
@@ -2140,7 +2141,7 @@ body.ig36-page #main .ig37-lead {
 /* 正文、卡片与展开的问答改用 pretty 换行：不压窄行宽且防末行单字孤尾，沿用组件已有的断词规则。 */
 #main :is(.body p:not(:where(#performance-reach .body > p:has(> a[href="/technology/"]))), .art p, .bul > li,
     .plan dd, .tbl td:not(.num), .clist p, .cta p),
-.ig36-page #main :is(.ig37-bench-setup, .ig37-copy > p, .ig37-disclosure p,
+.ig36-page #main :is(.ig37-bench-setup, .ig37-bench-note, .ig37-copy > p, .ig37-disclosure p,
     .ig36-design-intro p, .ig36-design-unit > p, .ig36-invite p, .ig36-instrument-foot p,
     .ig37-service p, .ig37-customer-panel p, .ig314-flow-table td, .ig314-flow-open, .ig314-arch-scope) {
   text-wrap-style: pretty;
@@ -2234,4 +2235,7 @@ body.ig36-page #main .ig37-lead {
 @keyframes lang-tip-in{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.lang-tip{animation:none}}
 @media (max-width:600px){.lang-tip{left:12px;right:12px;bottom:12px;max-width:none}.lang-tip p{flex:1}}
+/* 顶栏按钮不折行；385–430 宽的手机放不下原来的间距，收紧并隐藏语言图标（384 以下另有规则） */
+.hdr-actions .btn,.mbtn{white-space:nowrap}
+@media (min-width:385px) and (max-width:430px){header.site .hdr{gap:12px}header.site .hdr-actions{gap:6px}.lang-sw .lang-ico{display:none}}
 @media (max-width:384px){.lang-sw{padding:0 4px}.lang-sw .lang-ico{display:none}}

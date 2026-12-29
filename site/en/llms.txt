@@ -1,12 +1,12 @@
 # inferground
 
-> Open-source LLM inference engine built for each device and model. Latest release: 8%–100% more throughput than the fastest other open-source engine on the same 8×B200.
+> Open-source LLM inference engine built for each device and model. Our first four models run at least 12% faster than the fastest other open-source engine on the same 8×B200.
 
 - Source code (Apache-2.0): https://github.com/InferGround/inferground
-- Release cadence: Weekly stable releases; see https://github.com/InferGround/inferground/releases for the latest release (benchmarks on this site: 2026.12.14; first public release: 2026.12.7)
+- Release cadence: Weekly stable releases; see https://github.com/InferGround/inferground/releases for the latest release (benchmarks on this site: 2026.12.28; first public release: 2026.12.7)
 - Developed by InferGround, which also offers enterprise services
 - Contact: bd@inferground.com (Partnerships and careers), pr@inferground.com (Press)
-- Benchmark snapshot (2026.12.14, One node of 8×NVIDIA B200): GLM-5.3 8,718, DeepSeek-V4-Pro 8,656, DeepSeek-V4.1-Flash 24,753, Hy4 5,222 tokens/s.
+- Benchmark snapshot (2026.12.28, One node of 8×NVIDIA B200): GLM-5.3 8,851, DeepSeek-V4-Pro 8,656, DeepSeek-V4.1-Flash 24,799, Hy4 5,222, MiMo-V2.6-Flash 12,117, Hy4-Flash 12,747, GLM-5.3-Flash 14,781 tokens/s. Hy4’s latest result was measured with two optimizations turned on. They may affect accuracy, so they are off by default in the release until that is fixed. Hy4 and DeepSeek-V4-Pro keep their results from release 2026.12.14, against engines measured on the same machine at the first release. All other rows were measured for release 2026.12.28, with the other engines re-measured on the same machine.
 - Official sites: English main site https://inferground.com/en/, Chinese main site https://inferground.cn/, Engineering Blog https://inferground.org/blog/ (Chinese blog https://inferground.org/zh/blog/), HardwareGround Partner Handbook https://inferground.org/hardwareground/handbook/
 - Full site text: https://inferground.com/en/llms-full.txt
 - Chinese version: https://inferground.cn/llms.txt
@@ -15,11 +15,11 @@
 
 ## Overview
 
-- [Home](https://inferground.com/en/): Open-source LLM inference engine built for each device and model. Latest release: 8%–100% more throughput than the fastest other open-source engine on the same 8×B200.
+- [Home](https://inferground.com/en/): Open-source LLM inference engine built for each device and model. Our first four models run at least 12% faster than the fastest other open-source engine on the same 8×B200.
 
 ## Products
 
-- [Inference engine](https://inferground.com/en/product/): Written in Rust: one model, one device, one codebase, in a single binary. First release: GLM-5.3, DeepSeek-V4-Pro, DeepSeek-V4.1-Flash, and Hy4 on one 8×B200 node.
+- [Inference engine](https://inferground.com/en/product/): Written in Rust: one model, one device, one codebase, in a single binary. Runs eight models on one 8×B200 node, including GLM-5.3, DeepSeek-V4-Pro, Hy4, and MiniMax-H3.
 - [Production Subscription](https://inferground.com/en/services/subscription/): For supported models and devices: deployment checks and rollback drills, then updates, regression testing, and support. Scope and service levels set by contract.
 - [Custom Porting & Optimization](https://inferground.com/en/services/optimization/): We build and optimize inferground for new models, chips, topologies, or workloads, through to launch in your environment, pushing performance toward the limit.
 
@@ -35,7 +35,7 @@
 ## Open source
 
 - [Open-source project](https://inferground.com/en/open-source/): inferground is Apache-2.0 open source on GitHub. See what the open-source version includes, how to contribute, and how self-hosting compares with enterprise services.
-- [Performance and evaluation](https://inferground.com/en/performance/): First-release throughput of inferground’s four models on 8×B200, with bounds and same-machine comparisons at matched accuracy. Test your engine with testkit.
+- [Performance and evaluation](https://inferground.com/en/performance/): Measured throughput of inferground’s models on 8×B200, with bounds and same-machine comparisons at matched accuracy. Test your engine with testkit.
 - [Technology](https://inferground.com/en/technology/): inferground writes separate code for each model × device pair, works from the hardware’s physical limits, and shows each result’s distance to the limit with two bounds.
 - [Resources](https://inferground.com/en/resources/): Articles on effective throughput, inference cost per token, performance evaluation, and production maintenance, plus product and evaluation materials.
 - [Effective throughput links performance to the unit cost of inference](https://inferground.com/en/resources/effective-throughput/): Only tokens that meet quality and latency targets count as output. Measure effective throughput and put cost and output on one basis to see what an optimization is worth.
