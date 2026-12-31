@@ -2,7 +2,7 @@
 
 > Open-source LLM inference engine built for each device and model. Our first four models run at least 12% faster than the fastest other open-source engine on the same 8×B200.
 
-Source: https://inferground.com/en/, generated 2026-12-29.
+Source: https://inferground.com/en/, generated 2026-12-31.
 
 ---
 
